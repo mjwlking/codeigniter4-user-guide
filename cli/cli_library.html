@@ -1,0 +1,776 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLI 库 &mdash; CodeIgniter 4.7.2 中文手册|用户手册|用户指南|中文文档</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=34bb78ad" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/citheme.css?v=9c825943" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/citheme_dark.css?v=2b70fae9" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8538e4be"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/translations.js?v=beaddf03"></script>
+      <script src="../_static/js/citheme.js?v=e0bcfc84"></script>
+      <script src="../_static/js/carbon.js?v=b287325f"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="CLI Signals" href="cli_signals.html" />
+    <link rel="prev" title="CLI 生成器" href="cli_generators.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/ci-logo-text.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../intro/index.html">欢迎使用 CodeIgniter4</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../intro/index.html">欢迎使用 CodeIgniter4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/requirements.html">服务器要求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/credits.html">贡献致谢</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/psr.html">PSR 兼容性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../license.html">许可协议</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">安装</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation/installing_composer.html">Composer 安装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/installing_manual.html">手动安装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/running.html">运行你的应用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/worker_mode.html">Worker 模式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/troubleshooting.html">故障排除</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/deployment.html">部署</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../changelogs/index.html">变更记录</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/upgrading.html">从旧版本升级</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/repositories.html">CodeIgniter 仓库</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/index.html">指南</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/first-app/index.html">构建第一个应用程序</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/api/index.html">REST API 入门</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/index.html">CodeIgniter4 概览</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/structure.html">应用程序结构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/mvc.html">模型、视图和控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/autoloader.html">自动加载文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/services.html">服务</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/factories.html">工厂</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/http.html">处理 HTTP 请求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/security.html">安全指南</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/goals.html">设计与架构目标</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../general/index.html">常规主题</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../general/configuration.html">配置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/urls.html">CodeIgniter URL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/helpers.html">辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/common_functions.html">全局函数和常量</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/logging.html">日志信息记录</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/errors.html">错误处理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/caching.html">网页缓存</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/ajax.html">AJAX 请求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/modules.html">代码模块</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/managing_apps.html">管理应用程序</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/environments.html">处理多环境</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../incoming/index.html">控制器和路由</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/routing.html">URI 路由</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/controllers.html">控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/filters.html">控制器过滤器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/controller_attributes.html">控制器注解</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/auto_routing_improved.html">自动路由（改进版）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/message.html">HTTP 消息</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/request.html">Request 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/incomingrequest.html">IncomingRequest 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/content_negotiation.html">内容协商</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/methodspoofing.html">HTTP 方法伪装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/restful.html">RESTful 资源处理</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../outgoing/index.html">构建响应</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/views.html">视图</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_renderer.html">视图渲染器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_layouts.html">视图布局</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_cells.html">视图单元</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_parser.html">视图解析器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_decorators.html">视图装饰器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/table.html">HTML Table 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/response.html">HTTP 响应</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/api_responses.html">API 响应</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/api_transformers.html">API 资源</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/csp.html">内容安全策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/localization.html">本地化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/alternative_php.html">在视图文件中使用 PHP 替代语法</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../database/index.html">数据库操作</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../database/examples.html">快速入门：使用示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/configuration.html">数据库配置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/connecting.html">连接数据库</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/queries.html">Running Queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/results.html">Generating Query Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/helpers.html">查询辅助方法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/query_builder.html">Query Builder Class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/transactions.html">Transactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/metadata.html">Getting Metadata</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/call_function.html">自定义函数调用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/events.html">数据库事件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/utilities.html">Database Utilities</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../models/index.html">数据建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../models/model.html">使用 CodeIgniter 的模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../models/entities.html">使用实体类</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../dbmgmt/index.html">管理数据库</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dbmgmt/forge.html">数据库 Forge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dbmgmt/migration.html">数据库迁移</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dbmgmt/seeds.html">数据库填充</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dbmgmt/db_commands.html">数据库命令</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../libraries/index.html">类库参考</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/caching.html">缓存驱动</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/cookies.html">Cookie 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/cors.html">跨域资源共享 (CORS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/curlrequest.html">CURLRequest 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/email.html">Email 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/encryption.html">加密服务</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/files.html">处理文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/file_collections.html">文件集合</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/honeypot.html">Honeypot 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/images.html">图像处理类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/pagination.html">分页</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/publisher.html">Publisher 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/security.html">Security 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/sessions.html">Session 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/throttler.html">Throttler 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/time.html">时间与日期</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/typography.html">Typography 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/uploaded_files.html">处理上传文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/uri.html">处理 URI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/user_agent.html">User Agent 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/validation.html">Validation 类</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../helpers/index.html">辅助函数</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/array_helper.html">数组辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/cookie_helper.html">Cookie 辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/date_helper.html">日期辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/filesystem_helper.html">文件系统辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/form_helper.html">表单辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/html_helper.html">HTML 辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/inflector_helper.html">Inflector 辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/number_helper.html">数字辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/security_helper.html">安全辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/test_helper.html">测试辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/text_helper.html">文本辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/url_helper.html">URL 辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/xml_helper.html">XML 辅助函数</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../testing/index.html">测试</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../testing/overview.html">入门指南</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/database.html">数据库</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/fabricator.html">生成数据</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/controllers.html">测试控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/feature.html">HTTP 测试</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/response.html">测试响应</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/cli.html">测试 CLI 命令</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/mocking.html">模拟</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/benchmark.html">基准测试</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/debugging.html">调试应用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/session_testing.html">Session 测试</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">命令行使用</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="cli_overview.html">CLI 概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli_controllers.html">通过 CLI 运行控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spark_commands.html">Spark 命令</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli_commands.html">创建 Spark 命令</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli_generators.html">CLI 生成器</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">CLI 库</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli_signals.html">CLI Signals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli_request.html">CLIRequest 类</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extending/index.html">扩展 CodeIgniter</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../extending/core_classes.html">创建核心系统类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/common.html">替换通用函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/events.html">事件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/basecontroller.html">扩展控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/authentication.html">身份验证</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/composer_packages.html">创建 Composer 包</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/contributing.html">为 CodeIgniter 做贡献</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../libraries/official_packages.html">官方包</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">CodeIgniter</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">命令行使用</a></li>
+      <li class="breadcrumb-item active">CLI 库</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="cli">
+<h1>CLI 库<a class="headerlink" href="#cli" title="Link to this heading"></a></h1>
+<p>CodeIgniter 的 CLI 库让创建交互式命令行脚本变得简单，包括：</p>
+<ul class="simple">
+<li><p>向用户提示更多信息</p></li>
+<li><p>在终端中写入多色文本</p></li>
+<li><p>发出提示音（请友好使用！）</p></li>
+<li><p>在长时间任务期间显示进度条</p></li>
+<li><p>将长文本行换行以适应窗口宽度。</p></li>
+</ul>
+<nav class="contents local" id="id1">
+<ul class="simple">
+<li><p><a class="reference internal" href="#id2" id="id5">初始化类</a></p></li>
+<li><p><a class="reference internal" href="#id3" id="id6">从用户获取输入</a></p>
+<ul>
+<li><p><a class="reference internal" href="#prompt" id="id7">prompt()</a></p></li>
+<li><p><a class="reference internal" href="#promptbykey" id="id8">promptByKey()</a></p></li>
+<li><p><a class="reference internal" href="#promptbymultiplekeys" id="id9">promptByMultipleKeys()</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#id4" id="id10">提供反馈</a></p>
+<ul>
+<li><p><a class="reference internal" href="#write" id="id11">write()</a></p></li>
+<li><p><a class="reference internal" href="#print" id="id12">print()</a></p></li>
+<li><p><a class="reference internal" href="#color" id="id13">color()</a></p></li>
+<li><p><a class="reference internal" href="#error" id="id14">error()</a></p></li>
+<li><p><a class="reference internal" href="#wrap" id="id15">wrap()</a></p></li>
+<li><p><a class="reference internal" href="#newline" id="id16">newLine()</a></p></li>
+<li><p><a class="reference internal" href="#clearscreen" id="id17">clearScreen()</a></p></li>
+<li><p><a class="reference internal" href="#showprogress" id="id18">showProgress()</a></p></li>
+<li><p><a class="reference internal" href="#table" id="id19">table()</a></p></li>
+<li><p><a class="reference internal" href="#wait" id="id20">wait()</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="id2">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">初始化类</a><a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>由于 CLI 库的所有方法都是静态的，你无需创建其实例。相反，你只需确保控制器可以通过类上方的 <code class="docutils literal notranslate"><span class="pre">use</span></code> 语句找到它：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Commands</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\CLI\BaseCommand</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\CLI\CLI</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">MyCommand</span> <span class="k">extends</span> <span class="nx">BaseCommand</span>
+<span class="p">{</span>
+    <span class="c1">// ...</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">run</span><span class="p">(</span><span class="k">array</span> <span class="nv">$params</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="c1">// ...</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>该类在文件首次加载时会自动初始化。</p>
+</section>
+<section id="id3">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">从用户获取输入</a><a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>有时你需要向用户询问更多信息。他们可能没有提供可选的命令行参数，或者脚本可能遇到了一个已存在的文件，需要在覆盖前进行确认。这可以通过 <code class="docutils literal notranslate"><span class="pre">prompt()</span></code> 或 <code class="docutils literal notranslate"><span class="pre">promptByKey()</span></code> 方法来处理。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>从 v4.3.0 版本开始，你可以使用 <code class="docutils literal notranslate"><span class="pre">PhpStreamWrapper</span></code> 为这些方法编写测试。
+参见 <a class="reference internal" href="../testing/cli.html#testing-cli-input"><span class="std std-ref">测试 CLI 输入</span></a>。</p>
+</div>
+<section id="prompt">
+<h3><a class="toc-backref" href="#id7" role="doc-backlink">prompt()</a><a class="headerlink" href="#prompt" title="Link to this heading"></a></h3>
+<p>你可以通过将问题作为第一个参数传入来提供：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\CLI\CLI</span><span class="p">;</span>
+
+<span class="nv">$color</span> <span class="o">=</span> <span class="nx">CLI</span><span class="o">::</span><span class="na">prompt</span><span class="p">(</span><span class="s1">'What is your favorite color?'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>你可以通过将默认值作为第二个参数传入，来提供一个默认答案，当用户直接按回车键时会使用该答案：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\CLI\CLI</span><span class="p">;</span>
+
+<span class="nv">$color</span> <span class="o">=</span> <span class="nx">CLI</span><span class="o">::</span><span class="na">prompt</span><span class="p">(</span><span class="s1">'What is your favorite color?'</span><span class="p">,</span> <span class="s1">'blue'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>你可以通过将允许的答案数组作为第二个参数传入，来限制可接受的答案：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\CLI\CLI</span><span class="p">;</span>
+
+<span class="nv">$overwrite</span> <span class="o">=</span> <span class="nx">CLI</span><span class="o">::</span><span class="na">prompt</span><span class="p">(</span><span class="s1">'File exists. Overwrite?'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'y'</span><span class="p">,</span> <span class="s1">'n'</span><span class="p">]);</span>
+</pre></div>
+</div>
+<p>最后，你可以将 <a class="reference internal" href="../libraries/validation.html#validation"><span class="std std-ref">验证</span></a> 规则作为第三个参数传入答案输入：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\CLI\CLI</span><span class="p">;</span>
+
+<span class="nv">$email</span> <span class="o">=</span> <span class="nx">CLI</span><span class="o">::</span><span class="na">prompt</span><span class="p">(</span><span class="s1">'What is your email?'</span><span class="p">,</span> <span class="k">null</span><span class="p">,</span> <span class="s1">'required|valid_email'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>验证规则也可以用数组语法编写：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\CLI\CLI</span><span class="p">;</span>
+
+<span class="nv">$email</span> <span class="o">=</span> <span class="nx">CLI</span><span class="o">::</span><span class="na">prompt</span><span class="p">(</span><span class="s1">'What is your email?'</span><span class="p">,</span> <span class="k">null</span><span class="p">,</span> <span class="p">[</span><span class="s1">'required'</span><span class="p">,</span> <span class="s1">'valid_email'</span><span class="p">]);</span>
+</pre></div>
+</div>
+</section>
+<section id="promptbykey">
+<h3><a class="toc-backref" href="#id8" role="doc-backlink">promptByKey()</a><a class="headerlink" href="#promptbykey" title="Link to this heading"></a></h3>
+<p>对于提示，预定义的答案（选项）有时需要描述，或者过于复杂而无法通过其值来选择。
+<code class="docutils literal notranslate"><span class="pre">promptByKey()</span></code> 允许用户通过键而不是值来选择选项：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\CLI\CLI</span><span class="p">;</span>
+
+<span class="nv">$fruit</span> <span class="o">=</span> <span class="nx">CLI</span><span class="o">::</span><span class="na">promptByKey</span><span class="p">(</span><span class="s1">'These are your choices:'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'The red apple'</span><span class="p">,</span> <span class="s1">'The plump orange'</span><span class="p">,</span> <span class="s1">'The ripe banana'</span><span class="p">]);</span>
+<span class="cm">/*</span>
+<span class="cm"> * These are your choices:</span>
+<span class="cm"> *   [0]  The red apple</span>
+<span class="cm"> *   [1]  The plump orange</span>
+<span class="cm"> *   [2]  The ripe banana</span>
+<span class="cm"> *</span>
+<span class="cm"> * [0, 1, 2]:</span>
+<span class="cm"> */</span>
+</pre></div>
+</div>
+<p>命名键也是可能的：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\CLI\CLI</span><span class="p">;</span>
+
+<span class="nv">$fruit</span> <span class="o">=</span> <span class="nx">CLI</span><span class="o">::</span><span class="na">promptByKey</span><span class="p">([</span><span class="s1">'These are your choices:'</span><span class="p">,</span> <span class="s1">'Which would you like?'</span><span class="p">],</span> <span class="p">[</span>
+    <span class="s1">'apple'</span>  <span class="o">=&gt;</span> <span class="s1">'The red apple'</span><span class="p">,</span>
+    <span class="s1">'orange'</span> <span class="o">=&gt;</span> <span class="s1">'The plump orange'</span><span class="p">,</span>
+    <span class="s1">'banana'</span> <span class="o">=&gt;</span> <span class="s1">'The ripe banana'</span><span class="p">,</span>
+<span class="p">]);</span>
+<span class="cm">/*</span>
+<span class="cm"> * These are your choices:</span>
+<span class="cm"> *   [apple]   The red apple</span>
+<span class="cm"> *   [orange]  The plump orange</span>
+<span class="cm"> *   [banana]  The ripe banana</span>
+<span class="cm"> *</span>
+<span class="cm"> * Which would you like? [apple, orange, banana]:</span>
+<span class="cm"> */</span>
+</pre></div>
+</div>
+<p>最后，你可以将 <a class="reference internal" href="../libraries/validation.html#validation"><span class="std std-ref">验证</span></a> 规则作为第三个参数传入答案输入，可接受的答案会自动限制为传入的选项。</p>
+</section>
+<section id="promptbymultiplekeys">
+<span id="prompt-by-multiple-keys"></span><h3><a class="toc-backref" href="#id9" role="doc-backlink">promptByMultipleKeys()</a><a class="headerlink" href="#promptbymultiplekeys" title="Link to this heading"></a></h3>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.3.0.</span></p>
+</div>
+<p>此方法与 <code class="docutils literal notranslate"><span class="pre">promptByKey()</span></code> 相同，但支持多个值。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\CLI\CLI</span><span class="p">;</span>
+
+<span class="nv">$hobbies</span> <span class="o">=</span> <span class="nx">CLI</span><span class="o">::</span><span class="na">promptByMultipleKeys</span><span class="p">(</span><span class="s1">'Select your hobbies:'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'Playing game'</span><span class="p">,</span> <span class="s1">'Sleep'</span><span class="p">,</span> <span class="s1">'Badminton'</span><span class="p">]);</span>
+<span class="cm">/*</span>
+<span class="cm"> * Select your hobbies:</span>
+<span class="cm"> *   [0]  Playing game</span>
+<span class="cm"> *   [1]  Sleep</span>
+<span class="cm"> *   [2]  Badminton</span>
+<span class="cm"> *</span>
+<span class="cm"> * You can specify multiple values separated by commas.</span>
+<span class="cm"> * [0, 1, 2]:</span>
+<span class="cm"> *</span>
+<span class="cm"> * if your answer is '0,2', the return is the key and the value of the options :</span>
+<span class="cm"> * [</span>
+<span class="cm"> *   [0] =&gt; "Playing game",</span>
+<span class="cm"> *   [2] =&gt; "Badminton"</span>
+<span class="cm"> * ]</span>
+<span class="cm"> */</span>
+</pre></div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">重要</p>
+<p>方法 <code class="docutils literal notranslate"><span class="pre">promptByMultipleKeys()</span></code> 与 <code class="docutils literal notranslate"><span class="pre">promptByKey()</span></code> 不同，不支持命名键或验证。</p>
+</div>
+</section>
+</section>
+<section id="id4">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">提供反馈</a><a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<section id="write">
+<h3><a class="toc-backref" href="#id11" role="doc-backlink">write()</a><a class="headerlink" href="#write" title="Link to this heading"></a></h3>
+<p>提供了几种方法，让你可以向用户提供反馈。这可以是简单的状态更新，也可以是适应用户终端窗口宽度的复杂信息表。核心是 <code class="docutils literal notranslate"><span class="pre">write()</span></code> 方法，它将要输出的字符串作为第一个参数：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\CLI\CLI</span><span class="p">;</span>
+
+<span class="nx">CLI</span><span class="o">::</span><span class="na">write</span><span class="p">(</span><span class="s1">'The rain in Spain falls mainly on the plains.'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>你可以通过将颜色名称作为第二个参数传入来更改文本颜色：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\CLI\CLI</span><span class="p">;</span>
+
+<span class="nx">CLI</span><span class="o">::</span><span class="na">write</span><span class="p">(</span><span class="s1">'File created.'</span><span class="p">,</span> <span class="s1">'green'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>这可用于区分不同状态的消息，或通过使用不同颜色创建“标题”。你甚至可以通过将颜色名称作为第三个参数传入来设置背景色：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\CLI\CLI</span><span class="p">;</span>
+
+<span class="nx">CLI</span><span class="o">::</span><span class="na">write</span><span class="p">(</span><span class="s1">'File overwritten.'</span><span class="p">,</span> <span class="s1">'light_red'</span><span class="p">,</span> <span class="s1">'dark_gray'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>以下前景色可用：</p>
+<ul class="simple">
+<li><p>black</p></li>
+<li><p>dark_gray</p></li>
+<li><p>blue</p></li>
+<li><p>dark_blue</p></li>
+<li><p>light_blue</p></li>
+<li><p>green</p></li>
+<li><p>light_green</p></li>
+<li><p>cyan</p></li>
+<li><p>light_cyan</p></li>
+<li><p>red</p></li>
+<li><p>light_red</p></li>
+<li><p>purple</p></li>
+<li><p>light_purple</p></li>
+<li><p>light_yellow</p></li>
+<li><p>yellow</p></li>
+<li><p>light_gray</p></li>
+<li><p>white</p></li>
+</ul>
+<p>背景色可用的种类较少：</p>
+<ul class="simple">
+<li><p>black</p></li>
+<li><p>blue</p></li>
+<li><p>green</p></li>
+<li><p>cyan</p></li>
+<li><p>red</p></li>
+<li><p>yellow</p></li>
+<li><p>light_gray</p></li>
+<li><p>magenta</p></li>
+</ul>
+</section>
+<section id="print">
+<h3><a class="toc-backref" href="#id12" role="doc-backlink">print()</a><a class="headerlink" href="#print" title="Link to this heading"></a></h3>
+<p>print() 的功能与 <code class="docutils literal notranslate"><span class="pre">write()</span></code> 方法完全相同，只是它不会在前后强制换行。
+相反，它会将内容打印到光标当前所在的位置。这允许你通过不同的调用在同一行上打印多个项目。当你想要显示一个状态，执行某个操作，然后在同一行上打印“Done”时，这尤其有用：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\CLI\CLI</span><span class="p">;</span>
+
+<span class="k">for</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nv">$i</span> <span class="o">&lt;=</span> <span class="mi">10</span><span class="p">;</span> <span class="nv">$i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">CLI</span><span class="o">::</span><span class="na">print</span><span class="p">(</span><span class="nv">$i</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="color">
+<span id="cli-library-color"></span><h3><a class="toc-backref" href="#id13" role="doc-backlink">color()</a><a class="headerlink" href="#color" title="Link to this heading"></a></h3>
+<p>虽然 <code class="docutils literal notranslate"><span class="pre">write()</span></code> 命令会将单行写入终端，并以 EOL 字符结尾，但你可以使用 <code class="docutils literal notranslate"><span class="pre">color()</span></code> 方法创建一个字符串片段，其使用方式相同，只是它不会在打印后强制换行。这允许你在同一行上创建多个输出。或者，更常见的是，你可以在 <code class="docutils literal notranslate"><span class="pre">write()</span></code> 方法内部使用它来创建内部不同颜色的字符串：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\CLI\CLI</span><span class="p">;</span>
+
+<span class="nx">CLI</span><span class="o">::</span><span class="na">write</span><span class="p">(</span><span class="s2">"fileA </span><span class="se">\t</span><span class="s2">"</span> <span class="o">.</span> <span class="nx">CLI</span><span class="o">::</span><span class="na">color</span><span class="p">(</span><span class="s1">'/path/to/file'</span><span class="p">,</span> <span class="s1">'white'</span><span class="p">),</span> <span class="s1">'yellow'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>此示例会将单行写入窗口，其中 <code class="docutils literal notranslate"><span class="pre">fileA</span></code> 为黄色，后跟一个制表符，然后是白色文本的 <code class="docutils literal notranslate"><span class="pre">/path/to/file</span></code>。</p>
+</section>
+<section id="error">
+<h3><a class="toc-backref" href="#id14" role="doc-backlink">error()</a><a class="headerlink" href="#error" title="Link to this heading"></a></h3>
+<p>如果需要输出错误，你应该使用相应的 <code class="docutils literal notranslate"><span class="pre">error()</span></code> 方法。它会将浅红色文本写入 STDERR，而不是像 <code class="docutils literal notranslate"><span class="pre">write()</span></code> 和 <code class="docutils literal notranslate"><span class="pre">color()</span></code> 那样写入 STDOUT。如果你有脚本在监视错误，这会很有用，这样它们就不必筛选所有信息，只需关注实际的错误消息。你使用它的方式与使用 <code class="docutils literal notranslate"><span class="pre">write()</span></code> 方法完全相同：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\CLI\CLI</span><span class="p">;</span>
+
+<span class="nx">CLI</span><span class="o">::</span><span class="na">error</span><span class="p">(</span><span class="s1">'Cannot write to file: '</span> <span class="o">.</span> <span class="nv">$file</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="wrap">
+<h3><a class="toc-backref" href="#id15" role="doc-backlink">wrap()</a><a class="headerlink" href="#wrap" title="Link to this heading"></a></h3>
+<p>此命令将获取一个字符串，从当前行开始打印，并在新行上将其换行到设定的长度。
+当你需要显示一个带有描述的选项列表，并希望这些描述在当前窗口内换行而不超出屏幕时，这可能会很有用：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\CLI\CLI</span><span class="p">;</span>
+
+<span class="nx">CLI</span><span class="o">::</span><span class="na">color</span><span class="p">(</span><span class="s2">"task1</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span> <span class="s1">'yellow'</span><span class="p">);</span>
+<span class="nx">CLI</span><span class="o">::</span><span class="na">wrap</span><span class="p">(</span><span class="s1">'Some long description goes here that might be longer than the current window.'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>默认情况下，字符串将在终端宽度处换行。Windows 当前无法确定窗口大小，因此我们默认为 80 个字符。如果你想将宽度限制为更短的长度，以确保其能适应窗口，请将最大行长度作为第二个参数传入。这会在最近的单词边界处断开字符串，以避免单词被拆分。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\CLI\CLI</span><span class="p">;</span>
+
+<span class="c1">// Wrap the text at max 20 characters wide</span>
+<span class="nx">CLI</span><span class="o">::</span><span class="na">wrap</span><span class="p">(</span><span class="nv">$description</span><span class="p">,</span> <span class="mi">20</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>你可能会发现，你希望左侧有一列标题、文件或任务，而在右侧有一列对应的描述文本。默认情况下，换行会回到窗口的左边缘，这不允许内容在列中对齐。在这种情况下，你可以传入一定数量的空格来填充第一行之后的每一行，这样左侧就会有一个清晰的列边缘：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\CLI\CLI</span><span class="p">;</span>
+
+<span class="nv">$titles</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s1">'task1a'</span><span class="p">,</span>
+    <span class="s1">'task1abc'</span><span class="p">,</span>
+<span class="p">];</span>
+<span class="nv">$descriptions</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s1">'Lorem Ipsum is simply dummy text of the printing and typesetting industry.'</span><span class="p">,</span>
+    <span class="s2">"Lorem Ipsum has been the industry's standard dummy text ever since the"</span><span class="p">,</span>
+<span class="p">];</span>
+
+<span class="c1">// Determine the maximum length of all titles</span>
+<span class="c1">// to determine the width of the left column</span>
+<span class="nv">$maxlen</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">array_map</span><span class="p">(</span><span class="s1">'strlen'</span><span class="p">,</span> <span class="nv">$titles</span><span class="p">));</span>
+
+<span class="k">for</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nv">$i</span> <span class="o">&lt;</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$titles</span><span class="p">);</span> <span class="nv">$i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">CLI</span><span class="o">::</span><span class="na">write</span><span class="p">(</span>
+        <span class="c1">// Display the title on the left of the row</span>
+        <span class="nb">substr</span><span class="p">(</span>
+            <span class="nv">$titles</span><span class="p">[</span><span class="nv">$i</span><span class="p">]</span> <span class="o">.</span> <span class="nb">str_repeat</span><span class="p">(</span><span class="s1">' '</span><span class="p">,</span> <span class="nv">$maxlen</span> <span class="o">+</span> <span class="mi">3</span><span class="p">),</span>
+            <span class="mi">0</span><span class="p">,</span>
+            <span class="nv">$maxlen</span> <span class="o">+</span> <span class="mi">3</span><span class="p">,</span>
+        <span class="p">)</span> <span class="o">.</span>
+        <span class="c1">// Wrap the descriptions in a right-hand column</span>
+        <span class="c1">// with its left side 3 characters wider than</span>
+        <span class="c1">// the longest item on the left.</span>
+        <span class="nx">CLI</span><span class="o">::</span><span class="na">wrap</span><span class="p">(</span><span class="nv">$descriptions</span><span class="p">[</span><span class="nv">$i</span><span class="p">],</span> <span class="mi">40</span><span class="p">,</span> <span class="nv">$maxlen</span> <span class="o">+</span> <span class="mi">3</span><span class="p">),</span>
+    <span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>将创建类似以下内容：</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>task1a     Lorem Ipsum is simply dummy
+           text of the printing and
+           typesetting industry.
+task1abc   Lorem Ipsum has been the
+           industry's standard dummy
+           text ever since the
+</pre></div>
+</div>
+</section>
+<section id="newline">
+<h3><a class="toc-backref" href="#id16" role="doc-backlink">newLine()</a><a class="headerlink" href="#newline" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">newLine()</span></code> 方法会向用户显示一个空白行。它不接受任何参数：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\CLI\CLI</span><span class="p">;</span>
+
+<span class="nx">CLI</span><span class="o">::</span><span class="na">newLine</span><span class="p">();</span>
+</pre></div>
+</div>
+</section>
+<section id="clearscreen">
+<h3><a class="toc-backref" href="#id17" role="doc-backlink">clearScreen()</a><a class="headerlink" href="#clearscreen" title="Link to this heading"></a></h3>
+<p>你可以使用 <code class="docutils literal notranslate"><span class="pre">clearScreen()</span></code> 方法清空当前终端窗口。在大多数 Windows 版本中，这只会插入 40 个空白行，因为 Windows 不支持此功能。Windows 10 的 bash 集成可能会改变这一点：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\CLI\CLI</span><span class="p">;</span>
+
+<span class="nx">CLI</span><span class="o">::</span><span class="na">clearScreen</span><span class="p">();</span>
+</pre></div>
+</div>
+</section>
+<section id="showprogress">
+<h3><a class="toc-backref" href="#id18" role="doc-backlink">showProgress()</a><a class="headerlink" href="#showprogress" title="Link to this heading"></a></h3>
+<p>如果你有一个长时间运行的任务，并希望向用户实时更新进度，可以使用 <code class="docutils literal notranslate"><span class="pre">showProgress()</span></code> 方法，它会显示类似以下内容：</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[####......] 40% Complete
+</pre></div>
+</div>
+<p>该方块在原位置进行动画，效果非常不错。</p>
+<p>使用时，将当前步骤作为第一个参数传入，将总步骤数作为第二个参数传入。完成百分比和显示长度将基于该数字确定。完成后，将第一个参数传为 <code class="docutils literal notranslate"><span class="pre">false</span></code>，进度条将被移除。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\CLI\CLI</span><span class="p">;</span>
+
+<span class="nv">$totalSteps</span> <span class="o">=</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$tasks</span><span class="p">);</span>
+<span class="nv">$currStep</span>   <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$tasks</span> <span class="k">as</span> <span class="nv">$task</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">CLI</span><span class="o">::</span><span class="na">showProgress</span><span class="p">(</span><span class="nv">$currStep</span><span class="o">++</span><span class="p">,</span> <span class="nv">$totalSteps</span><span class="p">);</span>
+    <span class="nv">$task</span><span class="o">-&gt;</span><span class="na">run</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="c1">// Done, so erase it...</span>
+<span class="nx">CLI</span><span class="o">::</span><span class="na">showProgress</span><span class="p">(</span><span class="k">false</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="table">
+<h3><a class="toc-backref" href="#id19" role="doc-backlink">table()</a><a class="headerlink" href="#table" title="Link to this heading"></a></h3>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\CLI\CLI</span><span class="p">;</span>
+
+<span class="nv">$thead</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'ID'</span><span class="p">,</span> <span class="s1">'Title'</span><span class="p">,</span> <span class="s1">'Updated At'</span><span class="p">,</span> <span class="s1">'Active'</span><span class="p">];</span>
+<span class="nv">$tbody</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="s1">'A great item title'</span><span class="p">,</span> <span class="s1">'2017-11-15 10:35:02'</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="s1">'Another great item title'</span><span class="p">,</span> <span class="s1">'2017-11-16 13:46:54'</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+<span class="p">];</span>
+
+<span class="nx">CLI</span><span class="o">::</span><span class="na">table</span><span class="p">(</span><span class="nv">$tbody</span><span class="p">,</span> <span class="nv">$thead</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>+----+--------------------------+---------------------+--------+
+| ID | Title                    | Updated At          | Active |
++----+--------------------------+---------------------+--------+
+| 7  | A great item title       | 2017-11-16 10:35:02 | 1      |
+| 8  | Another great item title | 2017-11-16 13:46:54 | 0      |
++----+--------------------------+---------------------+--------+
+</pre></div>
+</div>
+</section>
+<section id="wait">
+<h3><a class="toc-backref" href="#id20" role="doc-backlink">wait()</a><a class="headerlink" href="#wait" title="Link to this heading"></a></h3>
+<p>等待一定数量的秒数，可选择性地显示等待消息并等待按键。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\CLI\CLI</span><span class="p">;</span>
+
+<span class="c1">// wait for specified interval, with countdown displayed</span>
+<span class="nx">CLI</span><span class="o">::</span><span class="na">wait</span><span class="p">(</span><span class="nv">$seconds</span><span class="p">,</span> <span class="k">true</span><span class="p">);</span>
+
+<span class="c1">// show continuation message and wait for input</span>
+<span class="nx">CLI</span><span class="o">::</span><span class="na">wait</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="k">false</span><span class="p">);</span>
+
+<span class="c1">// wait for specified interval</span>
+<span class="nx">CLI</span><span class="o">::</span><span class="na">wait</span><span class="p">(</span><span class="nv">$seconds</span><span class="p">,</span> <span class="k">false</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="cli_generators.html" class="btn btn-neutral float-left" title="CLI 生成器" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="cli_signals.html" class="btn btn-neutral float-right" title="CLI Signals" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2019-2026 CodeIgniter 基金会。
+      <span class="lastupdated">最后更新于 2026-12-11.
+      </span></p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+  
+<jinja2.runtime.BlockReference object at 0x7ff7be5d88c0>
+
+<div style="margin-top: 16px;">
+  <p>由 <a href="https://codeigniter.org.cn">CodeIgniter 中国开发者社区</a>翻译并制作</p>
+  <p style="margin-bottom: 0;">
+    <a href="https://github.com/CodeIgniter-Chinese/codeigniter4-user-guide" target="_blank">Github 简体中文翻译</a>
+    ·
+    <a href="https://codeigniter-chinese.github.io/codeigniter4-user-guide/codeigniter_user_guide.zip">离线版压缩包下载</a>
+    ·
+    <a href="https://codeigniter-chinese.github.io/codeigniter4-user-guide/CodeIgniter.pdf">PDF 版下载</a>
+  </p>
+</div>
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

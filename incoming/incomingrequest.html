@@ -1,0 +1,1147 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IncomingRequest 类 &mdash; CodeIgniter 4.7.2 中文手册|用户手册|用户指南|中文文档</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=34bb78ad" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/citheme.css?v=9c825943" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/citheme_dark.css?v=2b70fae9" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8538e4be"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/translations.js?v=beaddf03"></script>
+      <script src="../_static/js/citheme.js?v=e0bcfc84"></script>
+      <script src="../_static/js/carbon.js?v=b287325f"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="内容协商" href="content_negotiation.html" />
+    <link rel="prev" title="Request 类" href="request.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/ci-logo-text.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../intro/index.html">欢迎使用 CodeIgniter4</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../intro/index.html">欢迎使用 CodeIgniter4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/requirements.html">服务器要求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/credits.html">贡献致谢</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/psr.html">PSR 兼容性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../license.html">许可协议</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">安装</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation/installing_composer.html">Composer 安装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/installing_manual.html">手动安装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/running.html">运行你的应用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/worker_mode.html">Worker 模式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/troubleshooting.html">故障排除</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/deployment.html">部署</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../changelogs/index.html">变更记录</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/upgrading.html">从旧版本升级</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/repositories.html">CodeIgniter 仓库</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/index.html">指南</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/first-app/index.html">构建第一个应用程序</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/api/index.html">REST API 入门</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/index.html">CodeIgniter4 概览</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/structure.html">应用程序结构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/mvc.html">模型、视图和控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/autoloader.html">自动加载文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/services.html">服务</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/factories.html">工厂</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/http.html">处理 HTTP 请求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/security.html">安全指南</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/goals.html">设计与架构目标</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../general/index.html">常规主题</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../general/configuration.html">配置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/urls.html">CodeIgniter URL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/helpers.html">辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/common_functions.html">全局函数和常量</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/logging.html">日志信息记录</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/errors.html">错误处理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/caching.html">网页缓存</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/ajax.html">AJAX 请求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/modules.html">代码模块</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/managing_apps.html">管理应用程序</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/environments.html">处理多环境</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">控制器和路由</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="routing.html">URI 路由</a></li>
+<li class="toctree-l2"><a class="reference internal" href="controllers.html">控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="filters.html">控制器过滤器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="controller_attributes.html">控制器注解</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_routing_improved.html">自动路由（改进版）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="message.html">HTTP 消息</a></li>
+<li class="toctree-l2"><a class="reference internal" href="request.html">Request 类</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">IncomingRequest 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="content_negotiation.html">内容协商</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methodspoofing.html">HTTP 方法伪装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="restful.html">RESTful 资源处理</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../outgoing/index.html">构建响应</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/views.html">视图</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_renderer.html">视图渲染器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_layouts.html">视图布局</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_cells.html">视图单元</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_parser.html">视图解析器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_decorators.html">视图装饰器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/table.html">HTML Table 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/response.html">HTTP 响应</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/api_responses.html">API 响应</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/api_transformers.html">API 资源</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/csp.html">内容安全策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/localization.html">本地化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/alternative_php.html">在视图文件中使用 PHP 替代语法</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../database/index.html">数据库操作</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../database/examples.html">快速入门：使用示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/configuration.html">数据库配置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/connecting.html">连接数据库</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/queries.html">Running Queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/results.html">Generating Query Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/helpers.html">查询辅助方法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/query_builder.html">Query Builder Class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/transactions.html">Transactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/metadata.html">Getting Metadata</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/call_function.html">自定义函数调用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/events.html">数据库事件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/utilities.html">Database Utilities</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../models/index.html">数据建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../models/model.html">使用 CodeIgniter 的模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../models/entities.html">使用实体类</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../dbmgmt/index.html">管理数据库</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dbmgmt/forge.html">数据库 Forge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dbmgmt/migration.html">数据库迁移</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dbmgmt/seeds.html">数据库填充</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dbmgmt/db_commands.html">数据库命令</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../libraries/index.html">类库参考</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/caching.html">缓存驱动</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/cookies.html">Cookie 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/cors.html">跨域资源共享 (CORS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/curlrequest.html">CURLRequest 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/email.html">Email 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/encryption.html">加密服务</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/files.html">处理文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/file_collections.html">文件集合</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/honeypot.html">Honeypot 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/images.html">图像处理类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/pagination.html">分页</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/publisher.html">Publisher 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/security.html">Security 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/sessions.html">Session 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/throttler.html">Throttler 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/time.html">时间与日期</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/typography.html">Typography 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/uploaded_files.html">处理上传文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/uri.html">处理 URI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/user_agent.html">User Agent 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/validation.html">Validation 类</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../helpers/index.html">辅助函数</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/array_helper.html">数组辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/cookie_helper.html">Cookie 辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/date_helper.html">日期辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/filesystem_helper.html">文件系统辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/form_helper.html">表单辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/html_helper.html">HTML 辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/inflector_helper.html">Inflector 辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/number_helper.html">数字辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/security_helper.html">安全辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/test_helper.html">测试辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/text_helper.html">文本辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/url_helper.html">URL 辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/xml_helper.html">XML 辅助函数</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../testing/index.html">测试</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../testing/overview.html">入门指南</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/database.html">数据库</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/fabricator.html">生成数据</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/controllers.html">测试控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/feature.html">HTTP 测试</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/response.html">测试响应</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/cli.html">测试 CLI 命令</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/mocking.html">模拟</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/benchmark.html">基准测试</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/debugging.html">调试应用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/session_testing.html">Session 测试</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../cli/index.html">命令行使用</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_overview.html">CLI 概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_controllers.html">通过 CLI 运行控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/spark_commands.html">Spark 命令</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_commands.html">创建 Spark 命令</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_generators.html">CLI 生成器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_library.html">CLI 库</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_signals.html">CLI Signals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_request.html">CLIRequest 类</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extending/index.html">扩展 CodeIgniter</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../extending/core_classes.html">创建核心系统类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/common.html">替换通用函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/events.html">事件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/basecontroller.html">扩展控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/authentication.html">身份验证</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/composer_packages.html">创建 Composer 包</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/contributing.html">为 CodeIgniter 做贡献</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../libraries/official_packages.html">官方包</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">CodeIgniter</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">控制器和路由</a></li>
+      <li class="breadcrumb-item active">IncomingRequest 类</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="incomingrequest">
+<h1>IncomingRequest 类<a class="headerlink" href="#incomingrequest" title="Link to this heading"></a></h1>
+<p>IncomingRequest 类提供了客户端（如浏览器）HTTP 请求的面向对象表示。
+除了下文列出的方法外，此类还继承并可访问 <a class="reference internal" href="request.html"><span class="doc">Request</span></a> 和 <a class="reference internal" href="message.html"><span class="doc">Message</span></a> 类的所有方法。</p>
+<nav class="contents local" id="id1">
+<ul class="simple">
+<li><p><a class="reference internal" href="#id2" id="id14">访问请求</a></p></li>
+<li><p><a class="reference internal" href="#id3" id="id15">判断请求类型</a></p>
+<ul>
+<li><p><a class="reference internal" href="#is" id="id16">is()</a></p></li>
+<li><p><a class="reference internal" href="#getmethod" id="id17">getMethod()</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#id4" id="id18">获取输入数据</a></p>
+<ul>
+<li><p><a class="reference internal" href="#incomingrequest-getting-data" id="id19">获取数据</a></p></li>
+<li><p><a class="reference internal" href="#json" id="id20">获取 JSON 数据</a></p></li>
+<li><p><a class="reference internal" href="#id7" id="id21">从 JSON 获取特定数据</a></p></li>
+<li><p><a class="reference internal" href="#putpatchdelete" id="id22">获取原始数据（PUT、PATCH、DELETE）</a></p></li>
+<li><p><a class="reference internal" href="#incomingrequest-filtering-input-data" id="id23">过滤输入数据</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#id10" id="id24">获取标头</a></p></li>
+<li><p><a class="reference internal" href="#url" id="id25">请求 URL</a></p></li>
+<li><p><a class="reference internal" href="#id11" id="id26">上传文件</a></p></li>
+<li><p><a class="reference internal" href="#id12" id="id27">内容协商</a></p></li>
+<li><p><a class="reference internal" href="#id13" id="id28">类参考</a></p></li>
+</ul>
+</nav>
+<section id="id2">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">访问请求</a><a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>如果当前类继承自 <code class="docutils literal notranslate"><span class="pre">CodeIgniter\Controller</span></code>，则 Request 类的实例已自动填充，并可通过类属性访问：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Controllers</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Controller</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">UserController</span> <span class="k">extends</span> <span class="nx">Controller</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">index</span><span class="p">()</span>
+    <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span><span class="o">-&gt;</span><span class="na">isAJAX</span><span class="p">())</span> <span class="p">{</span>
+            <span class="c1">// ...</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>如果不在控制器内，但仍需访问应用程序的 Request 对象，可通过 <a class="reference internal" href="../concepts/services.html"><span class="doc">Services 类</span></a> 获取副本：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$request</span> <span class="o">=</span> <span class="nx">service</span><span class="p">(</span><span class="s1">'request'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>不过，如果类不是控制器，建议将 Request 作为依赖项传入并存为类属性：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Libraries</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\HTTP\RequestInterface</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">SomeClass</span>
+<span class="p">{</span>
+    <span class="k">protected</span> <span class="nv">$request</span><span class="p">;</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="fm">__construct</span><span class="p">(</span><span class="nx">RequestInterface</span> <span class="nv">$request</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span> <span class="o">=</span> <span class="nv">$request</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$someClass</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">SomeClass</span><span class="p">(</span><span class="nx">service</span><span class="p">(</span><span class="s1">'request'</span><span class="p">));</span>
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">判断请求类型</a><a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>请求可能有多种类型，包括 AJAX 请求或命令行请求。可使用 <code class="docutils literal notranslate"><span class="pre">isAJAX()</span></code> 和 <code class="docutils literal notranslate"><span class="pre">isCLI()</span></code> 方法进行检查：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// Check for AJAX request.</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$request</span><span class="o">-&gt;</span><span class="na">isAJAX</span><span class="p">())</span> <span class="p">{</span>
+    <span class="c1">// ...</span>
+<span class="p">}</span>
+
+<span class="c1">// Check for CLI Request</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$request</span><span class="o">-&gt;</span><span class="na">isCLI</span><span class="p">())</span> <span class="p">{</span>
+    <span class="c1">// ...</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p><code class="docutils literal notranslate"><span class="pre">isAJAX()</span></code> 方法依赖于 <code class="docutils literal notranslate"><span class="pre">X-Requested-With</span></code> 标头。在某些情况下，通过 JavaScript（如 fetch）发起的 XHR 请求默认不会发送该标头。请参阅 <a class="reference internal" href="../general/ajax.html"><span class="doc">AJAX 请求</span></a> 章节了解如何解决此问题。</p>
+</div>
+<section id="is">
+<span id="incomingrequest-is"></span><h3><a class="toc-backref" href="#id16" role="doc-backlink">is()</a><a class="headerlink" href="#is" title="Link to this heading"></a></h3>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.3.0.</span></p>
+</div>
+<p>自 v4.3.0 起，可使用 <code class="docutils literal notranslate"><span class="pre">is()</span></code> 方法。该方法接受 HTTP 方法、<code class="docutils literal notranslate"><span class="pre">'ajax'</span></code> 或 <code class="docutils literal notranslate"><span class="pre">'json'</span></code>，并返回布尔值。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>虽然 HTTP 方法区分大小写，但此参数不区分大小写。</p>
+</div>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// Checks HTTP methods. Returns boolean.</span>
+<span class="nv">$request</span><span class="o">-&gt;</span><span class="na">is</span><span class="p">(</span><span class="s1">'get'</span><span class="p">);</span>
+<span class="nv">$request</span><span class="o">-&gt;</span><span class="na">is</span><span class="p">(</span><span class="s1">'post'</span><span class="p">);</span>
+<span class="nv">$request</span><span class="o">-&gt;</span><span class="na">is</span><span class="p">(</span><span class="s1">'put'</span><span class="p">);</span>
+<span class="nv">$request</span><span class="o">-&gt;</span><span class="na">is</span><span class="p">(</span><span class="s1">'delete'</span><span class="p">);</span>
+<span class="nv">$request</span><span class="o">-&gt;</span><span class="na">is</span><span class="p">(</span><span class="s1">'head'</span><span class="p">);</span>
+<span class="nv">$request</span><span class="o">-&gt;</span><span class="na">is</span><span class="p">(</span><span class="s1">'patch'</span><span class="p">);</span>
+<span class="nv">$request</span><span class="o">-&gt;</span><span class="na">is</span><span class="p">(</span><span class="s1">'options'</span><span class="p">);</span>
+
+<span class="c1">// Checks if it is an AJAX request. The same as `$request-&gt;isAJAX()`.</span>
+<span class="nv">$request</span><span class="o">-&gt;</span><span class="na">is</span><span class="p">(</span><span class="s1">'ajax'</span><span class="p">);</span>
+
+<span class="c1">// Checks if it is a JSON request.</span>
+<span class="nv">$request</span><span class="o">-&gt;</span><span class="na">is</span><span class="p">(</span><span class="s1">'json'</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="getmethod">
+<h3><a class="toc-backref" href="#id17" role="doc-backlink">getMethod()</a><a class="headerlink" href="#getmethod" title="Link to this heading"></a></h3>
+<p>可使用 <code class="docutils literal notranslate"><span class="pre">getMethod()</span></code> 方法检查此请求代表的 HTTP 方法：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// Returns 'POST'</span>
+<span class="nv">$method</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getMethod</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>HTTP 方法区分大小写。按照惯例，标准方法均由大写 US-ASCII 字母定义。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>v4.5.0 之前，该方法默认返回小写字符串（如 <code class="docutils literal notranslate"><span class="pre">'get'</span></code>、<code class="docutils literal notranslate"><span class="pre">'post'</span></code> 等），但这其实是一个 Bug。</p>
+</div>
+<p>可通过 <code class="docutils literal notranslate"><span class="pre">strtolower()</span></code> 封装调用以获取小写版本:</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="c1">// 返回 'get'</span>
+<span class="nv">$method</span> <span class="o">=</span> <span class="nb">strtolower</span><span class="p">(</span><span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getMethod</span><span class="p">());</span>
+</pre></div>
+</div>
+<p>还可使用 <code class="docutils literal notranslate"><span class="pre">isSecure()</span></code> 方法检查是否通过 HTTPS 连接发起请求：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="o">!</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">isSecure</span><span class="p">())</span> <span class="p">{</span>
+    <span class="nx">force_https</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id4">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">获取输入数据</a><a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>可通过 Request 对象从 <code class="docutils literal notranslate"><span class="pre">$_GET</span></code>、<code class="docutils literal notranslate"><span class="pre">$_POST</span></code>、<code class="docutils literal notranslate"><span class="pre">$_COOKIE</span></code>、<code class="docutils literal notranslate"><span class="pre">$_SERVER</span></code> 和 <code class="docutils literal notranslate"><span class="pre">$_ENV</span></code> 中获取输入。
+数据不会被自动过滤，将返回请求传入的原始输入数据。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>使用全局变量并非良好实践。原则上应避免使用，建议使用 Request 对象的方法。</p>
+</div>
+<p>使用这些方法而非直接访问（如 <code class="docutils literal notranslate"><span class="pre">$_POST['something']</span></code>）的主要优势在于：如果项不存在将返回 null，且支持数据过滤。这使得在使用数据前无需先测试其是否存在。换言之，通常可能需要这样做：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$something</span> <span class="o">=</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'foo'</span><span class="p">]</span> <span class="o">??</span> <span class="k">null</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>使用 CodeIgniter 的内置方法，只需：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$something</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getPost</span><span class="p">(</span><span class="s1">'foo'</span><span class="p">);</span>
+</pre></div>
+</div>
+<section id="incomingrequest-getting-data">
+<span id="id5"></span><h3><a class="toc-backref" href="#id19" role="doc-backlink">获取数据</a><a class="headerlink" href="#incomingrequest-getting-data" title="Link to this heading"></a></h3>
+<section id="getget">
+<h4>getGet()<a class="headerlink" href="#getget" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">getGet()</span></code> 方法将从 <code class="docutils literal notranslate"><span class="pre">$_GET</span></code> 中获取数据。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">$request-&gt;getGet()</span></code></p></li>
+</ul>
+</section>
+<section id="getpost">
+<h4>getPost()<a class="headerlink" href="#getpost" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">getPost()</span></code> 方法将从 <code class="docutils literal notranslate"><span class="pre">$_POST</span></code> 中获取数据。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">$request-&gt;getPost()</span></code></p></li>
+</ul>
+</section>
+<section id="getcookie">
+<h4>getCookie()<a class="headerlink" href="#getcookie" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">getCookie()</span></code> 方法将从 <code class="docutils literal notranslate"><span class="pre">$_COOKIE</span></code> 中获取数据。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">$request-&gt;getCookie()</span></code></p></li>
+</ul>
+</section>
+<section id="getserver">
+<h4>getServer()<a class="headerlink" href="#getserver" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">getServer()</span></code> 方法将从 <code class="docutils literal notranslate"><span class="pre">$_SERVER</span></code> 中获取数据。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">$request-&gt;getServer()</span></code></p></li>
+</ul>
+</section>
+<section id="getpostget">
+<h4>getPostGet()<a class="headerlink" href="#getpostget" title="Link to this heading"></a></h4>
+<p>此外，还有一些实用方法可从 <code class="docutils literal notranslate"><span class="pre">$_GET</span></code> 或 <code class="docutils literal notranslate"><span class="pre">$_POST</span></code> 中检索信息，并支持控制搜索顺序：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">$request-&gt;getPostGet()</span></code> - 先检查 <code class="docutils literal notranslate"><span class="pre">$_POST</span></code>，再检查 <code class="docutils literal notranslate"><span class="pre">$_GET</span></code></p></li>
+</ul>
+</section>
+<section id="getgetpost">
+<h4>getGetPost()<a class="headerlink" href="#getgetpost" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">$request-&gt;getGetPost()</span></code> - 先检查 <code class="docutils literal notranslate"><span class="pre">$_GET</span></code>，再检查 <code class="docutils literal notranslate"><span class="pre">$_POST</span></code></p></li>
+</ul>
+</section>
+<section id="getvar">
+<h4>getVar()<a class="headerlink" href="#getvar" title="Link to this heading"></a></h4>
+<div class="admonition important">
+<p class="admonition-title">重要</p>
+<p>此方法仅为了向后兼容而存在。请勿在新项目中使用。即使已经在用，也建议换用其他更合适的方法。</p>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">getVar()</span></code> 方法将从 <code class="docutils literal notranslate"><span class="pre">$_REQUEST</span></code> 中获取数据，因此会返回来自 <code class="docutils literal notranslate"><span class="pre">$_GET</span></code>、<code class="docutils literal notranslate"><span class="pre">$_POST</span></code> 或 <code class="docutils literal notranslate"><span class="pre">$_COOKIE</span></code> 的任何数据（取决于 php.ini 中的 <a class="reference external" href="https://www.php.net/manual/zh/ini.core.php#ini.request-order">request-order</a>）。</p>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>如果只想验证 POST 数据，请勿使用 <code class="docutils literal notranslate"><span class="pre">getVar()</span></code>。较新的值会覆盖旧值。如果在 <a class="reference external" href="https://www.php.net/manual/zh/ini.core.php#ini.request-order">request-order</a> 中将 &quot;C&quot; 设置在 &quot;P&quot; 之后，同名的 Cookie 值可能会覆盖 POST 值。</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>如果传入请求的 <code class="docutils literal notranslate"><span class="pre">Content-Type</span></code> 标头设为 <code class="docutils literal notranslate"><span class="pre">application/json</span></code>，<code class="docutils literal notranslate"><span class="pre">getVar()</span></code> 方法将返回 JSON 数据而非 <code class="docutils literal notranslate"><span class="pre">$_REQUEST</span></code> 数据。</p>
+</div>
+</section>
+</section>
+<section id="json">
+<span id="incomingrequest-getting-json-data"></span><h3><a class="toc-backref" href="#id20" role="doc-backlink">获取 JSON 数据</a><a class="headerlink" href="#json" title="Link to this heading"></a></h3>
+<p>可使用 <code class="docutils literal notranslate"><span class="pre">getJSON()</span></code> 将 <code class="docutils literal notranslate"><span class="pre">php://input</span></code> 的内容作为 JSON 流获取。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>此方法无法检查传入数据是否为有效的 JSON，仅应在确定预期为 JSON 时使用。</p>
+</div>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$json</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getJSON</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>默认情况下，该方法将 JSON 数据中的所有对象作为对象返回。如果希望将其转换为关联数组，请将第一个参数设为 <code class="docutils literal notranslate"><span class="pre">true</span></code>。</p>
+<p>第二和第三个参数分别对应 PHP 函数 <a class="reference external" href="https://www.php.net/manual/zh/function.json-decode.php">json_decode()</a> 的 <code class="docutils literal notranslate"><span class="pre">$depth</span></code> 和 <code class="docutils literal notranslate"><span class="pre">$flags</span></code> 参数。</p>
+</section>
+<section id="id7">
+<h3><a class="toc-backref" href="#id21" role="doc-backlink">从 JSON 获取特定数据</a><a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>通过向 <code class="docutils literal notranslate"><span class="pre">getJsonVar()</span></code> 传入变量名，可获取 JSON 流中的特定数据；也可使用“点”语法深入 JSON 获取非根级别的数据。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="cm">/*</span>
+<span class="cm"> * With a request body of:</span>
+<span class="cm"> * {</span>
+<span class="cm"> *     "foo": "bar",</span>
+<span class="cm"> *     "fizz": {</span>
+<span class="cm"> *         "buzz": "baz"</span>
+<span class="cm"> *     }</span>
+<span class="cm"> * }</span>
+<span class="cm"> */</span>
+
+<span class="nv">$data</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getJsonVar</span><span class="p">(</span><span class="s1">'foo'</span><span class="p">);</span>
+<span class="c1">// $data = "bar"</span>
+
+<span class="nv">$data</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getJsonVar</span><span class="p">(</span><span class="s1">'fizz.buzz'</span><span class="p">);</span>
+<span class="c1">// $data = "baz"</span>
+</pre></div>
+</div>
+<p>如果希望结果是关联数组而非对象，可在第二个参数传入 true：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// With the same request as above</span>
+<span class="nv">$data</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getJsonVar</span><span class="p">(</span><span class="s1">'fizz'</span><span class="p">);</span>
+<span class="c1">// $data-&gt;buzz = "baz"</span>
+
+<span class="nv">$data</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getJsonVar</span><span class="p">(</span><span class="s1">'fizz'</span><span class="p">,</span> <span class="k">true</span><span class="p">);</span>
+<span class="c1">// $data = ["buzz" =&gt; "baz"]</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>有关“点”语法的更多信息，请参阅 <code class="docutils literal notranslate"><span class="pre">数组</span></code> 辅助函数中 <a class="reference internal" href="../helpers/array_helper.html#dot_array_search" title="dot_array_search"><code class="xref php php-func docutils literal notranslate"><span class="pre">dot_array_search()</span></code></a> 的文档。</p>
+</div>
+</section>
+<section id="putpatchdelete">
+<span id="incomingrequest-retrieving-raw-data"></span><h3><a class="toc-backref" href="#id22" role="doc-backlink">获取原始数据（PUT、PATCH、DELETE）</a><a class="headerlink" href="#putpatchdelete" title="Link to this heading"></a></h3>
+<p>最后，可使用 <code class="docutils literal notranslate"><span class="pre">getRawInput()</span></code> 将 <code class="docutils literal notranslate"><span class="pre">php://input</span></code> 的内容作为原始流获取：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$data</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getRawInput</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>这将检索数据并将其转换为数组。如下所示：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nb">var_dump</span><span class="p">(</span><span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getRawInput</span><span class="p">());</span>
+
+<span class="cm">/*</span>
+<span class="cm"> * Outputs:</span>
+<span class="cm"> * [</span>
+<span class="cm"> *     'Param1' =&gt; 'Value1',</span>
+<span class="cm"> *     'Param2' =&gt; 'Value2',</span>
+<span class="cm"> * ]</span>
+<span class="cm"> */</span>
+</pre></div>
+</div>
+<p>也可使用 <code class="docutils literal notranslate"><span class="pre">getRawInputVar()</span></code> 从原始流中获取特定变量并进行过滤。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// When the request body is 'foo=one&amp;bar=two&amp;baz[]=10&amp;baz[]=20'</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getRawInputVar</span><span class="p">(</span><span class="s1">'bar'</span><span class="p">));</span>
+<span class="c1">// Outputs: two</span>
+
+<span class="c1">// foo=one&amp;bar=two&amp;baz[]=10&amp;baz[]=20</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getRawInputVar</span><span class="p">([</span><span class="s1">'foo'</span><span class="p">,</span> <span class="s1">'bar'</span><span class="p">]));</span>
+<span class="cm">/*</span>
+<span class="cm"> * Outputs:</span>
+<span class="cm"> * [</span>
+<span class="cm"> *      'foo' =&gt; 'one',</span>
+<span class="cm"> *      'bar' =&gt; 'two'</span>
+<span class="cm"> * ]</span>
+<span class="cm"> */</span>
+
+<span class="c1">// foo=one&amp;bar=two&amp;baz[]=10&amp;baz[]=20</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getRawInputVar</span><span class="p">(</span><span class="s1">'baz'</span><span class="p">));</span>
+<span class="cm">/*</span>
+<span class="cm"> * Outputs:</span>
+<span class="cm"> * [</span>
+<span class="cm"> *      '10',</span>
+<span class="cm"> *      '20'</span>
+<span class="cm"> * ]</span>
+<span class="cm"> */</span>
+
+<span class="c1">// foo=one&amp;bar=two&amp;baz[]=10&amp;baz[]=20</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getRawInputVar</span><span class="p">(</span><span class="s1">'baz.0'</span><span class="p">));</span>
+<span class="c1">// Outputs: 10</span>
+</pre></div>
+</div>
+</section>
+<section id="incomingrequest-filtering-input-data">
+<span id="id8"></span><h3><a class="toc-backref" href="#id23" role="doc-backlink">过滤输入数据</a><a class="headerlink" href="#incomingrequest-filtering-input-data" title="Link to this heading"></a></h3>
+<p>为了维护应用程序安全，应在访问所有输入时进行过滤。可将过滤器类型作为这些方法的第二个参数传入。过滤功能使用原生的 <code class="docutils literal notranslate"><span class="pre">filter_var()</span></code> 函数。关于有效过滤器类型的列表，请参考 PHP 手册中的 <a class="reference external" href="https://www.php.net/manual/zh/filters.php">可用过滤器列表</a>。</p>
+<p>过滤 POST 变量示例如下：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$email</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getPost</span><span class="p">(</span><span class="s1">'email'</span><span class="p">,</span> <span class="nx">FILTER_SANITIZE_EMAIL</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>除 <code class="docutils literal notranslate"><span class="pre">getJSON()</span></code> 和 <code class="docutils literal notranslate"><span class="pre">getRawInput()</span></code> 外，上述所有方法均支持在第二个参数中传入过滤器类型。</p>
+</section>
+</section>
+<section id="id10">
+<h2><a class="toc-backref" href="#id24" role="doc-backlink">获取标头</a><a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<p>可使用 <code class="docutils literal notranslate"><span class="pre">headers()</span></code> 方法访问随请求发送的所有标头。该方法返回一个数组，键为标头名称，值为 <code class="docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Header</span></code> 实例：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nb">var_dump</span><span class="p">(</span><span class="nv">$request</span><span class="o">-&gt;</span><span class="na">headers</span><span class="p">());</span>
+
+<span class="cm">/*</span>
+<span class="cm"> * Outputs:</span>
+<span class="cm"> * [</span>
+<span class="cm"> *     'Host'          =&gt; CodeIgniter\HTTP\Header,</span>
+<span class="cm"> *     'Cache-Control' =&gt; CodeIgniter\HTTP\Header,</span>
+<span class="cm"> *     'Accept'        =&gt; CodeIgniter\HTTP\Header,</span>
+<span class="cm"> * ]</span>
+<span class="cm"> */</span>
+</pre></div>
+</div>
+<p>如果只需要单个标头，可将名称传入 <code class="docutils literal notranslate"><span class="pre">header()</span></code> 方法。如果该标头存在，将以不区分大小写的方式获取指定的标头对象；否则返回 <code class="docutils literal notranslate"><span class="pre">null</span></code>：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// these are all equivalent</span>
+<span class="nv">$host</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">header</span><span class="p">(</span><span class="s1">'host'</span><span class="p">);</span>
+<span class="nv">$host</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">header</span><span class="p">(</span><span class="s1">'Host'</span><span class="p">);</span>
+<span class="nv">$host</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">header</span><span class="p">(</span><span class="s1">'HOST'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>可随时使用 <code class="docutils literal notranslate"><span class="pre">hasHeader()</span></code> 检查此请求中是否存在某个标头：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="nv">$request</span><span class="o">-&gt;</span><span class="na">hasHeader</span><span class="p">(</span><span class="s1">'DNT'</span><span class="p">))</span> <span class="p">{</span>
+    <span class="c1">// Don't track something...</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>如果需要以字符串形式获取一行内的所有标头值，可使用 <code class="docutils literal notranslate"><span class="pre">getHeaderLine()</span></code> 方法：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// Accept-Encoding: gzip, deflate, sdch</span>
+<span class="k">echo</span> <span class="s1">'Accept-Encoding: '</span> <span class="o">.</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getHeaderLine</span><span class="p">(</span><span class="s1">'accept-encoding'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>如果需要包含名称和值的完整标头字符串，直接将标头转换为字符串即可：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">echo</span> <span class="p">(</span><span class="nx">string</span><span class="p">)</span> <span class="nv">$header</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="url">
+<h2><a class="toc-backref" href="#id25" role="doc-backlink">请求 URL</a><a class="headerlink" href="#url" title="Link to this heading"></a></h2>
+<p>可通过 <code class="docutils literal notranslate"><span class="pre">$request-&gt;getUri()</span></code> 方法获取代表当前请求 URI 的 <a class="reference internal" href="../libraries/uri.html"><span class="doc">URI</span></a> 对象。将此对象转换为字符串可获取当前请求的完整 URL：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$uri</span> <span class="o">=</span> <span class="p">(</span><span class="nx">string</span><span class="p">)</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getUri</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>该对象提供了获取请求中任何部分的完整能力：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$uri</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getUri</span><span class="p">();</span>
+
+<span class="k">echo</span> <span class="nv">$uri</span><span class="o">-&gt;</span><span class="na">getScheme</span><span class="p">();</span>         <span class="c1">// http</span>
+<span class="k">echo</span> <span class="nv">$uri</span><span class="o">-&gt;</span><span class="na">getAuthority</span><span class="p">();</span>      <span class="c1">// snoopy:password@example.com:88</span>
+<span class="k">echo</span> <span class="nv">$uri</span><span class="o">-&gt;</span><span class="na">getUserInfo</span><span class="p">();</span>       <span class="c1">// snoopy:password</span>
+<span class="k">echo</span> <span class="nv">$uri</span><span class="o">-&gt;</span><span class="na">getHost</span><span class="p">();</span>           <span class="c1">// example.com</span>
+<span class="k">echo</span> <span class="nv">$uri</span><span class="o">-&gt;</span><span class="na">getPort</span><span class="p">();</span>           <span class="c1">// 88</span>
+<span class="k">echo</span> <span class="nv">$uri</span><span class="o">-&gt;</span><span class="na">getPath</span><span class="p">();</span>           <span class="c1">// /path/to/page</span>
+<span class="k">echo</span> <span class="nv">$uri</span><span class="o">-&gt;</span><span class="na">getRoutePath</span><span class="p">();</span>      <span class="c1">// path/to/page</span>
+<span class="k">echo</span> <span class="nv">$uri</span><span class="o">-&gt;</span><span class="na">getQuery</span><span class="p">();</span>          <span class="c1">// foo=bar&amp;bar=baz</span>
+<span class="nb">print_r</span><span class="p">(</span><span class="nv">$uri</span><span class="o">-&gt;</span><span class="na">getSegments</span><span class="p">());</span>   <span class="c1">// Array ( [0] =&gt; path [1] =&gt; to [2] =&gt; page )</span>
+<span class="k">echo</span> <span class="nv">$uri</span><span class="o">-&gt;</span><span class="na">getSegment</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>       <span class="c1">// path</span>
+<span class="k">echo</span> <span class="nv">$uri</span><span class="o">-&gt;</span><span class="na">getTotalSegments</span><span class="p">();</span>  <span class="c1">// 3</span>
+</pre></div>
+</div>
+<p>可使用 <code class="docutils literal notranslate"><span class="pre">getRoutePath()</span></code> 处理当前 URI 字符串（相对于 baseURL 的路径）。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p><code class="docutils literal notranslate"><span class="pre">getRoutePath()</span></code> 方法自 v4.4.0 起可用。在 v4.4.0 之前，<code class="docutils literal notranslate"><span class="pre">getPath()</span></code> 方法返回相对于 baseURL 的路径。</p>
+</div>
+</section>
+<section id="id11">
+<h2><a class="toc-backref" href="#id26" role="doc-backlink">上传文件</a><a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
+<p>可通过 <code class="docutils literal notranslate"><span class="pre">$request-&gt;getFiles()</span></code> 获取所有上传文件的信息，该方法返回 <code class="docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Files\UploadedFile</span></code> 实例数组。这有助于简化上传文件的处理，并采用最佳实践以降低安全风险。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$files</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getFiles</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>详情请参阅 <a class="reference internal" href="../libraries/uploaded_files.html#uploaded-files-accessing-files"><span class="std std-ref">处理上传文件</span></a>。</p>
+<p>可根据 HTML 文件输入框中给定的文件名，单独获取某个上传文件：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$file</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getFile</span><span class="p">(</span><span class="s1">'userfile'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>如果是多文件上传，可根据 HTML 文件输入框中给定的文件名，获取同名上传文件的数组：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$files</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getFileMultiple</span><span class="p">(</span><span class="s1">'userfile'</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>此处获取的文件对象本质上对应于 <code class="docutils literal notranslate"><span class="pre">$_FILES</span></code>。即使用户仅点击表单提交按钮而未上传任何文件，该文件依然存在。可通过 UploadedFile 中的 <code class="docutils literal notranslate"><span class="pre">isValid()</span></code> 方法检查文件是否确实已上传。详情请参阅 <a class="reference internal" href="../libraries/uploaded_files.html#verify-a-file"><span class="std std-ref">验证文件</span></a>。</p>
+</div>
+</section>
+<section id="id12">
+<h2><a class="toc-backref" href="#id27" role="doc-backlink">内容协商</a><a class="headerlink" href="#id12" title="Link to this heading"></a></h2>
+<p>可通过 <code class="docutils literal notranslate"><span class="pre">negotiate()</span></code> 方法轻松与请求进行内容类型协商：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$language</span>    <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">negotiate</span><span class="p">(</span><span class="s1">'language'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'en-US'</span><span class="p">,</span> <span class="s1">'en-GB'</span><span class="p">,</span> <span class="s1">'fr'</span><span class="p">,</span> <span class="s1">'es-mx'</span><span class="p">]);</span>
+<span class="nv">$imageType</span>   <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">negotiate</span><span class="p">(</span><span class="s1">'media'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'image/png'</span><span class="p">,</span> <span class="s1">'image/jpg'</span><span class="p">]);</span>
+<span class="nv">$charset</span>     <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">negotiate</span><span class="p">(</span><span class="s1">'charset'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'UTF-8'</span><span class="p">,</span> <span class="s1">'UTF-16'</span><span class="p">]);</span>
+<span class="nv">$contentType</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">negotiate</span><span class="p">(</span><span class="s1">'media'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'text/html'</span><span class="p">,</span> <span class="s1">'text/xml'</span><span class="p">]);</span>
+<span class="nv">$encoding</span>    <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">negotiate</span><span class="p">(</span><span class="s1">'encoding'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'gzip'</span><span class="p">,</span> <span class="s1">'compress'</span><span class="p">]);</span>
+</pre></div>
+</div>
+<p>有关更多详情，请参阅 <a class="reference internal" href="content_negotiation.html"><span class="doc">内容协商</span></a> 页面。</p>
+</section>
+<section id="id13">
+<h2><a class="toc-backref" href="#id28" role="doc-backlink">类参考</a><a class="headerlink" href="#id13" title="Link to this heading"></a></h2>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>除了此处列出的方法外，此类还继承了 <a class="reference internal" href="request.html"><span class="doc">Request 类</span></a> 和 <a class="reference internal" href="message.html"><span class="doc">Message 类</span></a> 的方法。</p>
+</div>
+<p>继承自父类的可用方法包括：</p>
+<ul class="simple">
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Request::getIPAddress()</span></code></p></li>
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Request::isValidIP()</span></code></p></li>
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Request::getMethod()</span></code></p></li>
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Request::setMethod()</span></code></p></li>
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Request::getServer()</span></code></p></li>
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Request::setGlobal()</span></code></p></li>
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Request::fetchGlobal()</span></code></p></li>
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Message::getBody()</span></code></p></li>
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Message::setBody()</span></code></p></li>
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Message::appendBody()</span></code></p></li>
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Message::populateHeaders()</span></code></p></li>
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Message::headers()</span></code></p></li>
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Message::header()</span></code></p></li>
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Message::hasHeader()</span></code></p></li>
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Message::getHeaderLine()</span></code></p></li>
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Message::setHeader()</span></code></p></li>
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Message::removeHeader()</span></code></p></li>
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Message::appendHeader()</span></code></p></li>
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Message::prependHeader()</span></code></p></li>
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Message::getProtocolVersion()</span></code></p></li>
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Message::setProtocolVersion()</span></code></p></li>
+</ul>
+<dl class="php class" id="namespace-CodeIgniter\HTTP">
+<dt class="sig sig-object php" id="CodeIgniter\HTTP\IncomingRequest">
+<em class="property"><span class="pre">class</span> </em><span class="sig-prename descclassname"><span class="pre">CodeIgniter\HTTP\</span></span><span class="sig-name descname"><span class="pre">IncomingRequest</span></span><a class="headerlink" href="#CodeIgniter\HTTP\IncomingRequest" title="Link to this definition"></a></dt>
+<dd><dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\HTTP\IncomingRequest::isCLI">
+<span class="sig-name descname"><span class="pre">isCLI</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\HTTP\IncomingRequest::isCLI" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>如果请求是从命令行发起的，返回 true，否则返回 false。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><code class="xref php php-obj docutils literal notranslate"><span class="pre">bool</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\HTTP\IncomingRequest::isAJAX">
+<span class="sig-name descname"><span class="pre">isAJAX</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\HTTP\IncomingRequest::isAJAX" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>如果请求是 AJAX 请求，返回 true，否则返回 false。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><code class="xref php php-obj docutils literal notranslate"><span class="pre">bool</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\HTTP\IncomingRequest::isSecure">
+<span class="sig-name descname"><span class="pre">isSecure</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\HTTP\IncomingRequest::isSecure" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>如果请求是 HTTPS 请求，返回 true，否则返回 false。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><code class="xref php php-obj docutils literal notranslate"><span class="pre">bool</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\HTTP\IncomingRequest::getVar">
+<span class="sig-name descname"><span class="pre">getVar</span></span><span class="sig-paren">(</span><span class="optional">[</span><em class="sig-param"><span class="pre">$index</span> <span class="pre">=</span> <span class="pre">null</span></em><span class="optional">[</span>, <em class="sig-param"><span class="pre">$filter</span> <span class="pre">=</span> <span class="pre">null</span></em><span class="optional">[</span>, <em class="sig-param"><span class="pre">$flags</span> <span class="pre">=</span> <span class="pre">null</span></em><span class="optional">]</span><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\HTTP\IncomingRequest::getVar" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$index</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string</span></code></span>) -- 要查找的变量名/键名。</p></li>
+<li><p><strong>$filter</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">int</span></code></span>) -- 要应用的过滤器类型。过滤器列表可在 <a class="reference external" href="https://www.php.net/manual/zh/filters.php">可用过滤器列表</a> 中找到。</p></li>
+<li><p><strong>$flags</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">int</span></code></span>) -- 要应用的标志。标志列表可在 <a class="reference external" href="https://www.php.net/manual/zh/filter.constants.php#filter.constants.flags.generic">过滤器标志</a> 中找到。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>如果未提供参数则返回 <code class="docutils literal notranslate"><span class="pre">$_REQUEST</span></code>；如果找到则返回 REQUEST 值，未找到则返回 null。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><code class="xref php php-obj docutils literal notranslate"><span class="pre">array|bool|float|int|object|string|null</span></code></span></p>
+</dd>
+</dl>
+<div class="admonition important">
+<p class="admonition-title">重要</p>
+<p>此方法仅为了向后兼容而存在。请勿在新项目中使用。即使已经在用，也建议换用其他更合适的方法。</p>
+</div>
+<p>此方法与 <code class="docutils literal notranslate"><span class="pre">getGet()</span></code> 完全相同，只是它获取的是 REQUEST 数据。</p>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\HTTP\IncomingRequest::getGet">
+<span class="sig-name descname"><span class="pre">getGet</span></span><span class="sig-paren">(</span><span class="optional">[</span><em class="sig-param"><span class="pre">$index</span> <span class="pre">=</span> <span class="pre">null</span></em><span class="optional">[</span>, <em class="sig-param"><span class="pre">$filter</span> <span class="pre">=</span> <span class="pre">null</span></em><span class="optional">[</span>, <em class="sig-param"><span class="pre">$flags</span> <span class="pre">=</span> <span class="pre">null</span></em><span class="optional">]</span><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\HTTP\IncomingRequest::getGet" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$index</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string</span></code></span>) -- 要查找的变量名/键名。</p></li>
+<li><p><strong>$filter</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">int</span></code></span>) -- 要应用的过滤器类型。过滤器列表可在 <a class="reference external" href="https://www.php.net/manual/zh/filters.php">可用过滤器列表</a> 中找到。</p></li>
+<li><p><strong>$flags</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">int</span></code></span>) -- 要应用的标志。标志列表可在 <a class="reference external" href="https://www.php.net/manual/zh/filter.constants.php#filter.constants.flags.generic">过滤器标志</a> 中找到。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>如果未提供参数则返回 <code class="docutils literal notranslate"><span class="pre">$_GET</span></code>；如果找到则返回 GET 值，未找到则返回 null。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><code class="xref php php-obj docutils literal notranslate"><span class="pre">array|bool|float|int|object|string|null</span></code></span></p>
+</dd>
+</dl>
+<p>第一个参数包含要查找的 GET 项名称：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getGet</span><span class="p">(</span><span class="s1">'some_data'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>如果要获取的项目不存在，该方法将返回 null。</p>
+<p>第二个可选参数支持通过 PHP 过滤器运行数据。将所需的过滤器类型作为第二个参数传入：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getGet</span><span class="p">(</span><span class="s1">'some_data'</span><span class="p">,</span> <span class="nx">FILTER_SANITIZE_FULL_SPECIAL_CHARS</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>若要返回所有 GET 项的数组，请在调用时不带任何参数。</p>
+<p>若要返回所有 GET 项并对其进行过滤，请将第一个参数设为 null，同时将第二个参数设为要使用的过滤器：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getGet</span><span class="p">(</span><span class="k">null</span><span class="p">,</span> <span class="nx">FILTER_SANITIZE_FULL_SPECIAL_CHARS</span><span class="p">);</span>
+<span class="c1">// returns all GET items with string sanitation</span>
+</pre></div>
+</div>
+<p>若要返回多个 GET 参数的数组，请将所有需要的键作为数组传入：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getGet</span><span class="p">([</span><span class="s1">'field1'</span><span class="p">,</span> <span class="s1">'field2'</span><span class="p">]);</span>
+</pre></div>
+</div>
+<p>此处规则相同，若要在检索参数时进行过滤，请将第二个参数设为要应用的过滤器类型：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getGet</span><span class="p">([</span><span class="s1">'field1'</span><span class="p">,</span> <span class="s1">'field2'</span><span class="p">],</span> <span class="nx">FILTER_SANITIZE_FULL_SPECIAL_CHARS</span><span class="p">);</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\HTTP\IncomingRequest::getPost">
+<span class="sig-name descname"><span class="pre">getPost</span></span><span class="sig-paren">(</span><span class="optional">[</span><em class="sig-param"><span class="pre">$index</span> <span class="pre">=</span> <span class="pre">null</span></em><span class="optional">[</span>, <em class="sig-param"><span class="pre">$filter</span> <span class="pre">=</span> <span class="pre">null</span></em><span class="optional">[</span>, <em class="sig-param"><span class="pre">$flags</span> <span class="pre">=</span> <span class="pre">null</span></em><span class="optional">]</span><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\HTTP\IncomingRequest::getPost" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$index</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string</span></code></span>) -- 要查找的变量名/键名。</p></li>
+<li><p><strong>$filter</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">int</span></code></span>) -- 要应用的过滤器类型。过滤器列表可在 <a class="reference external" href="https://www.php.net/manual/zh/filters.php">此处</a> 找到。</p></li>
+<li><p><strong>$flags</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">int</span></code></span>) -- 要应用的标志。标志列表可在 <a class="reference external" href="https://www.php.net/manual/zh/filter.constants.php#filter.constants.flags.generic">此处</a> 找到。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>如果未提供参数则返回 <code class="docutils literal notranslate"><span class="pre">$_POST</span></code>；如果找到则返回 POST 值，未找到则返回 null。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><code class="xref php php-obj docutils literal notranslate"><span class="pre">array|bool|float|int|object|string|null</span></code></span></p>
+</dd>
+</dl>
+<p>此方法与 <code class="docutils literal notranslate"><span class="pre">getGet()</span></code> 完全相同，只是它获取的是 POST 数据。</p>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\HTTP\IncomingRequest::getPostGet">
+<span class="sig-name descname"><span class="pre">getPostGet</span></span><span class="sig-paren">(</span><span class="optional">[</span><em class="sig-param"><span class="pre">$index</span> <span class="pre">=</span> <span class="pre">null</span></em><span class="optional">[</span>, <em class="sig-param"><span class="pre">$filter</span> <span class="pre">=</span> <span class="pre">null</span></em><span class="optional">[</span>, <em class="sig-param"><span class="pre">$flags</span> <span class="pre">=</span> <span class="pre">null</span></em><span class="optional">]</span><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\HTTP\IncomingRequest::getPostGet" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$index</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string</span></code></span>) -- 要查找的变量名/键名。</p></li>
+<li><p><strong>$filter</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">int</span></code></span>) -- 要应用的过滤器类型。过滤器列表可在 <a class="reference external" href="https://www.php.net/manual/zh/filters.php">可用过滤器列表</a> 中找到。</p></li>
+<li><p><strong>$flags</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">int</span></code></span>) -- 要应用的标志。标志列表可在 <a class="reference external" href="https://www.php.net/manual/zh/filter.constants.php#filter.constants.flags.generic">过滤器标志</a> 中找到。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>如果未指定参数，则返回合并后的 <code class="docutils literal notranslate"><span class="pre">$_POST</span></code> 和 <code class="docutils literal notranslate"><span class="pre">$_GET</span></code> （名称冲突时优先使用 POST 值）；否则先查找 POST 值，未找到则查找 GET 值，若均未找到则返回 null。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><code class="xref php php-obj docutils literal notranslate"><span class="pre">array|bool|float|int|object|string|null</span></code></span></p>
+</dd>
+</dl>
+<p>此方法的工作方式与 <code class="docutils literal notranslate"><span class="pre">getPost()</span></code> 和 <code class="docutils literal notranslate"><span class="pre">getGet()</span></code> 基本相同，只是将二者结合。它会同时在 POST 和 GET 流中搜索数据，先查找 POST，然后查找 GET：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getPostGet</span><span class="p">(</span><span class="s1">'field1'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>如果未指定索引，将返回合并后的 POST 和 GET 流。若发生名称冲突，将优先使用 POST 数据。</p>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\HTTP\IncomingRequest::getGetPost">
+<span class="sig-name descname"><span class="pre">getGetPost</span></span><span class="sig-paren">(</span><span class="optional">[</span><em class="sig-param"><span class="pre">$index</span> <span class="pre">=</span> <span class="pre">null</span></em><span class="optional">[</span>, <em class="sig-param"><span class="pre">$filter</span> <span class="pre">=</span> <span class="pre">null</span></em><span class="optional">[</span>, <em class="sig-param"><span class="pre">$flags</span> <span class="pre">=</span> <span class="pre">null</span></em><span class="optional">]</span><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\HTTP\IncomingRequest::getGetPost" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$index</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string</span></code></span>) -- 要查找的变量名/键名。</p></li>
+<li><p><strong>$filter</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">int</span></code></span>) -- 要应用的过滤器类型。过滤器列表可在 <a class="reference external" href="https://www.php.net/manual/zh/filters.php">可用过滤器列表</a> 中找到。</p></li>
+<li><p><strong>$flags</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">int</span></code></span>) -- 要应用的标志。标志列表可在 <a class="reference external" href="https://www.php.net/manual/zh/filter.constants.php#filter.constants.flags.generic">过滤器标志</a> 中找到。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>如果未指定参数，则返回合并后的 <code class="docutils literal notranslate"><span class="pre">$_GET</span></code> 和 <code class="docutils literal notranslate"><span class="pre">$_POST</span></code> （名称冲突时优先使用 GET 值）；否则先查找 GET 值，未找到则查找 POST 值，若均未找到则返回 null。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><code class="xref php php-obj docutils literal notranslate"><span class="pre">array|bool|float|int|object|string|null</span></code></span></p>
+</dd>
+</dl>
+<p>此方法的工作方式与 <code class="docutils literal notranslate"><span class="pre">getPost()</span></code> 和 <code class="docutils literal notranslate"><span class="pre">getGet()</span></code> 基本相同，只是将二者结合。它会同时在 GET 和 POST 流中搜索数据，先查找 GET，然后查找 POST：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getGetPost</span><span class="p">(</span><span class="s1">'field1'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>如果未指定索引，将返回合并后的 GET 和 POST 流。若发生名称冲突，将优先使用 GET 数据。</p>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\HTTP\IncomingRequest::getCookie">
+<span class="sig-name descname"><span class="pre">getCookie</span></span><span class="sig-paren">(</span><span class="optional">[</span><em class="sig-param"><span class="pre">$index</span> <span class="pre">=</span> <span class="pre">null</span></em><span class="optional">[</span>, <em class="sig-param"><span class="pre">$filter</span> <span class="pre">=</span> <span class="pre">null</span></em><span class="optional">[</span>, <em class="sig-param"><span class="pre">$flags</span> <span class="pre">=</span> <span class="pre">null</span></em><span class="optional">]</span><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\HTTP\IncomingRequest::getCookie" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$index</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">array|string|null</span></code></span>) -- COOKIE 名称</p></li>
+<li><p><strong>$filter</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">int</span></code></span>) -- 要应用的过滤器类型。过滤器列表可在 <a class="reference external" href="https://www.php.net/manual/zh/filters.php">可用过滤器列表</a> 中找到。</p></li>
+<li><p><strong>$flags</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">int</span></code></span>) -- 要应用的标志。标志列表可在 <a class="reference external" href="https://www.php.net/manual/zh/filter.constants.php#filter.constants.flags.generic">过滤器标志</a> 中找到。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>如果未提供参数则返回 <code class="docutils literal notranslate"><span class="pre">$_COOKIE</span></code>；如果找到则返回 COOKIE 值，未找到则返回 null。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><code class="xref php php-obj docutils literal notranslate"><span class="pre">array|bool|float|int|object|string|null</span></code></span></p>
+</dd>
+</dl>
+<p>此方法与 <code class="docutils literal notranslate"><span class="pre">getPost()</span></code> 和 <code class="docutils literal notranslate"><span class="pre">getGet()</span></code> 完全相同，只是它获取的是 Cookie 数据：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getCookie</span><span class="p">(</span><span class="s1">'some_cookie'</span><span class="p">);</span>
+<span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getCookie</span><span class="p">(</span><span class="s1">'some_cookie'</span><span class="p">,</span> <span class="nx">FILTER_SANITIZE_FULL_SPECIAL_CHARS</span><span class="p">);</span> <span class="c1">// with filter</span>
+</pre></div>
+</div>
+<p>若要返回多个 Cookie 值的数组，请将所有需要的键作为数组传入：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getCookie</span><span class="p">([</span><span class="s1">'some_cookie'</span><span class="p">,</span> <span class="s1">'some_cookie2'</span><span class="p">]);</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>与 <a class="reference internal" href="../helpers/cookie_helper.html"><span class="doc">Cookie 辅助函数</span></a> 中的 <a class="reference internal" href="../helpers/cookie_helper.html#get_cookie" title="get_cookie"><code class="xref php php-func docutils literal notranslate"><span class="pre">get_cookie()</span></code></a> 函数不同，此方法不会自动附加配置的 <code class="docutils literal notranslate"><span class="pre">Config\Cookie::$prefix</span></code> 值。</p>
+</div>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\HTTP\IncomingRequest::getServer">
+<span class="sig-name descname"><span class="pre">getServer</span></span><span class="sig-paren">(</span><span class="optional">[</span><em class="sig-param"><span class="pre">$index</span> <span class="pre">=</span> <span class="pre">null</span></em><span class="optional">[</span>, <em class="sig-param"><span class="pre">$filter</span> <span class="pre">=</span> <span class="pre">null</span></em><span class="optional">[</span>, <em class="sig-param"><span class="pre">$flags</span> <span class="pre">=</span> <span class="pre">null</span></em><span class="optional">]</span><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\HTTP\IncomingRequest::getServer" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$index</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">array|string|null</span></code></span>) -- 值名称</p></li>
+<li><p><strong>$filter</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">int</span></code></span>) -- 要应用的过滤器类型。过滤器列表可在 <a class="reference external" href="https://www.php.net/manual/zh/filters.php">可用过滤器列表</a> 中找到。</p></li>
+<li><p><strong>$flags</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">int</span></code></span>) -- 要应用的标志。标志列表可在 <a class="reference external" href="https://www.php.net/manual/zh/filter.constants.php#filter.constants.flags.generic">过滤器标志</a> 中找到。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>如果找到则返回 <code class="docutils literal notranslate"><span class="pre">$_SERVER</span></code> 项的值，未找到则返回 null。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><code class="xref php php-obj docutils literal notranslate"><span class="pre">array|bool|float|int|object|string|null</span></code></span></p>
+</dd>
+</dl>
+<p>此方法与 <code class="docutils literal notranslate"><span class="pre">getPost()</span></code>、<code class="docutils literal notranslate"><span class="pre">getGet()</span></code> 和 <code class="docutils literal notranslate"><span class="pre">getCookie()</span></code> 方法完全相同，只是它获取的是 Server 数据（<code class="docutils literal notranslate"><span class="pre">$_SERVER</span></code>）：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getServer</span><span class="p">(</span><span class="s1">'some_data'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>若要返回多个 <code class="docutils literal notranslate"><span class="pre">$_SERVER</span></code> 值的数组，请将所有需要的键作为数组传入。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getServer</span><span class="p">([</span><span class="s1">'SERVER_PROTOCOL'</span><span class="p">,</span> <span class="s1">'REQUEST_URI'</span><span class="p">]);</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\HTTP\IncomingRequest::getUserAgent">
+<span class="sig-name descname"><span class="pre">getUserAgent</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\HTTP\IncomingRequest::getUserAgent" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>SERVER 数据中的 User Agent 字符串；如果未找到则返回 null。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><a class="reference internal" href="../libraries/user_agent.html#CodeIgniter\HTTP\UserAgent" title="CodeIgniter\HTTP\UserAgent"><code class="xref php php-obj docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\UserAgent</span></code></a></span></p>
+</dd>
+</dl>
+<p>此方法从 SERVER 数据中返回 User Agent 实例：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getUserAgent</span><span class="p">();</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\HTTP\IncomingRequest::getPath">
+<span class="sig-name descname"><span class="pre">getPath</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\HTTP\IncomingRequest::getPath" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>当前相对于 baseURL 的 URI 路径</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string</span></code></span></p>
+</dd>
+</dl>
+<p>此方法返回当前相对于 baseURL 的 URI 路径。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>v4.4.0 之前，这是确定“当前 URI”最安全的方法，因为 <code class="docutils literal notranslate"><span class="pre">IncomingRequest::$uri</span></code> 可能无法识别应用程序中完整的基准 URL 配置。</p>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="request.html" class="btn btn-neutral float-left" title="Request 类" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="content_negotiation.html" class="btn btn-neutral float-right" title="内容协商" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2019-2026 CodeIgniter 基金会。
+      <span class="lastupdated">最后更新于 2026-12-11.
+      </span></p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+  
+<jinja2.runtime.BlockReference object at 0x7ff7b1948080>
+
+<div style="margin-top: 16px;">
+  <p>由 <a href="https://codeigniter.org.cn">CodeIgniter 中国开发者社区</a>翻译并制作</p>
+  <p style="margin-bottom: 0;">
+    <a href="https://github.com/CodeIgniter-Chinese/codeigniter4-user-guide" target="_blank">Github 简体中文翻译</a>
+    ·
+    <a href="https://codeigniter-chinese.github.io/codeigniter4-user-guide/codeigniter_user_guide.zip">离线版压缩包下载</a>
+    ·
+    <a href="https://codeigniter-chinese.github.io/codeigniter4-user-guide/CodeIgniter.pdf">PDF 版下载</a>
+  </p>
+</div>
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

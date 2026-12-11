@@ -1,0 +1,769 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生成测试数据 &mdash; CodeIgniter 4.7.2 中文手册|用户手册|用户指南|中文文档</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=34bb78ad" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/citheme.css?v=9c825943" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/citheme_dark.css?v=2b70fae9" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8538e4be"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/translations.js?v=beaddf03"></script>
+      <script src="../_static/js/citheme.js?v=e0bcfc84"></script>
+      <script src="../_static/js/carbon.js?v=b287325f"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="测试控制器" href="controllers.html" />
+    <link rel="prev" title="测试数据库" href="database.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/ci-logo-text.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../intro/index.html">欢迎使用 CodeIgniter4</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../intro/index.html">欢迎使用 CodeIgniter4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/requirements.html">服务器要求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/credits.html">贡献致谢</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/psr.html">PSR 兼容性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../license.html">许可协议</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">安装</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation/installing_composer.html">Composer 安装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/installing_manual.html">手动安装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/running.html">运行你的应用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/worker_mode.html">Worker 模式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/troubleshooting.html">故障排除</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/deployment.html">部署</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../changelogs/index.html">变更记录</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/upgrading.html">从旧版本升级</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/repositories.html">CodeIgniter 仓库</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/index.html">指南</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/first-app/index.html">构建第一个应用程序</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/api/index.html">REST API 入门</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/index.html">CodeIgniter4 概览</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/structure.html">应用程序结构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/mvc.html">模型、视图和控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/autoloader.html">自动加载文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/services.html">服务</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/factories.html">工厂</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/http.html">处理 HTTP 请求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/security.html">安全指南</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/goals.html">设计与架构目标</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../general/index.html">常规主题</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../general/configuration.html">配置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/urls.html">CodeIgniter URL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/helpers.html">辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/common_functions.html">全局函数和常量</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/logging.html">日志信息记录</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/errors.html">错误处理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/caching.html">网页缓存</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/ajax.html">AJAX 请求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/modules.html">代码模块</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/managing_apps.html">管理应用程序</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/environments.html">处理多环境</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../incoming/index.html">控制器和路由</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/routing.html">URI 路由</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/controllers.html">控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/filters.html">控制器过滤器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/controller_attributes.html">控制器注解</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/auto_routing_improved.html">自动路由（改进版）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/message.html">HTTP 消息</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/request.html">Request 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/incomingrequest.html">IncomingRequest 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/content_negotiation.html">内容协商</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/methodspoofing.html">HTTP 方法伪装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/restful.html">RESTful 资源处理</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../outgoing/index.html">构建响应</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/views.html">视图</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_renderer.html">视图渲染器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_layouts.html">视图布局</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_cells.html">视图单元</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_parser.html">视图解析器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_decorators.html">视图装饰器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/table.html">HTML Table 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/response.html">HTTP 响应</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/api_responses.html">API 响应</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/api_transformers.html">API 资源</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/csp.html">内容安全策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/localization.html">本地化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/alternative_php.html">在视图文件中使用 PHP 替代语法</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../database/index.html">数据库操作</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../database/examples.html">快速入门：使用示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/configuration.html">数据库配置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/connecting.html">连接数据库</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/queries.html">Running Queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/results.html">Generating Query Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/helpers.html">查询辅助方法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/query_builder.html">Query Builder Class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/transactions.html">Transactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/metadata.html">Getting Metadata</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/call_function.html">自定义函数调用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/events.html">数据库事件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/utilities.html">Database Utilities</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../models/index.html">数据建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../models/model.html">使用 CodeIgniter 的模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../models/entities.html">使用实体类</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../dbmgmt/index.html">管理数据库</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dbmgmt/forge.html">数据库 Forge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dbmgmt/migration.html">数据库迁移</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dbmgmt/seeds.html">数据库填充</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dbmgmt/db_commands.html">数据库命令</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../libraries/index.html">类库参考</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/caching.html">缓存驱动</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/cookies.html">Cookie 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/cors.html">跨域资源共享 (CORS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/curlrequest.html">CURLRequest 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/email.html">Email 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/encryption.html">加密服务</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/files.html">处理文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/file_collections.html">文件集合</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/honeypot.html">Honeypot 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/images.html">图像处理类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/pagination.html">分页</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/publisher.html">Publisher 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/security.html">Security 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/sessions.html">Session 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/throttler.html">Throttler 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/time.html">时间与日期</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/typography.html">Typography 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/uploaded_files.html">处理上传文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/uri.html">处理 URI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/user_agent.html">User Agent 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/validation.html">Validation 类</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../helpers/index.html">辅助函数</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/array_helper.html">数组辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/cookie_helper.html">Cookie 辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/date_helper.html">日期辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/filesystem_helper.html">文件系统辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/form_helper.html">表单辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/html_helper.html">HTML 辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/inflector_helper.html">Inflector 辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/number_helper.html">数字辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/security_helper.html">安全辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/test_helper.html">测试辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/text_helper.html">文本辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/url_helper.html">URL 辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/xml_helper.html">XML 辅助函数</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">测试</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="overview.html">入门指南</a></li>
+<li class="toctree-l2"><a class="reference internal" href="database.html">数据库</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">生成数据</a></li>
+<li class="toctree-l2"><a class="reference internal" href="controllers.html">测试控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="feature.html">HTTP 测试</a></li>
+<li class="toctree-l2"><a class="reference internal" href="response.html">测试响应</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html">测试 CLI 命令</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mocking.html">模拟</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark.html">基准测试</a></li>
+<li class="toctree-l2"><a class="reference internal" href="debugging.html">调试应用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="session_testing.html">Session 测试</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../cli/index.html">命令行使用</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_overview.html">CLI 概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_controllers.html">通过 CLI 运行控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/spark_commands.html">Spark 命令</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_commands.html">创建 Spark 命令</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_generators.html">CLI 生成器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_library.html">CLI 库</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_signals.html">CLI Signals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_request.html">CLIRequest 类</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extending/index.html">扩展 CodeIgniter</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../extending/core_classes.html">创建核心系统类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/common.html">替换通用函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/events.html">事件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/basecontroller.html">扩展控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/authentication.html">身份验证</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/composer_packages.html">创建 Composer 包</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/contributing.html">为 CodeIgniter 做贡献</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../libraries/official_packages.html">官方包</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">CodeIgniter</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">测试</a></li>
+      <li class="breadcrumb-item active">生成测试数据</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>生成测试数据<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>开发应用时，经常需要样本数据来运行测试。<code class="docutils literal notranslate"><span class="pre">Fabricator</span></code> 类
+借助 <a class="reference external" href="https://github.com/FakerPHP/Faker">Faker</a> 将模型转化为随机数据生成器。
+可在 Seed 文件或测试用例中使用 Fabricator 来生成模拟数据，用于单元测试。</p>
+<nav class="contents local" id="id2">
+<ul class="simple">
+<li><p><a class="reference internal" href="#id3" id="id14">支持的模型</a></p></li>
+<li><p><a class="reference internal" href="#fabricator" id="id15">加载 Fabricator</a></p></li>
+<li><p><a class="reference internal" href="#id4" id="id16">定义格式化器</a></p>
+<ul>
+<li><p><a class="reference internal" href="#id5" id="id17">高级格式化</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#id6" id="id18">设置修饰器</a></p></li>
+<li><p><a class="reference internal" href="#id8" id="id19">本地化</a></p></li>
+<li><p><a class="reference internal" href="#id9" id="id20">生成模拟数据</a></p></li>
+<li><p><a class="reference internal" href="#id10" id="id21">指定测试数据</a></p></li>
+<li><p><a class="reference internal" href="#id11" id="id22">测试辅助函数</a></p></li>
+<li><p><a class="reference internal" href="#id12" id="id23">表计数</a></p>
+<ul>
+<li><p><a class="reference internal" href="#id13" id="id24">方法</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="id3">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">支持的模型</a><a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Fabricator</span></code> 支持任何继承自框架核心模型 <code class="docutils literal notranslate"><span class="pre">CodeIgniter\Model</span></code> 的模型。
+如需使用自定义模型，确保其实现了 <code class="docutils literal notranslate"><span class="pre">CodeIgniter\Test\Interfaces\FabricatorModel</span></code> 接口即可：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Test\Interfaces\FabricatorModel</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">MyModel</span> <span class="k">implements</span> <span class="nx">FabricatorModel</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">find</span><span class="p">(</span><span class="nv">$id</span> <span class="o">=</span> <span class="k">null</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="c1">// TODO: Implement find() method.</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">insert</span><span class="p">(</span><span class="nv">$row</span> <span class="o">=</span> <span class="k">null</span><span class="p">,</span> <span class="nx">bool</span> <span class="nv">$returnID</span> <span class="o">=</span> <span class="k">true</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="c1">// TODO: Implement insert() method.</span>
+    <span class="p">}</span>
+
+    <span class="c1">// ...</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>除方法外，该接口还定义了一些目标模型所需的属性。详见接口源码。</p>
+</div>
+</section>
+<section id="fabricator">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">加载 Fabricator</a><a class="headerlink" href="#fabricator" title="Link to this heading"></a></h2>
+<p>最基本的用法是传入要操作的模型：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">App\Models\UserModel</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\Test\Fabricator</span><span class="p">;</span>
+
+<span class="nv">$fabricator</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Fabricator</span><span class="p">(</span><span class="nx">UserModel</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>参数可以是指定模型名称的字符串，也可以是模型实例：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">App\Models\UserModel</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\Test\Fabricator</span><span class="p">;</span>
+
+<span class="nv">$model</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">UserModel</span><span class="p">(</span><span class="nv">$testDbConnection</span><span class="p">);</span>
+
+<span class="nv">$fabricator</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Fabricator</span><span class="p">(</span><span class="nv">$model</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">定义格式化器</a><a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>Faker 通过格式化器来生成数据。未指定格式化器时，<code class="docutils literal notranslate"><span class="pre">Fabricator</span></code> 会
+根据字段名和模型属性自动推测最合适的格式化器，
+若推测失败则回退到 <code class="docutils literal notranslate"><span class="pre">$fabricator-&gt;defaultFormatter</span></code>。
+如果字段名恰好对应常见格式化器，或者不关心字段内容，自动推测可能够用，
+但多数情况下需要通过构造函数的第二个参数明确指定：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">App\Models\UserModel</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\Test\Fabricator</span><span class="p">;</span>
+
+<span class="nv">$formatters</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s1">'first'</span>  <span class="o">=&gt;</span> <span class="s1">'firstName'</span><span class="p">,</span>
+    <span class="s1">'email'</span>  <span class="o">=&gt;</span> <span class="s1">'email'</span><span class="p">,</span>
+    <span class="s1">'phone'</span>  <span class="o">=&gt;</span> <span class="s1">'phoneNumber'</span><span class="p">,</span>
+    <span class="s1">'avatar'</span> <span class="o">=&gt;</span> <span class="s1">'imageUrl'</span><span class="p">,</span>
+<span class="p">];</span>
+
+<span class="nv">$fabricator</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Fabricator</span><span class="p">(</span><span class="nx">UserModel</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="nv">$formatters</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>也可以在 Fabricator 初始化后通过 <code class="docutils literal notranslate"><span class="pre">setFormatters()</span></code> 方法更改格式化器。</p>
+<section id="id5">
+<h3><a class="toc-backref" href="#id17" role="doc-backlink">高级格式化</a><a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>有时格式化器的默认返回值并不够用。Faker Provider 的大多数格式化器都支持接收参数，从而进一步缩小随机数据的生成范围。Fabricator 会检查关联模型中是否定义了 <code class="docutils literal notranslate"><span class="pre">fake()</span></code> 方法，以便在该方法中精确定义模拟数据的格式：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">Faker\Generator</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">UserModel</span>
+<span class="p">{</span>
+    <span class="c1">// ...</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">fake</span><span class="p">(</span><span class="nx">Generator</span> <span class="o">&amp;</span><span class="nv">$faker</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="p">[</span>
+            <span class="s1">'first'</span>  <span class="o">=&gt;</span> <span class="nv">$faker</span><span class="o">-&gt;</span><span class="na">firstName</span><span class="p">(),</span>
+            <span class="s1">'email'</span>  <span class="o">=&gt;</span> <span class="nv">$faker</span><span class="o">-&gt;</span><span class="na">email</span><span class="p">(),</span>
+            <span class="s1">'phone'</span>  <span class="o">=&gt;</span> <span class="nv">$faker</span><span class="o">-&gt;</span><span class="na">phoneNumber</span><span class="p">(),</span>
+            <span class="s1">'avatar'</span> <span class="o">=&gt;</span> <span class="nx">\Faker\Provider\Image</span><span class="o">::</span><span class="na">imageUrl</span><span class="p">(</span><span class="mi">800</span><span class="p">,</span> <span class="mi">400</span><span class="p">),</span>
+            <span class="s1">'login'</span>  <span class="o">=&gt;</span> <span class="nx">config</span><span class="p">(</span><span class="s1">'Auth'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">allowRemembering</span> <span class="o">?</span> <span class="nb">date</span><span class="p">(</span><span class="s1">'Y-m-d'</span><span class="p">)</span> <span class="o">:</span> <span class="k">null</span><span class="p">,</span>
+        <span class="p">];</span>
+
+        <span class="cm">/*</span>
+<span class="cm">         * Or you can return a return type object.</span>
+
+<span class="cm">        return new User([</span>
+<span class="cm">            'first'  =&gt; $faker-&gt;firstName(),</span>
+<span class="cm">            'email'  =&gt; $faker-&gt;email(),</span>
+<span class="cm">            'phone'  =&gt; $faker-&gt;phoneNumber(),</span>
+<span class="cm">            'avatar' =&gt; \Faker\Provider\Image::imageUrl(800, 400),</span>
+<span class="cm">            'login'  =&gt; config('Auth')-&gt;allowRemembering ? date('Y-m-d') : null,</span>
+<span class="cm">        ]);</span>
+
+<span class="cm">        */</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>在此示例中，前三个值与先前的格式化器完全等效。但 <code class="docutils literal notranslate"><span class="pre">avatar</span></code> 请求了非默认的图像尺寸，<code class="docutils literal notranslate"><span class="pre">login</span></code> 则根据应用配置使用了条件逻辑，这两项需求均无法通过 <code class="docutils literal notranslate"><span class="pre">$formatters</span></code> 参数实现。</p>
+<p>为了将测试数据与生产模型分离，最佳实践是在测试支持目录中定义一个子类：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">namespace</span> <span class="nx">Tests\Support\Models</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">App\Models\UserModel</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">Faker\Generator</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">UserFabricator</span> <span class="k">extends</span> <span class="nx">UserModel</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">fake</span><span class="p">(</span><span class="nx">Generator</span> <span class="o">&amp;</span><span class="nv">$faker</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="c1">// ...</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id6">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">设置修饰器</a><a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.5.0.</span></p>
+</div>
+<p>Faker 提供三个特殊 Provider <code class="docutils literal notranslate"><span class="pre">unique()</span></code>、<code class="docutils literal notranslate"><span class="pre">optional()</span></code> 和 <code class="docutils literal notranslate"><span class="pre">valid()</span></code>，
+可在任何 Provider 之前调用。Fabricator 通过专用方法完全支持这些修饰器。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">App\Models\UserModel</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\Test\Fabricator</span><span class="p">;</span>
+
+<span class="nv">$fabricator</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Fabricator</span><span class="p">(</span><span class="nx">UserModel</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
+<span class="nv">$fabricator</span><span class="o">-&gt;</span><span class="na">setUnique</span><span class="p">(</span><span class="s1">'email'</span><span class="p">);</span> <span class="c1">// sets generated emails to be always unique</span>
+<span class="nv">$fabricator</span><span class="o">-&gt;</span><span class="na">setOptional</span><span class="p">(</span><span class="s1">'group_id'</span><span class="p">);</span> <span class="c1">// sets group id to be optional, with 50% chance to be `null`</span>
+<span class="nv">$fabricator</span><span class="o">-&gt;</span><span class="na">setValid</span><span class="p">(</span><span class="s1">'age'</span><span class="p">,</span> <span class="k">static</span> <span class="nx">fn</span> <span class="p">(</span><span class="nx">int</span> <span class="nv">$age</span><span class="p">)</span><span class="o">:</span> <span class="nx">bool</span> <span class="o">=&gt;</span> <span class="nv">$age</span> <span class="o">&gt;=</span> <span class="mi">18</span><span class="p">);</span> <span class="c1">// sets age to be 18 and above only</span>
+
+<span class="nv">$users</span> <span class="o">=</span> <span class="nv">$fabricator</span><span class="o">-&gt;</span><span class="na">make</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>字段名之后的参数会原样传递给修饰器。详见 <a class="reference external" href="https://fakerphp.github.io/#modifiers">Faker 修饰器文档</a>。</p>
+<p>除了调用 Fabricator 的方法外，如果模型使用了 <code class="docutils literal notranslate"><span class="pre">fake()</span></code> 方法，
+也可以直接使用 Faker 的修饰器。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Test\Fabricator</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">Faker\Generator</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">UserModel</span>
+<span class="p">{</span>
+    <span class="k">protected</span> <span class="nv">$table</span> <span class="o">=</span> <span class="s1">'users'</span><span class="p">;</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">fake</span><span class="p">(</span><span class="nx">Generator</span> <span class="o">&amp;</span><span class="nv">$faker</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="p">[</span>
+            <span class="s1">'first'</span>    <span class="o">=&gt;</span> <span class="nv">$faker</span><span class="o">-&gt;</span><span class="na">firstName</span><span class="p">(),</span>
+            <span class="s1">'email'</span>    <span class="o">=&gt;</span> <span class="nv">$faker</span><span class="o">-&gt;</span><span class="na">unique</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">email</span><span class="p">(),</span>
+            <span class="s1">'group_id'</span> <span class="o">=&gt;</span> <span class="nv">$faker</span><span class="o">-&gt;</span><span class="na">optional</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">passthrough</span><span class="p">(</span><span class="nb">mt_rand</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nx">Fabricator</span><span class="o">::</span><span class="na">getCount</span><span class="p">(</span><span class="s1">'groups'</span><span class="p">))),</span>
+        <span class="p">];</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id8">
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">本地化</a><a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<p>Faker 支持多种语言环境。查阅 Faker 文档了解哪些 Provider 支持所需语言环境。
+初始化 Fabricator 时，通过第三个参数指定语言环境：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">App\Models\UserModel</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\Test\Fabricator</span><span class="p">;</span>
+
+<span class="nv">$fabricator</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Fabricator</span><span class="p">(</span><span class="nx">UserModel</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="k">null</span><span class="p">,</span> <span class="s1">'fr_FR'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>未指定语言环境时，将使用 <strong>app/Config/App.php</strong> 中 <code class="docutils literal notranslate"><span class="pre">defaultLocale</span></code> 定义的值。
+可通过现有 Fabricator 的 <code class="docutils literal notranslate"><span class="pre">getLocale()</span></code> 方法检查其语言环境。</p>
+</section>
+<section id="id9">
+<h2><a class="toc-backref" href="#id20" role="doc-backlink">生成模拟数据</a><a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<p>正确初始化 Fabricator 后，使用 <code class="docutils literal notranslate"><span class="pre">make()</span></code> 命令即可轻松生成测试数据：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Test\Fabricator</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">Tests\Support\Models\UserFabricator</span><span class="p">;</span>
+
+<span class="nv">$fabricator</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Fabricator</span><span class="p">(</span><span class="nx">UserFabricator</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
+<span class="nv">$testUser</span>   <span class="o">=</span> <span class="nv">$fabricator</span><span class="o">-&gt;</span><span class="na">make</span><span class="p">();</span>
+<span class="nb">print_r</span><span class="p">(</span><span class="nv">$testUser</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>返回值可能如下：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="p">[</span>
+    <span class="s1">'first'</span>  <span class="o">=&gt;</span> <span class="s1">'Maynard'</span><span class="p">,</span>
+    <span class="s1">'email'</span>  <span class="o">=&gt;</span> <span class="s1">'king.alford@example.org'</span><span class="p">,</span>
+    <span class="s1">'phone'</span>  <span class="o">=&gt;</span> <span class="s1">'201-886-0269 x3767'</span><span class="p">,</span>
+    <span class="s1">'avatar'</span> <span class="o">=&gt;</span> <span class="s1">'http://lorempixel.com/800/400/'</span><span class="p">,</span>
+    <span class="s1">'login'</span>  <span class="o">=&gt;</span> <span class="k">null</span><span class="p">,</span>
+<span class="p">];</span>
+</pre></div>
+</div>
+<p>传入数量参数可批量生成：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$users</span> <span class="o">=</span> <span class="nv">$fabricator</span><span class="o">-&gt;</span><span class="na">make</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">make()</span></code> 的返回类型与模型定义的保持一致，也可以通过对应方法强制指定类型：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$userArray</span>  <span class="o">=</span> <span class="nv">$fabricator</span><span class="o">-&gt;</span><span class="na">makeArray</span><span class="p">();</span>
+<span class="nv">$userObject</span> <span class="o">=</span> <span class="nv">$fabricator</span><span class="o">-&gt;</span><span class="na">makeObject</span><span class="p">();</span>
+<span class="nv">$userEntity</span> <span class="o">=</span> <span class="nv">$fabricator</span><span class="o">-&gt;</span><span class="na">makeObject</span><span class="p">(</span><span class="s1">'App\Entities\User'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">make()</span></code> 的返回值可直接用于测试或手动插入数据库。此外，<code class="docutils literal notranslate"><span class="pre">Fabricator</span></code> 提供的 <code class="docutils literal notranslate"><span class="pre">create()</span></code> 方法可自动执行插入操作并返回结果。由于受模型回调、数据库格式化以及主键、时间戳等特殊字段的影响，<code class="docutils literal notranslate"><span class="pre">create()</span></code> 的返回值可能与 <code class="docutils literal notranslate"><span class="pre">make()</span></code> 有所不同。返回结果示例如下：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="p">[</span>
+    <span class="s1">'id'</span>         <span class="o">=&gt;</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="s1">'first'</span>      <span class="o">=&gt;</span> <span class="s1">'Rachel'</span><span class="p">,</span>
+    <span class="s1">'email'</span>      <span class="o">=&gt;</span> <span class="s1">'bradley72@gmail.com'</span><span class="p">,</span>
+    <span class="s1">'phone'</span>      <span class="o">=&gt;</span> <span class="s1">'741-241-2356'</span><span class="p">,</span>
+    <span class="s1">'avatar'</span>     <span class="o">=&gt;</span> <span class="s1">'http://lorempixel.com/800/400/'</span><span class="p">,</span>
+    <span class="s1">'login'</span>      <span class="o">=&gt;</span> <span class="k">null</span><span class="p">,</span>
+    <span class="s1">'created_at'</span> <span class="o">=&gt;</span> <span class="s1">'2020-05-08 14:52:10'</span><span class="p">,</span>
+    <span class="s1">'updated_at'</span> <span class="o">=&gt;</span> <span class="s1">'2020-05-08 14:52:10'</span><span class="p">,</span>
+<span class="p">];</span>
+</pre></div>
+</div>
+<p>与 <code class="docutils literal notranslate"><span class="pre">make()</span></code> 类似，可传入数量参数来批量执行插入并返回对象数组：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$users</span> <span class="o">=</span> <span class="nv">$fabricator</span><span class="o">-&gt;</span><span class="na">create</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>最后，若需在不实际使用数据库的情况下，使用完整的数据库对象进行测试，可为 <code class="docutils literal notranslate"><span class="pre">create()</span></code> 传入第二个参数来 Mock 对象。该操作无需访问数据库，即可返回包含上述额外数据库字段的对象：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$user</span> <span class="o">=</span> <span class="nv">$fabricator</span><span class="p">(</span><span class="k">null</span><span class="p">,</span> <span class="k">true</span><span class="p">);</span>
+
+<span class="nv">$this</span><span class="o">-&gt;</span><span class="na">assertIsNumeric</span><span class="p">(</span><span class="nv">$user</span><span class="o">-&gt;</span><span class="na">id</span><span class="p">);</span>
+<span class="nv">$this</span><span class="o">-&gt;</span><span class="na">dontSeeInDatabase</span><span class="p">(</span><span class="s1">'user'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'id'</span> <span class="o">=&gt;</span> <span class="nv">$user</span><span class="o">-&gt;</span><span class="na">id</span><span class="p">]);</span>
+</pre></div>
+</div>
+</section>
+<section id="id10">
+<h2><a class="toc-backref" href="#id21" role="doc-backlink">指定测试数据</a><a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<p>自动生成的数据固然方便，但有时需要在测试中为特定字段指定数值，同时又不希望改动原有的格式化器配置。无需为每种变体重复创建 Fabricator，通过 <code class="docutils literal notranslate"><span class="pre">setOverrides()</span></code> 方法即可为任意字段指定覆盖值：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$fabricator</span><span class="o">-&gt;</span><span class="na">setOverrides</span><span class="p">([</span><span class="s1">'first'</span> <span class="o">=&gt;</span> <span class="s1">'Bobby'</span><span class="p">]);</span>
+<span class="nv">$bobbyUser</span> <span class="o">=</span> <span class="nv">$fabricator</span><span class="o">-&gt;</span><span class="na">make</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>现在使用 <code class="docutils literal notranslate"><span class="pre">make()</span></code> 或 <code class="docutils literal notranslate"><span class="pre">create()</span></code> 生成的任何数据，<code class="docutils literal notranslate"><span class="pre">first</span></code> 字段始终为 &quot;Bobby&quot;：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="p">[</span>
+    <span class="s1">'first'</span>  <span class="o">=&gt;</span> <span class="s1">'Bobby'</span><span class="p">,</span>
+    <span class="s1">'email'</span>  <span class="o">=&gt;</span> <span class="s1">'latta.kindel@company.org'</span><span class="p">,</span>
+    <span class="s1">'phone'</span>  <span class="o">=&gt;</span> <span class="s1">'251-806-2169'</span><span class="p">,</span>
+    <span class="s1">'avatar'</span> <span class="o">=&gt;</span> <span class="s1">'http://lorempixel.com/800/400/'</span><span class="p">,</span>
+    <span class="s1">'login'</span>  <span class="o">=&gt;</span> <span class="k">null</span><span class="p">,</span>
+<span class="p">];</span>
+
+<span class="p">[</span>
+    <span class="s1">'first'</span>  <span class="o">=&gt;</span> <span class="s1">'Bobby'</span><span class="p">,</span>
+    <span class="s1">'email'</span>  <span class="o">=&gt;</span> <span class="s1">'melissa.strike@fabricon.us'</span><span class="p">,</span>
+    <span class="s1">'phone'</span>  <span class="o">=&gt;</span> <span class="s1">'525-214-2656 x23546'</span><span class="p">,</span>
+    <span class="s1">'avatar'</span> <span class="o">=&gt;</span> <span class="s1">'http://lorempixel.com/800/400/'</span><span class="p">,</span>
+    <span class="s1">'login'</span>  <span class="o">=&gt;</span> <span class="k">null</span><span class="p">,</span>
+<span class="p">];</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">setOverrides()</span></code> 接受第二个参数，用于指定该覆盖是持久的还是仅单次生效：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$fabricator</span><span class="o">-&gt;</span><span class="na">setOverrides</span><span class="p">([</span><span class="s1">'first'</span> <span class="o">=&gt;</span> <span class="s1">'Bobby'</span><span class="p">],</span> <span class="nv">$persist</span> <span class="o">=</span> <span class="k">false</span><span class="p">);</span>
+<span class="nv">$bobbyUser</span> <span class="o">=</span> <span class="nv">$fabricator</span><span class="o">-&gt;</span><span class="na">make</span><span class="p">();</span>
+<span class="nv">$bobbyUser</span> <span class="o">=</span> <span class="nv">$fabricator</span><span class="o">-&gt;</span><span class="na">make</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>注意第一次返回后 Fabricator 就不再使用覆盖值：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="p">[</span>
+    <span class="s1">'first'</span>  <span class="o">=&gt;</span> <span class="s1">'Bobby'</span><span class="p">,</span>
+    <span class="s1">'email'</span>  <span class="o">=&gt;</span> <span class="s1">'belingadon142@example.org'</span><span class="p">,</span>
+    <span class="s1">'phone'</span>  <span class="o">=&gt;</span> <span class="s1">'741-857-1933 x1351'</span><span class="p">,</span>
+    <span class="s1">'avatar'</span> <span class="o">=&gt;</span> <span class="s1">'http://lorempixel.com/800/400/'</span><span class="p">,</span>
+    <span class="s1">'login'</span>  <span class="o">=&gt;</span> <span class="k">null</span><span class="p">,</span>
+<span class="p">];</span>
+
+<span class="p">[</span>
+    <span class="s1">'first'</span>  <span class="o">=&gt;</span> <span class="s1">'Hans'</span><span class="p">,</span>
+    <span class="s1">'email'</span>  <span class="o">=&gt;</span> <span class="s1">'hoppifur@metraxalon.com'</span><span class="p">,</span>
+    <span class="s1">'phone'</span>  <span class="o">=&gt;</span> <span class="s1">'487-235-7006'</span><span class="p">,</span>
+    <span class="s1">'avatar'</span> <span class="o">=&gt;</span> <span class="s1">'http://lorempixel.com/800/400/'</span><span class="p">,</span>
+    <span class="s1">'login'</span>  <span class="o">=&gt;</span> <span class="k">null</span><span class="p">,</span>
+<span class="p">];</span>
+</pre></div>
+</div>
+<p>未传入第二个参数时，默认覆盖值会持续生效。</p>
+</section>
+<section id="id11">
+<h2><a class="toc-backref" href="#id22" role="doc-backlink">测试辅助函数</a><a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
+<p>很多时候测试只需要一个一次性的模拟对象。测试辅助函数提供
+<code class="docutils literal notranslate"><span class="pre">fake($model,</span> <span class="pre">$overrides,</span> <span class="pre">$persist</span> <span class="pre">=</span> <span class="pre">true)</span></code> 函数来实现此功能：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nx">helper</span><span class="p">(</span><span class="s1">'test'</span><span class="p">);</span>
+<span class="nv">$user</span> <span class="o">=</span> <span class="nx">fake</span><span class="p">(</span><span class="s1">'App\Models\UserModel'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'name'</span> <span class="o">=&gt;</span> <span class="s1">'Gerry'</span><span class="p">]);</span>
+</pre></div>
+</div>
+<p>等价于：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Test\Fabricator</span><span class="p">;</span>
+
+<span class="nv">$fabricator</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Fabricator</span><span class="p">(</span><span class="s1">'App\Models\UserModel'</span><span class="p">);</span>
+<span class="nv">$fabricator</span><span class="o">-&gt;</span><span class="na">setOverrides</span><span class="p">([</span><span class="s1">'name'</span> <span class="o">=&gt;</span> <span class="s1">'Gerry'</span><span class="p">]);</span>
+<span class="nv">$user</span> <span class="o">=</span> <span class="nv">$fabricator</span><span class="o">-&gt;</span><span class="na">create</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>如果只需要模拟对象而不想保存到数据库，可将 <code class="docutils literal notranslate"><span class="pre">persist</span></code> 参数设为 false。</p>
+</section>
+<section id="id12">
+<h2><a class="toc-backref" href="#id23" role="doc-backlink">表计数</a><a class="headerlink" href="#id12" title="Link to this heading"></a></h2>
+<p>模拟数据之间往往存在依赖关系。<code class="docutils literal notranslate"><span class="pre">Fabricator</span></code> 针对每张表维护了已生成模拟数据总数的静态计数。</p>
+<p>以“用户与组”的关系为例：若测试场景中需要创建不同规模的分组，可先利用 <code class="docutils literal notranslate"><span class="pre">Fabricator</span></code> 生成一批分组。随后在创建模拟用户时，为确保关联到有效的组 ID，可在模型的 <code class="docutils literal notranslate"><span class="pre">fake()</span></code> 方法中按如下方式编写：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Test\Fabricator</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">Faker\Generator</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">UserModel</span>
+<span class="p">{</span>
+    <span class="k">protected</span> <span class="nv">$table</span> <span class="o">=</span> <span class="s1">'users'</span><span class="p">;</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">fake</span><span class="p">(</span><span class="nx">Generator</span> <span class="o">&amp;</span><span class="nv">$faker</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="p">[</span>
+            <span class="s1">'first'</span>    <span class="o">=&gt;</span> <span class="nv">$faker</span><span class="o">-&gt;</span><span class="na">firstName</span><span class="p">(),</span>
+            <span class="s1">'email'</span>    <span class="o">=&gt;</span> <span class="nv">$faker</span><span class="o">-&gt;</span><span class="na">email</span><span class="p">(),</span>
+            <span class="s1">'group_id'</span> <span class="o">=&gt;</span> <span class="nb">mt_rand</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nx">Fabricator</span><span class="o">::</span><span class="na">getCount</span><span class="p">(</span><span class="s1">'groups'</span><span class="p">)),</span>
+        <span class="p">];</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>此时创建新用户即可确保其属于有效分组：<code class="docutils literal notranslate"><span class="pre">$user</span> <span class="pre">=</span> <span class="pre">fake(UserModel::class);</span></code></p>
+<section id="id13">
+<h3><a class="toc-backref" href="#id24" role="doc-backlink">方法</a><a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Fabricator</span></code> 内部管理计数，同时提供以下静态方法
+方便使用：</p>
+<section id="getcount-string-table-int">
+<h4>getCount(string $table): int<a class="headerlink" href="#getcount-string-table-int" title="Link to this heading"></a></h4>
+<p>返回指定表的当前计数值（默认：0）。</p>
+</section>
+<section id="setcount-string-table-int-count-int">
+<h4>setCount(string $table, int $count): int<a class="headerlink" href="#setcount-string-table-int-count-int" title="Link to this heading"></a></h4>
+<p>手动设置指定表的计数值，例如创建了一些未通过 Fabricator 生成的
+测试条目，但仍想将其计入总数。</p>
+</section>
+<section id="upcount-string-table-int">
+<h4>upCount(string $table): int<a class="headerlink" href="#upcount-string-table-int" title="Link to this heading"></a></h4>
+<p>将指定表的计数加一并返回新值。（<code class="docutils literal notranslate"><span class="pre">Fabricator::create()</span></code> 内部使用此方法）。</p>
+</section>
+<section id="downcount-string-table-int">
+<h4>downCount(string $table): int<a class="headerlink" href="#downcount-string-table-int" title="Link to this heading"></a></h4>
+<p>将指定表的计数减一并返回新值，例如删除了某个模拟条目
+但又想追踪此变更。</p>
+</section>
+<section id="resetcounts">
+<h4>resetCounts()<a class="headerlink" href="#resetcounts" title="Link to this heading"></a></h4>
+<p>重置所有计数。建议在测试用例之间调用（如果设置了
+<code class="docutils literal notranslate"><span class="pre">CIUnitTestCase::$refresh</span> <span class="pre">=</span> <span class="pre">true</span></code> 则会自动调用）。</p>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="database.html" class="btn btn-neutral float-left" title="测试数据库" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="controllers.html" class="btn btn-neutral float-right" title="测试控制器" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2019-2026 CodeIgniter 基金会。
+      <span class="lastupdated">最后更新于 2026-12-11.
+      </span></p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+  
+<jinja2.runtime.BlockReference object at 0x7ff7bd8dbdd0>
+
+<div style="margin-top: 16px;">
+  <p>由 <a href="https://codeigniter.org.cn">CodeIgniter 中国开发者社区</a>翻译并制作</p>
+  <p style="margin-bottom: 0;">
+    <a href="https://github.com/CodeIgniter-Chinese/codeigniter4-user-guide" target="_blank">Github 简体中文翻译</a>
+    ·
+    <a href="https://codeigniter-chinese.github.io/codeigniter4-user-guide/codeigniter_user_guide.zip">离线版压缩包下载</a>
+    ·
+    <a href="https://codeigniter-chinese.github.io/codeigniter4-user-guide/CodeIgniter.pdf">PDF 版下载</a>
+  </p>
+</div>
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

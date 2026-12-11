@@ -1,0 +1,1443 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cookie 类 &mdash; CodeIgniter 4.7.2 中文手册|用户手册|用户指南|中文文档</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=34bb78ad" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/citheme.css?v=9c825943" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/citheme_dark.css?v=2b70fae9" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8538e4be"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/translations.js?v=beaddf03"></script>
+      <script src="../_static/js/citheme.js?v=e0bcfc84"></script>
+      <script src="../_static/js/carbon.js?v=b287325f"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="跨域资源共享 (CORS)" href="cors.html" />
+    <link rel="prev" title="缓存驱动" href="caching.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/ci-logo-text.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../intro/index.html">欢迎使用 CodeIgniter4</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../intro/index.html">欢迎使用 CodeIgniter4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/requirements.html">服务器要求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/credits.html">贡献致谢</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/psr.html">PSR 兼容性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../license.html">许可协议</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">安装</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation/installing_composer.html">Composer 安装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/installing_manual.html">手动安装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/running.html">运行你的应用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/worker_mode.html">Worker 模式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/troubleshooting.html">故障排除</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/deployment.html">部署</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../changelogs/index.html">变更记录</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/upgrading.html">从旧版本升级</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/repositories.html">CodeIgniter 仓库</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/index.html">指南</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/first-app/index.html">构建第一个应用程序</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/api/index.html">REST API 入门</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/index.html">CodeIgniter4 概览</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/structure.html">应用程序结构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/mvc.html">模型、视图和控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/autoloader.html">自动加载文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/services.html">服务</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/factories.html">工厂</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/http.html">处理 HTTP 请求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/security.html">安全指南</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/goals.html">设计与架构目标</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../general/index.html">常规主题</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../general/configuration.html">配置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/urls.html">CodeIgniter URL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/helpers.html">辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/common_functions.html">全局函数和常量</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/logging.html">日志信息记录</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/errors.html">错误处理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/caching.html">网页缓存</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/ajax.html">AJAX 请求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/modules.html">代码模块</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/managing_apps.html">管理应用程序</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/environments.html">处理多环境</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../incoming/index.html">控制器和路由</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/routing.html">URI 路由</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/controllers.html">控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/filters.html">控制器过滤器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/controller_attributes.html">控制器注解</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/auto_routing_improved.html">自动路由（改进版）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/message.html">HTTP 消息</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/request.html">Request 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/incomingrequest.html">IncomingRequest 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/content_negotiation.html">内容协商</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/methodspoofing.html">HTTP 方法伪装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/restful.html">RESTful 资源处理</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../outgoing/index.html">构建响应</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/views.html">视图</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_renderer.html">视图渲染器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_layouts.html">视图布局</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_cells.html">视图单元</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_parser.html">视图解析器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_decorators.html">视图装饰器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/table.html">HTML Table 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/response.html">HTTP 响应</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/api_responses.html">API 响应</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/api_transformers.html">API 资源</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/csp.html">内容安全策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/localization.html">本地化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/alternative_php.html">在视图文件中使用 PHP 替代语法</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../database/index.html">数据库操作</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../database/examples.html">快速入门：使用示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/configuration.html">数据库配置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/connecting.html">连接数据库</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/queries.html">Running Queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/results.html">Generating Query Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/helpers.html">查询辅助方法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/query_builder.html">Query Builder Class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/transactions.html">Transactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/metadata.html">Getting Metadata</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/call_function.html">自定义函数调用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/events.html">数据库事件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/utilities.html">Database Utilities</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../models/index.html">数据建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../models/model.html">使用 CodeIgniter 的模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../models/entities.html">使用实体类</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../dbmgmt/index.html">管理数据库</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dbmgmt/forge.html">数据库 Forge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dbmgmt/migration.html">数据库迁移</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dbmgmt/seeds.html">数据库填充</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dbmgmt/db_commands.html">数据库命令</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">类库参考</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="caching.html">缓存驱动</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Cookie 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cors.html">跨域资源共享 (CORS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="curlrequest.html">CURLRequest 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="email.html">Email 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="encryption.html">加密服务</a></li>
+<li class="toctree-l2"><a class="reference internal" href="files.html">处理文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="file_collections.html">文件集合</a></li>
+<li class="toctree-l2"><a class="reference internal" href="honeypot.html">Honeypot 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="images.html">图像处理类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pagination.html">分页</a></li>
+<li class="toctree-l2"><a class="reference internal" href="publisher.html">Publisher 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="security.html">Security 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sessions.html">Session 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="throttler.html">Throttler 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="time.html">时间与日期</a></li>
+<li class="toctree-l2"><a class="reference internal" href="typography.html">Typography 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="uploaded_files.html">处理上传文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="uri.html">处理 URI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_agent.html">User Agent 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html">Validation 类</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../helpers/index.html">辅助函数</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/array_helper.html">数组辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/cookie_helper.html">Cookie 辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/date_helper.html">日期辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/filesystem_helper.html">文件系统辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/form_helper.html">表单辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/html_helper.html">HTML 辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/inflector_helper.html">Inflector 辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/number_helper.html">数字辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/security_helper.html">安全辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/test_helper.html">测试辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/text_helper.html">文本辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/url_helper.html">URL 辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/xml_helper.html">XML 辅助函数</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../testing/index.html">测试</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../testing/overview.html">入门指南</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/database.html">数据库</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/fabricator.html">生成数据</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/controllers.html">测试控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/feature.html">HTTP 测试</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/response.html">测试响应</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/cli.html">测试 CLI 命令</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/mocking.html">模拟</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/benchmark.html">基准测试</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/debugging.html">调试应用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/session_testing.html">Session 测试</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../cli/index.html">命令行使用</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_overview.html">CLI 概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_controllers.html">通过 CLI 运行控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/spark_commands.html">Spark 命令</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_commands.html">创建 Spark 命令</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_generators.html">CLI 生成器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_library.html">CLI 库</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_signals.html">CLI Signals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_request.html">CLIRequest 类</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extending/index.html">扩展 CodeIgniter</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../extending/core_classes.html">创建核心系统类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/common.html">替换通用函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/events.html">事件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/basecontroller.html">扩展控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/authentication.html">身份验证</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/composer_packages.html">创建 Composer 包</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/contributing.html">为 CodeIgniter 做贡献</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="official_packages.html">官方包</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">CodeIgniter</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">类库参考</a></li>
+      <li class="breadcrumb-item active">Cookie 类</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="cookie">
+<h1>Cookie 类<a class="headerlink" href="#cookie" title="Link to this heading"></a></h1>
+<p><strong>HTTP Cookie</strong> （网页 Cookie、浏览器 Cookie）是服务器发送到用户浏览器的一小段数据。浏览器可存储该数据，并在后续向同一服务器发送请求时将其回传。通常用于判断两个请求是否来自同一浏览器，例如保持用户登录状态，为无状态的 HTTP 协议记录状态信息。</p>
+<p>Cookie 主要用于三种场景：</p>
+<ul class="simple">
+<li><p><strong>会话管理</strong>：登录状态、购物车、游戏分数或服务器需要记住的其他信息</p></li>
+<li><p><strong>个性化</strong>：用户偏好、主题和其他设置</p></li>
+<li><p><strong>追踪</strong>：记录和分析用户行为</p></li>
+</ul>
+<p>为高效地向浏览器发送 Cookie，CodeIgniter 提供 <code class="docutils literal notranslate"><span class="pre">CodeIgniter\Cookie\Cookie</span></code> 类来抽象 Cookie 交互操作。</p>
+<nav class="contents local" id="id1">
+<ul class="simple">
+<li><p><a class="reference internal" href="#id2" id="id14">创建 Cookie</a></p>
+<ul>
+<li><p><a class="reference internal" href="#id3" id="id15">覆盖默认值</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#id5" id="id16">访问 Cookie 属性</a></p></li>
+<li><p><a class="reference internal" href="#id6" id="id17">不可变 Cookie</a></p></li>
+<li><p><a class="reference internal" href="#id7" id="id18">验证 Cookie 属性</a></p>
+<ul>
+<li><p><a class="reference internal" href="#name" id="id19">验证 Name 属性</a></p></li>
+<li><p><a class="reference internal" href="#prefix" id="id20">验证 Prefix 属性</a></p></li>
+<li><p><a class="reference internal" href="#samesite" id="id21">验证 SameSite 属性</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#id8" id="id22">发送 Cookie</a></p></li>
+<li><p><a class="reference internal" href="#cookie-store" id="id23">使用 Cookie Store</a></p>
+<ul>
+<li><p><a class="reference internal" href="#response-store" id="id24">从 Response 获取 Store</a></p></li>
+<li><p><a class="reference internal" href="#cookiestore" id="id25">创建 CookieStore</a></p></li>
+<li><p><a class="reference internal" href="#store-cookie" id="id26">检查 Store 中的 Cookie</a></p></li>
+<li><p><a class="reference internal" href="#id9" id="id27">获取 Store 中的 Cookie</a></p></li>
+<li><p><a class="reference internal" href="#id10" id="id28">在 Store 中添加/移除 Cookie</a></p></li>
+<li><p><a class="reference internal" href="#id11" id="id29">发送 Store 中的 Cookie</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#id12" id="id30">Cookie 个性化设置</a></p></li>
+<li><p><a class="reference internal" href="#id13" id="id31">类参考</a></p></li>
+</ul>
+</nav>
+<section id="id2">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">创建 Cookie</a><a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>目前可通过四种方式创建新的 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 值对象。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Cookie\Cookie</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">DateTime</span><span class="p">;</span>
+
+<span class="c1">// Using the constructor</span>
+<span class="nv">$cookie</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Cookie</span><span class="p">(</span>
+    <span class="s1">'remember_token'</span><span class="p">,</span>
+    <span class="s1">'f699c7fd18a8e082d0228932f3acd40e1ef5ef92efcedda32842a211d62f0aa6'</span><span class="p">,</span>
+    <span class="p">[</span>
+        <span class="s1">'expires'</span>  <span class="o">=&gt;</span> <span class="k">new</span> <span class="nx">DateTime</span><span class="p">(</span><span class="s1">'+2 hours'</span><span class="p">),</span>
+        <span class="s1">'prefix'</span>   <span class="o">=&gt;</span> <span class="s1">'__Secure-'</span><span class="p">,</span>
+        <span class="s1">'path'</span>     <span class="o">=&gt;</span> <span class="s1">'/'</span><span class="p">,</span>
+        <span class="s1">'domain'</span>   <span class="o">=&gt;</span> <span class="s1">''</span><span class="p">,</span>
+        <span class="s1">'secure'</span>   <span class="o">=&gt;</span> <span class="k">true</span><span class="p">,</span>
+        <span class="s1">'httponly'</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">,</span>
+        <span class="s1">'raw'</span>      <span class="o">=&gt;</span> <span class="k">false</span><span class="p">,</span>
+        <span class="s1">'samesite'</span> <span class="o">=&gt;</span> <span class="nx">Cookie</span><span class="o">::</span><span class="na">SAMESITE_LAX</span><span class="p">,</span>
+    <span class="p">],</span>
+<span class="p">);</span>
+
+<span class="c1">// Supplying a Set-Cookie header string</span>
+<span class="nv">$cookie</span> <span class="o">=</span> <span class="nx">Cookie</span><span class="o">::</span><span class="na">fromHeaderString</span><span class="p">(</span>
+    <span class="s1">'remember_token=f699c7fd18a8e082d0228932f3acd40e1ef5ef92efcedda32842a211d62f0aa6; Path=/; Secure; HttpOnly; SameSite=Lax'</span><span class="p">,</span>
+    <span class="k">false</span><span class="p">,</span> <span class="c1">// raw</span>
+<span class="p">);</span>
+
+<span class="c1">// Using the fluent builder interface</span>
+<span class="nv">$cookie</span> <span class="o">=</span> <span class="p">(</span><span class="k">new</span> <span class="nx">Cookie</span><span class="p">(</span><span class="s1">'remember_token'</span><span class="p">))</span>
+    <span class="o">-&gt;</span><span class="na">withValue</span><span class="p">(</span><span class="s1">'f699c7fd18a8e082d0228932f3acd40e1ef5ef92efcedda32842a211d62f0aa6'</span><span class="p">)</span>
+    <span class="o">-&gt;</span><span class="na">withPrefix</span><span class="p">(</span><span class="s1">'__Secure-'</span><span class="p">)</span>
+    <span class="o">-&gt;</span><span class="na">withExpires</span><span class="p">(</span><span class="k">new</span> <span class="nx">DateTime</span><span class="p">(</span><span class="s1">'+2 hours'</span><span class="p">))</span>
+    <span class="o">-&gt;</span><span class="na">withPath</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span>
+    <span class="o">-&gt;</span><span class="na">withDomain</span><span class="p">(</span><span class="s1">''</span><span class="p">)</span>
+    <span class="o">-&gt;</span><span class="na">withSecure</span><span class="p">(</span><span class="k">true</span><span class="p">)</span>
+    <span class="o">-&gt;</span><span class="na">withHTTPOnly</span><span class="p">(</span><span class="k">true</span><span class="p">)</span>
+    <span class="o">-&gt;</span><span class="na">withSameSite</span><span class="p">(</span><span class="nx">Cookie</span><span class="o">::</span><span class="na">SAMESITE_LAX</span><span class="p">);</span>
+
+<span class="c1">// Using the global function `cookie` which implicitly calls `new Cookie()`</span>
+<span class="nv">$cookie</span> <span class="o">=</span> <span class="nx">cookie</span><span class="p">(</span><span class="s1">'remember_token'</span><span class="p">,</span> <span class="s1">'f699c7fd18a8e082d0228932f3acd40e1ef5ef92efcedda32842a211d62f0aa6'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>构造 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 对象时，仅需 <code class="docutils literal notranslate"><span class="pre">name</span></code> 属性，其余均为可选。若未修改可选属性，将使用 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 类中保存的默认值。</p>
+<section id="id3">
+<h3><a class="toc-backref" href="#id15" role="doc-backlink">覆盖默认值</a><a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>要覆盖类中当前存储的默认值，可向静态方法 <code class="docutils literal notranslate"><span class="pre">Cookie::setDefaults()</span></code> 传入 <code class="docutils literal notranslate"><span class="pre">Config\Cookie</span></code> 实例或包含默认值的数组。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Cookie\Cookie</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">Config\Cookie</span> <span class="k">as</span> <span class="nx">CookieConfig</span><span class="p">;</span>
+
+<span class="c1">// pass in a Config\Cookie instance before constructing a Cookie class</span>
+<span class="nx">Cookie</span><span class="o">::</span><span class="na">setDefaults</span><span class="p">(</span><span class="nx">config</span><span class="p">(</span><span class="nx">CookieConfig</span><span class="o">::</span><span class="na">class</span><span class="p">));</span>
+<span class="nv">$cookie</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Cookie</span><span class="p">(</span><span class="s1">'login_token'</span><span class="p">);</span>
+
+<span class="c1">// pass in an array of defaults</span>
+<span class="nv">$myDefaults</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s1">'expires'</span>  <span class="o">=&gt;</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="s1">'samesite'</span> <span class="o">=&gt;</span> <span class="nx">Cookie</span><span class="o">::</span><span class="na">SAMESITE_STRICT</span><span class="p">,</span>
+<span class="p">];</span>
+<span class="nx">Cookie</span><span class="o">::</span><span class="na">setDefaults</span><span class="p">(</span><span class="nv">$myDefaults</span><span class="p">);</span>
+<span class="nv">$cookie</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Cookie</span><span class="p">(</span><span class="s1">'login_token'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>向 <code class="docutils literal notranslate"><span class="pre">Cookie::setDefaults()</span></code> 传入 <code class="docutils literal notranslate"><span class="pre">Config\Cookie</span></code> 实例或数组会覆盖当前默认值，并在传入新默认值前一直生效。</p>
+<section id="id4">
+<h4>临时更改默认值<a class="headerlink" href="#id4" title="Link to this heading"></a></h4>
+<p>若不希望此行为生效，仅需临时更改默认值，可利用 <code class="docutils literal notranslate"><span class="pre">Cookie::setDefaults()</span></code> 返回旧默认值数组的特性。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Cookie\Cookie</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">Config\Cookie</span> <span class="k">as</span> <span class="nx">CookieConfig</span><span class="p">;</span>
+
+<span class="nv">$oldDefaults</span> <span class="o">=</span> <span class="nx">Cookie</span><span class="o">::</span><span class="na">setDefaults</span><span class="p">(</span><span class="nx">config</span><span class="p">(</span><span class="nx">CookieConfig</span><span class="o">::</span><span class="na">class</span><span class="p">));</span>
+<span class="nv">$cookie</span>      <span class="o">=</span> <span class="k">new</span> <span class="nx">Cookie</span><span class="p">(</span><span class="s1">'my_token'</span><span class="p">,</span> <span class="s1">'muffins'</span><span class="p">);</span>
+
+<span class="c1">// return the old defaults</span>
+<span class="nx">Cookie</span><span class="o">::</span><span class="na">setDefaults</span><span class="p">(</span><span class="nv">$oldDefaults</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="id5">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">访问 Cookie 属性</a><a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>实例化后，可通过 getter 方法轻松访问 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 的属性。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Cookie\Cookie</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">DateTime</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">DateTimeZone</span><span class="p">;</span>
+
+<span class="nv">$cookie</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Cookie</span><span class="p">(</span>
+    <span class="s1">'remember_token'</span><span class="p">,</span>
+    <span class="s1">'f699c7fd18a8e082d0228932f3acd40e1ef5ef92efcedda32842a211d62f0aa6'</span><span class="p">,</span>
+    <span class="p">[</span>
+        <span class="s1">'expires'</span>  <span class="o">=&gt;</span> <span class="k">new</span> <span class="nx">DateTime</span><span class="p">(</span><span class="s1">'2025-02-14 00:00:00'</span><span class="p">,</span> <span class="k">new</span> <span class="nx">DateTimeZone</span><span class="p">(</span><span class="s1">'UTC'</span><span class="p">)),</span>
+        <span class="s1">'prefix'</span>   <span class="o">=&gt;</span> <span class="s1">'__Secure-'</span><span class="p">,</span>
+        <span class="s1">'path'</span>     <span class="o">=&gt;</span> <span class="s1">'/'</span><span class="p">,</span>
+        <span class="s1">'domain'</span>   <span class="o">=&gt;</span> <span class="s1">''</span><span class="p">,</span>
+        <span class="s1">'secure'</span>   <span class="o">=&gt;</span> <span class="k">true</span><span class="p">,</span>
+        <span class="s1">'httponly'</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">,</span>
+        <span class="s1">'raw'</span>      <span class="o">=&gt;</span> <span class="k">false</span><span class="p">,</span>
+        <span class="s1">'samesite'</span> <span class="o">=&gt;</span> <span class="nx">Cookie</span><span class="o">::</span><span class="na">SAMESITE_LAX</span><span class="p">,</span>
+    <span class="p">],</span>
+<span class="p">);</span>
+
+<span class="nv">$cookie</span><span class="o">-&gt;</span><span class="na">getName</span><span class="p">();</span>             <span class="c1">// 'remember_token'</span>
+<span class="nv">$cookie</span><span class="o">-&gt;</span><span class="na">getPrefix</span><span class="p">();</span>           <span class="c1">// '__Secure-'</span>
+<span class="nv">$cookie</span><span class="o">-&gt;</span><span class="na">getPrefixedName</span><span class="p">();</span>     <span class="c1">// '__Secure-remember_token'</span>
+<span class="nv">$cookie</span><span class="o">-&gt;</span><span class="na">getExpiresTimestamp</span><span class="p">();</span> <span class="c1">// UNIX timestamp</span>
+<span class="nv">$cookie</span><span class="o">-&gt;</span><span class="na">getExpiresString</span><span class="p">();</span>    <span class="c1">// 'Fri, 14 Feb 2025 00:00:00 GMT'</span>
+<span class="nv">$cookie</span><span class="o">-&gt;</span><span class="na">isExpired</span><span class="p">();</span>           <span class="c1">// false</span>
+<span class="nv">$cookie</span><span class="o">-&gt;</span><span class="na">getMaxAge</span><span class="p">();</span>           <span class="c1">// the difference from time() to expires</span>
+<span class="nv">$cookie</span><span class="o">-&gt;</span><span class="na">isRaw</span><span class="p">();</span>               <span class="c1">// false</span>
+<span class="nv">$cookie</span><span class="o">-&gt;</span><span class="na">isSecure</span><span class="p">();</span>            <span class="c1">// true</span>
+<span class="nv">$cookie</span><span class="o">-&gt;</span><span class="na">getPath</span><span class="p">();</span>             <span class="c1">// '/'</span>
+<span class="nv">$cookie</span><span class="o">-&gt;</span><span class="na">getDomain</span><span class="p">();</span>           <span class="c1">// ''</span>
+<span class="nv">$cookie</span><span class="o">-&gt;</span><span class="na">isHTTPOnly</span><span class="p">();</span>          <span class="c1">// true</span>
+<span class="nv">$cookie</span><span class="o">-&gt;</span><span class="na">getSameSite</span><span class="p">();</span>         <span class="c1">// 'Lax'</span>
+
+<span class="c1">// additional getter</span>
+<span class="nv">$cookie</span><span class="o">-&gt;</span><span class="na">getId</span><span class="p">();</span> <span class="c1">// '__Secure-remember_token;;/'</span>
+
+<span class="c1">// when using `setcookie()`'s alternative signature on PHP 7.3+</span>
+<span class="c1">// you can easily use the `getOptions()` method to supply the</span>
+<span class="c1">// $options parameter</span>
+<span class="nv">$cookie</span><span class="o">-&gt;</span><span class="na">getOptions</span><span class="p">();</span>
+</pre></div>
+</div>
+</section>
+<section id="id6">
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">不可变 Cookie</a><a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>新的 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 实例是 HTTP Cookie 的不可变值对象表示。因其不可变性，修改实例的任意属性不会影响原实例，修改操作 <strong>始终</strong> 返回新实例，需保留该新实例才能使用。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Cookie\Cookie</span><span class="p">;</span>
+
+<span class="nv">$cookie</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Cookie</span><span class="p">(</span><span class="s1">'login_token'</span><span class="p">,</span> <span class="s1">'admin'</span><span class="p">);</span>
+<span class="nv">$cookie</span><span class="o">-&gt;</span><span class="na">getName</span><span class="p">();</span> <span class="c1">// 'login_token'</span>
+
+<span class="nv">$cookie</span><span class="o">-&gt;</span><span class="na">withName</span><span class="p">(</span><span class="s1">'remember_token'</span><span class="p">);</span>
+<span class="nv">$cookie</span><span class="o">-&gt;</span><span class="na">getName</span><span class="p">();</span> <span class="c1">// 'login_token'</span>
+
+<span class="nv">$new</span> <span class="o">=</span> <span class="nv">$cookie</span><span class="o">-&gt;</span><span class="na">withName</span><span class="p">(</span><span class="s1">'remember_token'</span><span class="p">);</span>
+<span class="nv">$new</span><span class="o">-&gt;</span><span class="na">getName</span><span class="p">();</span> <span class="c1">// 'remember_token'</span>
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">验证 Cookie 属性</a><a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>HTTP Cookie 受多项规范约束，必须遵守才能被浏览器接受。因此创建或修改 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 的某些属性时，会进行验证以确保符合规范。</p>
+<p>若存在违规情况，将抛出 <code class="docutils literal notranslate"><span class="pre">CookieException</span></code> 异常。</p>
+<section id="name">
+<h3><a class="toc-backref" href="#id19" role="doc-backlink">验证 Name 属性</a><a class="headerlink" href="#name" title="Link to this heading"></a></h3>
+<p>Cookie 名称可使用任意 US-ASCII 字符，但以下字符除外：</p>
+<ul class="simple">
+<li><p>控制字符</p></li>
+<li><p>空格或制表符</p></li>
+<li><p>分隔符，如 <code class="docutils literal notranslate"><span class="pre">(</span> <span class="pre">)</span> <span class="pre">&lt;</span> <span class="pre">&gt;</span> <span class="pre">&#64;</span> <span class="pre">,</span> <span class="pre">;</span> <span class="pre">:</span> <span class="pre">\</span> <span class="pre">&quot;</span> <span class="pre">/</span> <span class="pre">[</span> <span class="pre">]</span> <span class="pre">?</span> <span class="pre">=</span> <span class="pre">{</span> <span class="pre">}</span></code></p></li>
+</ul>
+<p>若将 <code class="docutils literal notranslate"><span class="pre">$raw</span></code> 参数设为 <code class="docutils literal notranslate"><span class="pre">true</span></code>，验证将更为严格。因为 PHP 的 <a class="reference external" href="https://www.php.net/manual/zh/function.setcookie.php">setcookie()</a> 和 <a class="reference external" href="https://www.php.net/manual/zh/function.setrawcookie.php">setrawcookie()</a> 会拒绝名称无效的 Cookie。此外，Cookie 名称不能为空字符串。</p>
+</section>
+<section id="prefix">
+<h3><a class="toc-backref" href="#id20" role="doc-backlink">验证 Prefix 属性</a><a class="headerlink" href="#prefix" title="Link to this heading"></a></h3>
+<p>使用 <code class="docutils literal notranslate"><span class="pre">__Secure-</span></code> 前缀时，Cookie 必须设置 <code class="docutils literal notranslate"><span class="pre">$secure</span></code> 标志为 <code class="docutils literal notranslate"><span class="pre">true</span></code>。若使用 <code class="docutils literal notranslate"><span class="pre">__Host-</span></code> 前缀，Cookie 必须满足以下条件：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">$secure</span></code> 标志设为 <code class="docutils literal notranslate"><span class="pre">true</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">$domain</span></code> 为空</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">$path</span></code> 必须为 <code class="docutils literal notranslate"><span class="pre">/</span></code></p></li>
+</ul>
+</section>
+<section id="samesite">
+<h3><a class="toc-backref" href="#id21" role="doc-backlink">验证 SameSite 属性</a><a class="headerlink" href="#samesite" title="Link to this heading"></a></h3>
+<p>SameSite 属性接受三个值：</p>
+<ul class="simple">
+<li><p><strong>Lax</strong>：常规跨站点子请求（如向第三方网站加载图片或框架）不发送 Cookie，但用户导航到源站点时（如点击链接）会发送。</p></li>
+<li><p><strong>Strict</strong>：Cookie 仅在第一方上下文中发送，不会随第三方网站发起的请求一起发送。</p></li>
+<li><p><strong>None</strong>：Cookie 在所有上下文中发送，即响应第一方和跨源请求时均会发送。</p></li>
+</ul>
+<p>CodeIgniter 允许将 SameSite 属性设为空字符串。传入空字符串时，将使用 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 类中保存的默认 SameSite 设置。可通过上述 <code class="docutils literal notranslate"><span class="pre">Cookie::setDefaults()</span></code> 方法更改默认 SameSite 设置。</p>
+<p>近期 Cookie 规范已变更，现代浏览器若未提供 SameSite 值，则默认使用 <code class="docutils literal notranslate"><span class="pre">Lax</span></code>。若将 SameSite 设为空字符串且默认 SameSite 也为空字符串，Cookie 将被赋予 <code class="docutils literal notranslate"><span class="pre">Lax</span></code> 值。</p>
+<p>若 SameSite 设为 <code class="docutils literal notranslate"><span class="pre">None</span></code>，需确保 <code class="docutils literal notranslate"><span class="pre">Secure</span></code> 也设为 <code class="docutils literal notranslate"><span class="pre">true</span></code>。</p>
+<p>写入 SameSite 属性时，<code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 类不区分大小写地接受以上任一值。也可使用类常量简化操作。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Cookie\Cookie</span><span class="p">;</span>
+
+<span class="nx">Cookie</span><span class="o">::</span><span class="na">SAMESITE_LAX</span><span class="p">;</span>    <span class="c1">// 'Lax'</span>
+<span class="nx">Cookie</span><span class="o">::</span><span class="na">SAMESITE_STRICT</span><span class="p">;</span> <span class="c1">// 'Strict'</span>
+<span class="nx">Cookie</span><span class="o">::</span><span class="na">SAMESITE_NONE</span><span class="p">;</span>   <span class="c1">// 'None'</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id8">
+<h2><a class="toc-backref" href="#id22" role="doc-backlink">发送 Cookie</a><a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<p>在 Response 对象的 <code class="docutils literal notranslate"><span class="pre">CookieStore</span></code> 中设置 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 对象，框架会自动发送这些 Cookie。</p>
+<p>使用 <a class="reference internal" href="../outgoing/response.html#CodeIgniter\HTTP\Response::setCookie" title="CodeIgniter\HTTP\Response::setCookie"><code class="xref php php-meth docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Response::setCookie()</span></code></a> 进行设置：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Cookie\Cookie</span><span class="p">;</span>
+
+<span class="nv">$response</span> <span class="o">=</span> <span class="nx">service</span><span class="p">(</span><span class="s1">'response'</span><span class="p">);</span>
+
+<span class="nv">$cookie</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Cookie</span><span class="p">(</span>
+    <span class="s1">'remember_token'</span><span class="p">,</span>
+    <span class="s1">'f699c7fd18a8e082d0228932f3acd40e1ef5ef92efcedda32842a211d62f0aa6'</span><span class="p">,</span>
+    <span class="p">[</span>
+        <span class="s1">'max-age'</span> <span class="o">=&gt;</span> <span class="mi">3600</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="c1">// Expires in 2 hours</span>
+    <span class="p">],</span>
+<span class="p">);</span>
+
+<span class="nv">$response</span><span class="o">-&gt;</span><span class="na">setCookie</span><span class="p">(</span><span class="nv">$cookie</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>也可使用 <a class="reference internal" href="../helpers/cookie_helper.html#set_cookie" title="set_cookie"><code class="xref php php-func docutils literal notranslate"><span class="pre">set_cookie()</span></code></a> 辅助函数：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Cookie\Cookie</span><span class="p">;</span>
+
+<span class="nx">helper</span><span class="p">(</span><span class="s1">'cookie'</span><span class="p">);</span>
+
+<span class="nv">$cookie</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Cookie</span><span class="p">(</span>
+    <span class="s1">'remember_token'</span><span class="p">,</span>
+    <span class="s1">'f699c7fd18a8e082d0228932f3acd40e1ef5ef92efcedda32842a211d62f0aa6'</span><span class="p">,</span>
+    <span class="p">[</span>
+        <span class="s1">'max-age'</span> <span class="o">=&gt;</span> <span class="mi">3600</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="c1">// Expires in 2 hours</span>
+    <span class="p">],</span>
+<span class="p">);</span>
+
+<span class="nx">set_cookie</span><span class="p">(</span><span class="nv">$cookie</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="cookie-store">
+<h2><a class="toc-backref" href="#id23" role="doc-backlink">使用 Cookie Store</a><a class="headerlink" href="#cookie-store" title="Link to this heading"></a></h2>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>通常无需直接使用 CookieStore。</p>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">CookieStore</span></code> 类表示 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 对象的不可变集合。</p>
+<section id="response-store">
+<h3><a class="toc-backref" href="#id24" role="doc-backlink">从 Response 获取 Store</a><a class="headerlink" href="#response-store" title="Link to this heading"></a></h3>
+<p>可从当前 <code class="docutils literal notranslate"><span class="pre">Response</span></code> 对象访问 <code class="docutils literal notranslate"><span class="pre">CookieStore</span></code> 实例。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$cookieStore</span> <span class="o">=</span> <span class="nx">service</span><span class="p">(</span><span class="s1">'response'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">getCookieStore</span><span class="p">();</span>
+</pre></div>
+</div>
+</section>
+<section id="cookiestore">
+<h3><a class="toc-backref" href="#id25" role="doc-backlink">创建 CookieStore</a><a class="headerlink" href="#cookiestore" title="Link to this heading"></a></h3>
+<p>CodeIgniter 提供另外三种方式创建 <code class="docutils literal notranslate"><span class="pre">CookieStore</span></code> 新实例。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Cookie\Cookie</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\Cookie\CookieStore</span><span class="p">;</span>
+
+<span class="c1">// Passing an array of `Cookie` objects in the constructor</span>
+<span class="nv">$store</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">CookieStore</span><span class="p">([</span>
+    <span class="k">new</span> <span class="nx">Cookie</span><span class="p">(</span><span class="s1">'login_token'</span><span class="p">),</span>
+    <span class="k">new</span> <span class="nx">Cookie</span><span class="p">(</span><span class="s1">'remember_token'</span><span class="p">),</span>
+<span class="p">]);</span>
+
+<span class="c1">// Passing an array of `Set-Cookie` header strings</span>
+<span class="nv">$store</span> <span class="o">=</span> <span class="nx">CookieStore</span><span class="o">::</span><span class="na">fromCookieHeaders</span><span class="p">([</span>
+    <span class="s1">'remember_token=me; Path=/; SameSite=Lax'</span><span class="p">,</span>
+    <span class="s1">'login_token=admin; Path=/; SameSite=Lax'</span><span class="p">,</span>
+<span class="p">]);</span>
+
+<span class="c1">// using the global `cookies` function</span>
+<span class="nv">$store</span> <span class="o">=</span> <span class="nx">cookies</span><span class="p">([</span><span class="k">new</span> <span class="nx">Cookie</span><span class="p">(</span><span class="s1">'login_token'</span><span class="p">)],</span> <span class="k">false</span><span class="p">);</span>
+
+<span class="c1">// retrieving the `CookieStore` instance saved in our current `Response` object</span>
+<span class="nv">$store</span> <span class="o">=</span> <span class="nx">cookies</span><span class="p">();</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>使用全局 <a class="reference internal" href="../general/common_functions.html#cookies" title="cookies"><code class="xref php php-func docutils literal notranslate"><span class="pre">cookies()</span></code></a> 函数时，仅当第二个参数 <code class="docutils literal notranslate"><span class="pre">$getGlobal</span></code> 设为 <code class="docutils literal notranslate"><span class="pre">false</span></code> 时才会使用传入的 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 数组。</p>
+</div>
+</section>
+<section id="store-cookie">
+<h3><a class="toc-backref" href="#id26" role="doc-backlink">检查 Store 中的 Cookie</a><a class="headerlink" href="#store-cookie" title="Link to this heading"></a></h3>
+<p>检查 <code class="docutils literal notranslate"><span class="pre">CookieStore</span></code> 实例中是否存在 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 对象，可使用以下方式：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Cookie\Cookie</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\Cookie\CookieStore</span><span class="p">;</span>
+
+<span class="c1">// check if cookie is in the current cookie collection</span>
+<span class="nv">$store</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">CookieStore</span><span class="p">([</span>
+    <span class="k">new</span> <span class="nx">Cookie</span><span class="p">(</span><span class="s1">'login_token'</span><span class="p">),</span>
+    <span class="k">new</span> <span class="nx">Cookie</span><span class="p">(</span><span class="s1">'remember_token'</span><span class="p">),</span>
+<span class="p">]);</span>
+<span class="nv">$store</span><span class="o">-&gt;</span><span class="na">has</span><span class="p">(</span><span class="s1">'login_token'</span><span class="p">);</span>
+
+<span class="c1">// check if cookie is in the current Response's cookie collection</span>
+<span class="nx">cookies</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">has</span><span class="p">(</span><span class="s1">'login_token'</span><span class="p">);</span>
+<span class="nx">service</span><span class="p">(</span><span class="s1">'response'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">hasCookie</span><span class="p">(</span><span class="s1">'remember_token'</span><span class="p">);</span>
+
+<span class="c1">// using the cookie helper to check the current Response</span>
+<span class="c1">// not available to v4.1.1 and lower</span>
+<span class="nx">helper</span><span class="p">(</span><span class="s1">'cookie'</span><span class="p">);</span>
+<span class="nx">has_cookie</span><span class="p">(</span><span class="s1">'login_token'</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="id9">
+<h3><a class="toc-backref" href="#id27" role="doc-backlink">获取 Store 中的 Cookie</a><a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>从 Cookie 集合中获取 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 实例非常简单：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Cookie\Cookie</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\Cookie\CookieStore</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">Config\Services</span><span class="p">;</span>
+
+<span class="c1">// getting cookie in the current cookie collection</span>
+<span class="nv">$store</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">CookieStore</span><span class="p">([</span>
+    <span class="k">new</span> <span class="nx">Cookie</span><span class="p">(</span><span class="s1">'login_token'</span><span class="p">),</span>
+    <span class="k">new</span> <span class="nx">Cookie</span><span class="p">(</span><span class="s1">'remember_token'</span><span class="p">),</span>
+<span class="p">]);</span>
+<span class="nv">$store</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'login_token'</span><span class="p">);</span>
+
+<span class="c1">// getting cookie in the current Response's cookie collection</span>
+<span class="nx">cookies</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'login_token'</span><span class="p">);</span>
+<span class="nx">service</span><span class="p">(</span><span class="s1">'response'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">getCookie</span><span class="p">(</span><span class="s1">'remember_token'</span><span class="p">);</span>
+
+<span class="c1">// using the cookie helper to get cookie from the Response's cookie collection</span>
+<span class="nx">helper</span><span class="p">(</span><span class="s1">'cookie'</span><span class="p">);</span>
+<span class="nx">get_cookie</span><span class="p">(</span><span class="s1">'remember_token'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>直接从 <code class="docutils literal notranslate"><span class="pre">CookieStore</span></code> 获取 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 实例时，无效名称将抛出 <code class="docutils literal notranslate"><span class="pre">CookieException</span></code> 异常。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// throws CookieException</span>
+<span class="nv">$store</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'unknown_cookie'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>从当前 <code class="docutils literal notranslate"><span class="pre">Response</span></code> 的 Cookie 集合获取 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 实例时，无效名称仅返回 <code class="docutils literal notranslate"><span class="pre">null</span></code>。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nx">cookies</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'unknown_cookie'</span><span class="p">);</span> <span class="c1">// null</span>
+</pre></div>
+</div>
+<p>从 <code class="docutils literal notranslate"><span class="pre">Response</span></code> 获取 Cookie 时若未提供参数，将显示 Store 中的所有 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 对象。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nx">cookies</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">display</span><span class="p">();</span> <span class="c1">// array of Cookie objects</span>
+
+<span class="c1">// or even from the Response</span>
+<span class="nx">service</span><span class="p">(</span><span class="s1">'response'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">getCookies</span><span class="p">();</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>辅助函数 <a class="reference internal" href="../helpers/cookie_helper.html#get_cookie" title="get_cookie"><code class="xref php php-func docutils literal notranslate"><span class="pre">get_cookie()</span></code></a> 从当前 <code class="docutils literal notranslate"><span class="pre">Request</span></code> 对象而非 <code class="docutils literal notranslate"><span class="pre">Response</span></code> 获取 Cookie。该函数检查 <code class="docutils literal notranslate"><span class="pre">$_COOKIE</span></code> 数组中是否设置了该 Cookie 并立即获取。</p>
+</div>
+</section>
+<section id="id10">
+<h3><a class="toc-backref" href="#id28" role="doc-backlink">在 Store 中添加/移除 Cookie</a><a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>如前所述，<code class="docutils literal notranslate"><span class="pre">CookieStore</span></code> 对象不可变。需保存修改后的实例才能继续操作，原实例保持不变。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Cookie\Cookie</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\Cookie\CookieStore</span><span class="p">;</span>
+
+<span class="nv">$store</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">CookieStore</span><span class="p">([</span>
+    <span class="k">new</span> <span class="nx">Cookie</span><span class="p">(</span><span class="s1">'login_token'</span><span class="p">),</span>
+    <span class="k">new</span> <span class="nx">Cookie</span><span class="p">(</span><span class="s1">'remember_token'</span><span class="p">),</span>
+<span class="p">]);</span>
+
+<span class="c1">// adding a new Cookie instance</span>
+<span class="nv">$new</span> <span class="o">=</span> <span class="nv">$store</span><span class="o">-&gt;</span><span class="na">put</span><span class="p">(</span><span class="k">new</span> <span class="nx">Cookie</span><span class="p">(</span><span class="s1">'admin_token'</span><span class="p">,</span> <span class="s1">'yes'</span><span class="p">));</span>
+
+<span class="c1">// removing a Cookie instance</span>
+<span class="nv">$new</span> <span class="o">=</span> <span class="nv">$store</span><span class="o">-&gt;</span><span class="na">remove</span><span class="p">(</span><span class="s1">'login_token'</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>从 Store 移除 Cookie <strong>不会</strong> 从浏览器中删除。若要从浏览器删除 Cookie，必须将同名空值 Cookie 放入 Store。</p>
+</div>
+<p>与当前 <code class="docutils literal notranslate"><span class="pre">Response</span></code> 对象中的 Store Cookie 交互时，可安全地添加或删除 Cookie，无需担心 Cookie 集合的不可变性。<code class="docutils literal notranslate"><span class="pre">Response</span></code> 对象会用修改后的实例替换原实例。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nx">service</span><span class="p">(</span><span class="s1">'response'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">setCookie</span><span class="p">(</span><span class="s1">'admin_token'</span><span class="p">,</span> <span class="s1">'yes'</span><span class="p">);</span>
+<span class="nx">service</span><span class="p">(</span><span class="s1">'response'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">deleteCookie</span><span class="p">(</span><span class="s1">'login_token'</span><span class="p">);</span>
+
+<span class="c1">// using the cookie helper</span>
+<span class="nx">helper</span><span class="p">(</span><span class="s1">'cookie'</span><span class="p">);</span>
+<span class="nx">set_cookie</span><span class="p">(</span><span class="s1">'admin_token'</span><span class="p">,</span> <span class="s1">'yes'</span><span class="p">);</span>
+<span class="nx">delete_cookie</span><span class="p">(</span><span class="s1">'login_token'</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="id11">
+<h3><a class="toc-backref" href="#id29" role="doc-backlink">发送 Store 中的 Cookie</a><a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<div class="admonition important">
+<p class="admonition-title">重要</p>
+<p>此方法自 4.1.6 版本起已弃用，并在 4.6.0 版本中移除。</p>
+</div>
+<p>通常无需手动发送 Cookie，CodeIgniter 会自动处理。但若确实需要手动发送，可使用 <code class="docutils literal notranslate"><span class="pre">dispatch</span></code> 方法。与发送其他标头一样，需先通过 <code class="docutils literal notranslate"><span class="pre">headers_sent()</span></code> 检查标头是否尚未发送。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Cookie\Cookie</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\Cookie\CookieStore</span><span class="p">;</span>
+
+<span class="nv">$store</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">CookieStore</span><span class="p">([</span>
+    <span class="k">new</span> <span class="nx">Cookie</span><span class="p">(</span><span class="s1">'login_token'</span><span class="p">),</span>
+    <span class="k">new</span> <span class="nx">Cookie</span><span class="p">(</span><span class="s1">'remember_token'</span><span class="p">),</span>
+<span class="p">]);</span>
+
+<span class="nv">$store</span><span class="o">-&gt;</span><span class="na">dispatch</span><span class="p">();</span> <span class="c1">// After dispatch, the collection is now empty.</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id12">
+<h2><a class="toc-backref" href="#id30" role="doc-backlink">Cookie 个性化设置</a><a class="headerlink" href="#id12" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 类内置合理的默认值，确保 Cookie 对象创建顺畅。但可通过修改 <strong>app/Config/Cookie.php</strong> 文件中的 <code class="docutils literal notranslate"><span class="pre">Config\Cookie</span></code> 类来定义自定义设置。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>设置</p></th>
+<th class="head"><p>选项/类型</p></th>
+<th class="head"><p>默认值</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>$prefix</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">''</span></code></p></td>
+<td><p>添加到 Cookie 名称的前缀。</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>$expires</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DateTimeInterface|string|int</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>过期时间戳。</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>$path</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/</span></code></p></td>
+<td><p>Cookie 的路径属性。</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>$domain</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">''</span></code></p></td>
+<td><p>Cookie 的域名属性（可带尾部斜杠）。</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>$secure</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code>/<code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>是否仅通过 HTTPS 发送。</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>$httponly</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code>/<code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>是否对 JavaScript 不可访问。</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>$samesite</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Lax</span></code>/<code class="docutils literal notranslate"><span class="pre">None</span></code>/<code class="docutils literal notranslate"><span class="pre">Strict</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Lax</span></code></p></td>
+<td><p>SameSite 属性。</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>$raw</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code>/<code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>是否使用 <code class="docutils literal notranslate"><span class="pre">setrawcookie()</span></code> 发送。</p></td>
+</tr>
+</tbody>
+</table>
+<p>运行时可使用 <code class="docutils literal notranslate"><span class="pre">Cookie::setDefaults()</span></code> 方法手动提供新的默认值。</p>
+</section>
+<section id="id13">
+<h2><a class="toc-backref" href="#id31" role="doc-backlink">类参考</a><a class="headerlink" href="#id13" title="Link to this heading"></a></h2>
+<dl class="php class" id="namespace-CodeIgniter\Cookie">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie">
+<em class="property"><span class="pre">class</span> </em><span class="sig-prename descclassname"><span class="pre">CodeIgniter\Cookie\</span></span><span class="sig-name descname"><span class="pre">Cookie</span></span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie" title="Link to this definition"></a></dt>
+<dd><dl class="php staticmethod">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::setDefaults">
+<em class="property"><span class="pre">static</span> </em><span class="sig-name descname"><span class="pre">setDefaults</span></span><span class="sig-paren">(</span><span class="optional">[</span><em class="sig-param"><span class="pre">$config</span> <span class="pre">=</span> <span class="pre">[]</span></em><span class="optional">]</span><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::setDefaults" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$config</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">\Config\Cookie|array</span></code></span>) -- 配置数组或实例</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><code class="xref php php-obj docutils literal notranslate"><span class="pre">array</span></code></span></p>
+</dd>
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>旧的默认值</p>
+</dd>
+</dl>
+<p>通过注入 <code class="docutils literal notranslate"><span class="pre">Config\Cookie</span></code> 配置或数组的值，为 Cookie 实例设置默认属性。</p>
+</dd></dl>
+
+<dl class="php staticmethod">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::fromHeaderString">
+<em class="property"><span class="pre">static</span> </em><span class="sig-name descname"><span class="pre">fromHeaderString</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">string</span> <span class="pre">$header</span></em><span class="optional">[</span>, <em class="sig-param"><span class="pre">bool</span> <span class="pre">$raw</span> <span class="pre">=</span> <span class="pre">false</span></em><span class="optional">]</span><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::fromHeaderString" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$header</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string</span></code></span>) -- <code class="docutils literal notranslate"><span class="pre">Set-Cookie</span></code> 标头字符串</p></li>
+<li><p><strong>$raw</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">bool</span></code></span>) -- 是否不对 Cookie 进行 URL 编码并通过 <code class="docutils literal notranslate"><span class="pre">setrawcookie()</span></code> 发送</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">Cookie</span></code></p>
+</dd>
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 实例</p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">CookieException</span></code></p>
+</dd>
+</dl>
+<p>从 <code class="docutils literal notranslate"><span class="pre">Set-Cookie</span></code> 标头创建新的 Cookie 实例。</p>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::__construct">
+<span class="sig-name descname"><span class="pre">__construct</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">string</span> <span class="pre">$name</span></em><span class="optional">[</span>, <em class="sig-param"><span class="pre">string</span> <span class="pre">$value</span> <span class="pre">=</span> <span class="pre">''</span></em><span class="optional">[</span>, <em class="sig-param"><span class="pre">array</span> <span class="pre">$options</span> <span class="pre">=</span> <span class="pre">[]</span></em><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::__construct" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$name</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string</span></code></span>) -- Cookie 名称</p></li>
+<li><p><strong>$value</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string</span></code></span>) -- Cookie 值</p></li>
+<li><p><strong>$options</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">array</span></code></span>) -- Cookie 选项</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">Cookie</span></code></p>
+</dd>
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 实例</p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">CookieException</span></code></p>
+</dd>
+</dl>
+<p>构造新的 Cookie 实例。</p>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::getId">
+<span class="sig-name descname"><span class="pre">getId</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::getId" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string</span></code></span></p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>Cookie 集合中索引使用的 ID。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::getPrefix">
+<span class="sig-name descname"><span class="pre">getPrefix</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">string</span></span></span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::getPrefix" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::getName">
+<span class="sig-name descname"><span class="pre">getName</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">string</span></span></span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::getName" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::getPrefixedName">
+<span class="sig-name descname"><span class="pre">getPrefixedName</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">string</span></span></span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::getPrefixedName" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::getValue">
+<span class="sig-name descname"><span class="pre">getValue</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">string</span></span></span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::getValue" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::getExpiresTimestamp">
+<span class="sig-name descname"><span class="pre">getExpiresTimestamp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::getExpiresTimestamp" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::getExpiresString">
+<span class="sig-name descname"><span class="pre">getExpiresString</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">string</span></span></span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::getExpiresString" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::isExpired">
+<span class="sig-name descname"><span class="pre">isExpired</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::isExpired" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::getMaxAge">
+<span class="sig-name descname"><span class="pre">getMaxAge</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::getMaxAge" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::getDomain">
+<span class="sig-name descname"><span class="pre">getDomain</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">string</span></span></span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::getDomain" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::getPath">
+<span class="sig-name descname"><span class="pre">getPath</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">string</span></span></span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::getPath" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::isSecure">
+<span class="sig-name descname"><span class="pre">isSecure</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::isSecure" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::isHTTPOnly">
+<span class="sig-name descname"><span class="pre">isHTTPOnly</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::isHTTPOnly" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::getSameSite">
+<span class="sig-name descname"><span class="pre">getSameSite</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">string</span></span></span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::getSameSite" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::isRaw">
+<span class="sig-name descname"><span class="pre">isRaw</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::isRaw" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::getOptions">
+<span class="sig-name descname"><span class="pre">getOptions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">array</span></span></span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::getOptions" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::withRaw">
+<span class="sig-name descname"><span class="pre">withRaw</span></span><span class="sig-paren">(</span><span class="optional">[</span><em class="sig-param"><span class="pre">bool</span> <span class="pre">$raw</span> <span class="pre">=</span> <span class="pre">true</span></em><span class="optional">]</span><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::withRaw" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$raw</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">bool</span></code></span>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">Cookie</span></code></p>
+</dd>
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>新的 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 实例</p>
+</dd>
+</dl>
+<p>创建带有更新 URL 编码选项的新 Cookie。</p>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::withPrefix">
+<span class="sig-name descname"><span class="pre">withPrefix</span></span><span class="sig-paren">(</span><span class="optional">[</span><em class="sig-param"><span class="pre">string</span> <span class="pre">$prefix</span> <span class="pre">=</span> <span class="pre">''</span></em><span class="optional">]</span><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::withPrefix" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$prefix</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string</span></code></span>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">Cookie</span></code></p>
+</dd>
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>新的 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 实例</p>
+</dd>
+</dl>
+<p>创建带有新前缀的新 Cookie。</p>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::withName">
+<span class="sig-name descname"><span class="pre">withName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">string</span> <span class="pre">$name</span></em><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::withName" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$name</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string</span></code></span>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">Cookie</span></code></p>
+</dd>
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>新的 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 实例</p>
+</dd>
+</dl>
+<p>创建带有新名称的新 Cookie。</p>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::withValue">
+<span class="sig-name descname"><span class="pre">withValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">string</span> <span class="pre">$value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::withValue" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$value</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string</span></code></span>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">Cookie</span></code></p>
+</dd>
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>新的 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 实例</p>
+</dd>
+</dl>
+<p>创建带有新值的新 Cookie。</p>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::withExpires">
+<span class="sig-name descname"><span class="pre">withExpires</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">$expires</span></em><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::withExpires" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$expires</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">DateTimeInterface|string|int</span></code></span>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">Cookie</span></code></p>
+</dd>
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>新的 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 实例</p>
+</dd>
+</dl>
+<p>创建带有新过期时间的新 Cookie。</p>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::withExpired">
+<span class="sig-name descname"><span class="pre">withExpired</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::withExpired" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">Cookie</span></code></p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>新的 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 实例</p>
+</dd>
+</dl>
+<p>创建将从浏览器中过期的新 Cookie。</p>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::withNeverExpiring">
+<span class="sig-name descname"><span class="pre">withNeverExpiring</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::withNeverExpiring" title="Link to this definition"></a></dt>
+<dd><div class="admonition important">
+<p class="admonition-title">重要</p>
+<p>此方法自 4.2.6 版本起已弃用，并在 4.6.0 版本中移除。</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$name</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string</span></code></span>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">Cookie</span></code></p>
+</dd>
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>新的 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 实例</p>
+</dd>
+</dl>
+<p>创建几乎永不过期的新 Cookie。</p>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::withDomain">
+<span class="sig-name descname"><span class="pre">withDomain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">?string</span> <span class="pre">$domain</span></em><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::withDomain" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$domain</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string|null</span></code></span>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">Cookie</span></code></p>
+</dd>
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>新的 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 实例</p>
+</dd>
+</dl>
+<p>创建带有新域名的新 Cookie。</p>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::withPath">
+<span class="sig-name descname"><span class="pre">withPath</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">?string</span> <span class="pre">$path</span></em><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::withPath" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$path</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string|null</span></code></span>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">Cookie</span></code></p>
+</dd>
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>新的 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 实例</p>
+</dd>
+</dl>
+<p>创建带有新路径的新 Cookie。</p>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::withSecure">
+<span class="sig-name descname"><span class="pre">withSecure</span></span><span class="sig-paren">(</span><span class="optional">[</span><em class="sig-param"><span class="pre">bool</span> <span class="pre">$secure</span> <span class="pre">=</span> <span class="pre">true</span></em><span class="optional">]</span><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::withSecure" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$secure</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">bool</span></code></span>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">Cookie</span></code></p>
+</dd>
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>新的 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 实例</p>
+</dd>
+</dl>
+<p>创建带有新 &quot;Secure&quot; 属性的新 Cookie。</p>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::withHTTPOnly">
+<span class="sig-name descname"><span class="pre">withHTTPOnly</span></span><span class="sig-paren">(</span><span class="optional">[</span><em class="sig-param"><span class="pre">bool</span> <span class="pre">$httponly</span> <span class="pre">=</span> <span class="pre">true</span></em><span class="optional">]</span><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::withHTTPOnly" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$httponly</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">bool</span></code></span>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">Cookie</span></code></p>
+</dd>
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>新的 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 实例</p>
+</dd>
+</dl>
+<p>创建带有新 &quot;HttpOnly&quot; 属性的新 Cookie。</p>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::withSameSite">
+<span class="sig-name descname"><span class="pre">withSameSite</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">string</span> <span class="pre">$samesite</span></em><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::withSameSite" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$samesite</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string</span></code></span>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">Cookie</span></code></p>
+</dd>
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>新的 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 实例</p>
+</dd>
+</dl>
+<p>创建带有新 &quot;SameSite&quot; 属性的新 Cookie。</p>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::toHeaderString">
+<span class="sig-name descname"><span class="pre">toHeaderString</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::toHeaderString" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string</span></code></span></p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>返回可作为标头字符串传递的字符串表示。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\Cookie::toArray">
+<span class="sig-name descname"><span class="pre">toArray</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\Cookie\Cookie::toArray" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><code class="xref php php-obj docutils literal notranslate"><span class="pre">array</span></code></span></p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>返回 Cookie 实例的数组表示。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="php class">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\CookieStore">
+<em class="property"><span class="pre">class</span> </em><span class="sig-prename descclassname"><span class="pre">CodeIgniter\Cookie\</span></span><span class="sig-name descname"><span class="pre">CookieStore</span></span><a class="headerlink" href="#CodeIgniter\Cookie\CookieStore" title="Link to this definition"></a></dt>
+<dd><dl class="php staticmethod">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\CookieStore::fromCookieHeaders">
+<em class="property"><span class="pre">static</span> </em><span class="sig-name descname"><span class="pre">fromCookieHeaders</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">array</span> <span class="pre">$headers</span></em><span class="optional">[</span>, <em class="sig-param"><span class="pre">bool</span> <span class="pre">$raw</span> <span class="pre">=</span> <span class="pre">false</span></em><span class="optional">]</span><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\Cookie\CookieStore::fromCookieHeaders" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$header</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">array</span></code></span>) -- <code class="docutils literal notranslate"><span class="pre">Set-Cookie</span></code> 标头数组</p></li>
+<li><p><strong>$raw</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">bool</span></code></span>) -- 是否不使用 URL 编码</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">CookieStore</span></code></p>
+</dd>
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">CookieStore</span></code> 实例</p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">CookieException</span></code></p>
+</dd>
+</dl>
+<p>从 <code class="docutils literal notranslate"><span class="pre">Set-Cookie</span></code> 标头数组创建 CookieStore。</p>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\CookieStore::__construct">
+<span class="sig-name descname"><span class="pre">__construct</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">array</span> <span class="pre">$cookies</span></em><span class="sig-paren">)</span><a class="headerlink" href="#CodeIgniter\Cookie\CookieStore::__construct" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$cookies</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">array</span></code></span>) -- <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 对象数组</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">CookieStore</span></code></p>
+</dd>
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">CookieStore</span></code> 实例</p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">CookieException</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\CookieStore::has">
+<span class="sig-name descname"><span class="pre">has</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">string</span> <span class="pre">$name</span></em><span class="optional">[</span>, <em class="sig-param"><span class="pre">string</span> <span class="pre">$prefix</span> <span class="pre">=</span> <span class="pre">''</span></em><span class="optional">[</span>, <em class="sig-param"><span class="pre">?string</span> <span class="pre">$value</span> <span class="pre">=</span> <span class="pre">null</span></em><span class="optional">]</span><span class="optional">]</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#CodeIgniter\Cookie\CookieStore::has" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$name</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string</span></code></span>) -- Cookie 名称</p></li>
+<li><p><strong>$prefix</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string</span></code></span>) -- Cookie 前缀</p></li>
+<li><p><strong>$value</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string|null</span></code></span>) -- Cookie 值</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><code class="xref php php-obj docutils literal notranslate"><span class="pre">bool</span></code></span></p>
+</dd>
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>检查集合中是否存在由名称和前缀标识的 <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> 对象。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\CookieStore::get">
+<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">string</span> <span class="pre">$name</span></em><span class="optional">[</span>, <em class="sig-param"><span class="pre">string</span> <span class="pre">$prefix</span> <span class="pre">=</span> <span class="pre">''</span></em><span class="optional">]</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Cookie</span></span></span><a class="headerlink" href="#CodeIgniter\Cookie\CookieStore::get" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$name</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string</span></code></span>) -- Cookie 名称</p></li>
+<li><p><strong>$prefix</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string</span></code></span>) -- Cookie 前缀</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">Cookie</span></code></p>
+</dd>
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>按名称和前缀检索 Cookie 实例。</p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">CookieException</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\CookieStore::put">
+<span class="sig-name descname"><span class="pre">put</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">Cookie</span> <span class="pre">$cookie</span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">CookieStore</span></span></span><a class="headerlink" href="#CodeIgniter\Cookie\CookieStore::put" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$cookie</strong> (<span><a class="reference internal" href="#CodeIgniter\Cookie\Cookie" title="CodeIgniter\Cookie\Cookie"><code class="xref php php-obj docutils literal notranslate"><span class="pre">Cookie</span></code></a></span>) -- Cookie 对象</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">CookieStore</span></code></p>
+</dd>
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>新的 <code class="docutils literal notranslate"><span class="pre">CookieStore</span></code> 实例</p>
+</dd>
+</dl>
+<p>存储新 Cookie 并返回新集合，原集合保持不变。</p>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\CookieStore::remove">
+<span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">string</span> <span class="pre">$name</span></em><span class="optional">[</span>, <em class="sig-param"><span class="pre">string</span> <span class="pre">$prefix</span> <span class="pre">=</span> <span class="pre">''</span></em><span class="optional">]</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">CookieStore</span></span></span><a class="headerlink" href="#CodeIgniter\Cookie\CookieStore::remove" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>$name</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string</span></code></span>) -- Cookie 名称</p></li>
+<li><p><strong>$prefix</strong> (<span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string</span></code></span>) -- Cookie 前缀</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">CookieStore</span></code></p>
+</dd>
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>新的 <code class="docutils literal notranslate"><span class="pre">CookieStore</span></code> 实例</p>
+</dd>
+</dl>
+<p>从集合中移除 Cookie 并返回更新后的集合，原集合保持不变。</p>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\CookieStore::dispatch">
+<span class="sig-name descname"><span class="pre">dispatch</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">void</span></span></span><a class="headerlink" href="#CodeIgniter\Cookie\CookieStore::dispatch" title="Link to this definition"></a></dt>
+<dd><div class="admonition important">
+<p class="admonition-title">重要</p>
+<p>此方法自 4.1.6 版本起已弃用，并在 4.6.0 版本中移除。</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><code class="xref php php-obj docutils literal notranslate"><span class="pre">void</span></code></span></p>
+</dd>
+</dl>
+<p>发送 Store 中的所有 Cookie。</p>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\CookieStore::display">
+<span class="sig-name descname"><span class="pre">display</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">array</span></span></span><a class="headerlink" href="#CodeIgniter\Cookie\CookieStore::display" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><code class="xref php php-obj docutils literal notranslate"><span class="pre">array</span></code></span></p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>返回 Store 中的所有 Cookie 实例。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="php method">
+<dt class="sig sig-object php" id="CodeIgniter\Cookie\CookieStore::clear">
+<span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">void</span></span></span><a class="headerlink" href="#CodeIgniter\Cookie\CookieStore::clear" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><code class="xref php php-obj docutils literal notranslate"><span class="pre">void</span></code></span></p>
+</dd>
+</dl>
+<p>清空 Cookie 集合。</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="caching.html" class="btn btn-neutral float-left" title="缓存驱动" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="cors.html" class="btn btn-neutral float-right" title="跨域资源共享 (CORS)" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2019-2026 CodeIgniter 基金会。
+      <span class="lastupdated">最后更新于 2026-12-11.
+      </span></p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+  
+<jinja2.runtime.BlockReference object at 0x7ff7bd148a70>
+
+<div style="margin-top: 16px;">
+  <p>由 <a href="https://codeigniter.org.cn">CodeIgniter 中国开发者社区</a>翻译并制作</p>
+  <p style="margin-bottom: 0;">
+    <a href="https://github.com/CodeIgniter-Chinese/codeigniter4-user-guide" target="_blank">Github 简体中文翻译</a>
+    ·
+    <a href="https://codeigniter-chinese.github.io/codeigniter4-user-guide/codeigniter_user_guide.zip">离线版压缩包下载</a>
+    ·
+    <a href="https://codeigniter-chinese.github.io/codeigniter4-user-guide/CodeIgniter.pdf">PDF 版下载</a>
+  </p>
+</div>
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

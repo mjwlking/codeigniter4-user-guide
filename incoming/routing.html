@@ -1,0 +1,1688 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>URI 路由 &mdash; CodeIgniter 4.7.2 中文手册|用户手册|用户指南|中文文档</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=34bb78ad" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/citheme.css?v=9c825943" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/citheme_dark.css?v=2b70fae9" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8538e4be"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/translations.js?v=beaddf03"></script>
+      <script src="../_static/js/citheme.js?v=e0bcfc84"></script>
+      <script src="../_static/js/carbon.js?v=b287325f"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="控制器" href="controllers.html" />
+    <link rel="prev" title="控制器和路由" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/ci-logo-text.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../intro/index.html">欢迎使用 CodeIgniter4</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../intro/index.html">欢迎使用 CodeIgniter4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/requirements.html">服务器要求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/credits.html">贡献致谢</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/psr.html">PSR 兼容性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../license.html">许可协议</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">安装</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation/installing_composer.html">Composer 安装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/installing_manual.html">手动安装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/running.html">运行你的应用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/worker_mode.html">Worker 模式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/troubleshooting.html">故障排除</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/deployment.html">部署</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../changelogs/index.html">变更记录</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/upgrading.html">从旧版本升级</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/repositories.html">CodeIgniter 仓库</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/index.html">指南</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/first-app/index.html">构建第一个应用程序</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/api/index.html">REST API 入门</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/index.html">CodeIgniter4 概览</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/structure.html">应用程序结构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/mvc.html">模型、视图和控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/autoloader.html">自动加载文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/services.html">服务</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/factories.html">工厂</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/http.html">处理 HTTP 请求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/security.html">安全指南</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/goals.html">设计与架构目标</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../general/index.html">常规主题</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../general/configuration.html">配置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/urls.html">CodeIgniter URL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/helpers.html">辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/common_functions.html">全局函数和常量</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/logging.html">日志信息记录</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/errors.html">错误处理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/caching.html">网页缓存</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/ajax.html">AJAX 请求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/modules.html">代码模块</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/managing_apps.html">管理应用程序</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/environments.html">处理多环境</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">控制器和路由</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">URI 路由</a></li>
+<li class="toctree-l2"><a class="reference internal" href="controllers.html">控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="filters.html">控制器过滤器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="controller_attributes.html">控制器注解</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_routing_improved.html">自动路由（改进版）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="message.html">HTTP 消息</a></li>
+<li class="toctree-l2"><a class="reference internal" href="request.html">Request 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="incomingrequest.html">IncomingRequest 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="content_negotiation.html">内容协商</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methodspoofing.html">HTTP 方法伪装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="restful.html">RESTful 资源处理</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../outgoing/index.html">构建响应</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/views.html">视图</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_renderer.html">视图渲染器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_layouts.html">视图布局</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_cells.html">视图单元</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_parser.html">视图解析器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_decorators.html">视图装饰器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/table.html">HTML Table 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/response.html">HTTP 响应</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/api_responses.html">API 响应</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/api_transformers.html">API 资源</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/csp.html">内容安全策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/localization.html">本地化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/alternative_php.html">在视图文件中使用 PHP 替代语法</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../database/index.html">数据库操作</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../database/examples.html">快速入门：使用示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/configuration.html">数据库配置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/connecting.html">连接数据库</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/queries.html">Running Queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/results.html">Generating Query Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/helpers.html">查询辅助方法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/query_builder.html">Query Builder Class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/transactions.html">Transactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/metadata.html">Getting Metadata</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/call_function.html">自定义函数调用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/events.html">数据库事件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/utilities.html">Database Utilities</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../models/index.html">数据建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../models/model.html">使用 CodeIgniter 的模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../models/entities.html">使用实体类</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../dbmgmt/index.html">管理数据库</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dbmgmt/forge.html">数据库 Forge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dbmgmt/migration.html">数据库迁移</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dbmgmt/seeds.html">数据库填充</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dbmgmt/db_commands.html">数据库命令</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../libraries/index.html">类库参考</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/caching.html">缓存驱动</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/cookies.html">Cookie 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/cors.html">跨域资源共享 (CORS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/curlrequest.html">CURLRequest 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/email.html">Email 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/encryption.html">加密服务</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/files.html">处理文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/file_collections.html">文件集合</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/honeypot.html">Honeypot 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/images.html">图像处理类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/pagination.html">分页</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/publisher.html">Publisher 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/security.html">Security 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/sessions.html">Session 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/throttler.html">Throttler 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/time.html">时间与日期</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/typography.html">Typography 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/uploaded_files.html">处理上传文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/uri.html">处理 URI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/user_agent.html">User Agent 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../libraries/validation.html">Validation 类</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../helpers/index.html">辅助函数</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/array_helper.html">数组辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/cookie_helper.html">Cookie 辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/date_helper.html">日期辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/filesystem_helper.html">文件系统辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/form_helper.html">表单辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/html_helper.html">HTML 辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/inflector_helper.html">Inflector 辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/number_helper.html">数字辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/security_helper.html">安全辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/test_helper.html">测试辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/text_helper.html">文本辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/url_helper.html">URL 辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/xml_helper.html">XML 辅助函数</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../testing/index.html">测试</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../testing/overview.html">入门指南</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/database.html">数据库</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/fabricator.html">生成数据</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/controllers.html">测试控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/feature.html">HTTP 测试</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/response.html">测试响应</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/cli.html">测试 CLI 命令</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/mocking.html">模拟</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/benchmark.html">基准测试</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/debugging.html">调试应用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/session_testing.html">Session 测试</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../cli/index.html">命令行使用</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_overview.html">CLI 概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_controllers.html">通过 CLI 运行控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/spark_commands.html">Spark 命令</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_commands.html">创建 Spark 命令</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_generators.html">CLI 生成器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_library.html">CLI 库</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_signals.html">CLI Signals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_request.html">CLIRequest 类</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extending/index.html">扩展 CodeIgniter</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../extending/core_classes.html">创建核心系统类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/common.html">替换通用函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/events.html">事件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/basecontroller.html">扩展控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/authentication.html">身份验证</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/composer_packages.html">创建 Composer 包</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/contributing.html">为 CodeIgniter 做贡献</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../libraries/official_packages.html">官方包</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">CodeIgniter</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">控制器和路由</a></li>
+      <li class="breadcrumb-item active">URI 路由</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="uri">
+<h1>URI 路由<a class="headerlink" href="#uri" title="Link to this heading"></a></h1>
+<nav class="contents local" id="id1">
+<ul class="simple">
+<li><p><a class="reference internal" href="#id2" id="id67">什么是 URI 路由？</a></p></li>
+<li><p><a class="reference internal" href="#defined-route-routing" id="id68">设置路由规则</a></p>
+<ul>
+<li><p><a class="reference internal" href="#id4" id="id69">示例</a></p></li>
+<li><p><a class="reference internal" href="#http" id="id70">HTTP 方法路由</a></p></li>
+<li><p><a class="reference internal" href="#id5" id="id71">指定路由处理程序</a></p>
+<ul>
+<li><p><a class="reference internal" href="#controllers-namespace" id="id72">控制器的命名空间</a></p></li>
+<li><p><a class="reference internal" href="#id7" id="id73">数组可调用语法</a></p></li>
+<li><p><a class="reference internal" href="#id9" id="id74">使用闭包</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#id10" id="id75">指定路由路径</a></p>
+<ul>
+<li><p><a class="reference internal" href="#id11" id="id76">占位符</a></p></li>
+<li><p><a class="reference internal" href="#id13" id="id77">自定义占位符</a></p></li>
+<li><p><a class="reference internal" href="#id14" id="id78">正则表达式</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#view-routes" id="id79">视图路由</a></p></li>
+<li><p><a class="reference internal" href="#redirecting-routes" id="id80">重定向路由</a></p></li>
+<li><p><a class="reference internal" href="#id17" id="id81">环境限制</a></p></li>
+<li><p><a class="reference internal" href="#id18" id="id82">任意 HTTP 方法的路由</a></p></li>
+<li><p><a class="reference internal" href="#id19" id="id83">批量映射路由</a></p></li>
+<li><p><a class="reference internal" href="#command-line-only-routes" id="id84">仅命令行路由</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#id21" id="id85">全局选项</a></p>
+<ul>
+<li><p><a class="reference internal" href="#applying-filters" id="id86">应用过滤器</a></p>
+<ul>
+<li><p><a class="reference internal" href="#id23" id="id87">别名过滤器</a></p></li>
+<li><p><a class="reference internal" href="#id24" id="id88">类名过滤器</a></p></li>
+<li><p><a class="reference internal" href="#multiple-filters" id="id89">多重过滤器</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#assigning-namespace" id="id90">分配命名空间</a></p></li>
+<li><p><a class="reference internal" href="#id28" id="id91">限制主机名</a></p>
+<ul>
+<li><p><a class="reference internal" href="#id29" id="id92">多主机名限制</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#id30" id="id93">限制子域</a></p></li>
+<li><p><a class="reference internal" href="#id31" id="id94">偏移匹配的参数</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#reverse-routing" id="id95">反向路由</a></p></li>
+<li><p><a class="reference internal" href="#using-named-routes" id="id96">命名路由</a></p></li>
+<li><p><a class="reference internal" href="#id34" id="id97">分组路由</a></p>
+<ul>
+<li><p><a class="reference internal" href="#id35" id="id98">设置命名空间</a></p></li>
+<li><p><a class="reference internal" href="#id36" id="id99">设置过滤器</a></p></li>
+<li><p><a class="reference internal" href="#id37" id="id100">设置其他选项</a></p></li>
+<li><p><a class="reference internal" href="#routing-nesting-groups" id="id101">嵌套分组</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#routing-priority" id="id102">路由优先级</a></p>
+<ul>
+<li><p><a class="reference internal" href="#id40" id="id103">调整路由优先级</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#routes-configuration-options" id="id104">路由配置选项</a></p>
+<ul>
+<li><p><a class="reference internal" href="#routing-default-namespace" id="id105">默认命名空间</a></p></li>
+<li><p><a class="reference internal" href="#routing-default-method" id="id106">默认方法</a></p></li>
+<li><p><a class="reference internal" href="#id44" id="id107">转换 URI 中的短横线</a></p></li>
+<li><p><a class="reference internal" href="#use-defined-routes-only" id="id108">仅使用已定义的路由</a></p></li>
+<li><p><a class="reference internal" href="#override" id="id109">404 重写</a></p></li>
+<li><p><a class="reference internal" href="#id47" id="id110">按优先级处理路由</a></p></li>
+<li><p><a class="reference internal" href="#multiple-uri-segments-as-one-parameter" id="id111">将多个 URI 分段作为一个参数</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#id49" id="id112">自动路由（改进版）</a></p></li>
+<li><p><a class="reference internal" href="#auto-routing-legacy" id="id113">自动路由（传统版）</a></p>
+<ul>
+<li><p><a class="reference internal" href="#id51" id="id114">启用自动路由（传统版）</a></p></li>
+<li><p><a class="reference internal" href="#id52" id="id115">URI 分段（传统版）</a></p></li>
+<li><p><a class="reference internal" href="#routing-auto-routing-legacy-configuration-options" id="id116">配置选项（传统版）</a></p>
+<ul>
+<li><p><a class="reference internal" href="#id54" id="id117">默认控制器（传统版）</a></p></li>
+<li><p><a class="reference internal" href="#routing-auto-routing-legacy-default-method" id="id118">默认方法（传统版）</a></p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#id58" id="id119">验证路由</a></p>
+<ul>
+<li><p><a class="reference internal" href="#spark" id="id120">spark 路由</a></p>
+<ul>
+<li><p><a class="reference internal" href="#id59" id="id121">自动路由（改进版）</a></p></li>
+<li><p><a class="reference internal" href="#id60" id="id122">自动路由（传统版）</a></p></li>
+<li><p><a class="reference internal" href="#routing-spark-routes-sort-by-handler" id="id123">按处理程序排序</a></p></li>
+<li><p><a class="reference internal" href="#routing-spark-routes-specify-host" id="id124">指定主机</a></p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#id63" id="id125">获取路由信息</a></p>
+<ul>
+<li><p><a class="reference internal" href="#id64" id="id126">获取当前控制器 / 方法名称</a></p></li>
+<li><p><a class="reference internal" href="#id65" id="id127">获取当前路由的活动过滤器</a></p></li>
+<li><p><a class="reference internal" href="#id66" id="id128">获取当前路由匹配的选项</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="id2">
+<h2><a class="toc-backref" href="#id67" role="doc-backlink">什么是 URI 路由？</a><a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>URI 路由将 URI 与控制器的方法关联起来。</p>
+<p>CodeIgniter 有两种路由方式：<strong>定义路由</strong> 和 <strong>自动路由</strong>。
+使用定义路由，可以手动定义路由，从而实现灵活的 URL。
+自动路由根据约定，自动路由 HTTP 请求并执行相应的控制器方法，无需手动定义路由。</p>
+<p>首先介绍定义路由。如需使用自动路由，请参阅 <a class="reference internal" href="auto_routing_improved.html#auto-routing-improved"><span class="std std-ref">自动路由（改进版）</span></a>。</p>
+</section>
+<section id="defined-route-routing">
+<span id="id3"></span><h2><a class="toc-backref" href="#id68" role="doc-backlink">设置路由规则</a><a class="headerlink" href="#defined-route-routing" title="Link to this heading"></a></h2>
+<p>路由规则定义在 <strong>app/Config/Routes.php</strong> 文件中。在该文件中，你会看到它创建了一个 RouteCollection 类的实例（<code class="docutils literal notranslate"><span class="pre">$routes</span></code>），允许你指定自己的路由规则。路由可以使用占位符或正则表达式来定义。</p>
+<p>定义路由时，需要选择与 HTTP 方法（请求方法）对应的方法。如果预期接收 GET 请求，使用 <code class="docutils literal notranslate"><span class="pre">get()</span></code> 方法：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'/'</span><span class="p">,</span> <span class="s1">'Home::index'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>路由接收左侧的 <strong>路由路径</strong> （相对于 BaseURL 的 URI 路径，<code class="docutils literal notranslate"><span class="pre">/</span></code>），并将其映射到右侧的 <strong>路由处理程序</strong> （控制器和方法 <code class="docutils literal notranslate"><span class="pre">Home::index</span></code>），同时传递应传递给控制器的任何参数。</p>
+<p>控制器和方法的列出方式应与使用静态方法的方式相同，即用双冒号分隔类和方法，如 <code class="docutils literal notranslate"><span class="pre">Users::list</span></code>。</p>
+<p>如果该方法需要传递参数，则在方法名之后列出参数，用正斜杠分隔：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// Calls $Users-&gt;list()</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'users'</span><span class="p">,</span> <span class="s1">'Users::list'</span><span class="p">);</span>
+
+<span class="c1">// Calls $Users-&gt;list(1, 23)</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'users/1/23'</span><span class="p">,</span> <span class="s1">'Users::list/1/23'</span><span class="p">);</span>
+</pre></div>
+</div>
+<section id="id4">
+<h3><a class="toc-backref" href="#id69" role="doc-backlink">示例</a><a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>以下是一些基本的路由示例。</p>
+<p>URL 第一段包含 <strong>journals</strong> 单词，将映射到 <code class="docutils literal notranslate"><span class="pre">\App\Controllers\Blogs</span></code> 类和 <a class="reference internal" href="#routing-default-method"><span class="std std-ref">默认方法</span></a> （通常为 <code class="docutils literal notranslate"><span class="pre">index()</span></code>）：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'journals'</span><span class="p">,</span> <span class="s1">'Blogs'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>URL 包含 <strong>blog/joe</strong> 段，将映射到 <code class="docutils literal notranslate"><span class="pre">\App\Controllers\Blogs</span></code> 类和 <code class="docutils literal notranslate"><span class="pre">users()</span></code> 方法。ID 将被设置为 <code class="docutils literal notranslate"><span class="pre">34</span></code>：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'blog/joe'</span><span class="p">,</span> <span class="s1">'Blogs::users/34'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>URL 以 <strong>product</strong> 作为第一段，第二段为任意内容，将映射到 <code class="docutils literal notranslate"><span class="pre">\App\Controllers\Catalog</span></code> 类和 <code class="docutils literal notranslate"><span class="pre">productLookup()</span></code> 方法：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'product/(:segment)'</span><span class="p">,</span> <span class="s1">'Catalog::productLookup'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>URL 以 <strong>product</strong> 作为第一段，第二段为数字，将映射到 <code class="docutils literal notranslate"><span class="pre">\App\Controllers\Catalog</span></code> 类和 <code class="docutils literal notranslate"><span class="pre">productLookupByID()</span></code> 方法，将匹配结果作为变量传递给方法：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'product/(:num)'</span><span class="p">,</span> <span class="s1">'Catalog::productLookupByID/$1'</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="http">
+<span id="routing-http-verb-routes"></span><h3><a class="toc-backref" href="#id70" role="doc-backlink">HTTP 方法路由</a><a class="headerlink" href="#http" title="Link to this heading"></a></h3>
+<p>可以使用任何标准 HTTP 方法（GET、POST、PUT、DELETE、OPTIONS 等）：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">post</span><span class="p">(</span><span class="s1">'products'</span><span class="p">,</span> <span class="s1">'Product::feature'</span><span class="p">);</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">put</span><span class="p">(</span><span class="s1">'products/1'</span><span class="p">,</span> <span class="s1">'Product::feature'</span><span class="p">);</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">delete</span><span class="p">(</span><span class="s1">'products/1'</span><span class="p">,</span> <span class="s1">'Product::feature'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>可以通过将多个方法作为数组传递给 <code class="docutils literal notranslate"><span class="pre">match()</span></code> 方法来指定路由应匹配的多个方法：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">match</span><span class="p">([</span><span class="s1">'GET'</span><span class="p">,</span> <span class="s1">'PUT'</span><span class="p">],</span> <span class="s1">'products'</span><span class="p">,</span> <span class="s1">'Product::feature'</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="id5">
+<h3><a class="toc-backref" href="#id71" role="doc-backlink">指定路由处理程序</a><a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<section id="controllers-namespace">
+<span id="id6"></span><h4><a class="toc-backref" href="#id72" role="doc-backlink">控制器的命名空间</a><a class="headerlink" href="#controllers-namespace" title="Link to this heading"></a></h4>
+<p>当以字符串形式指定控制器和方法名时，如果控制器名称未以 <code class="docutils literal notranslate"><span class="pre">\</span></code> 开头，系统会自动添加 <a class="reference internal" href="#routing-default-namespace"><span class="std std-ref">默认命名空间</span></a>：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// Routes to \App\Controllers\Api\Users::update()</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">post</span><span class="p">(</span><span class="s1">'api/users'</span><span class="p">,</span> <span class="s1">'Api\Users::update'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>如果开头有 <code class="docutils literal notranslate"><span class="pre">\</span></code>，则被视为完全限定的类名：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// Routes to \Acme\Blog\Controllers\Home::list()</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'blog'</span><span class="p">,</span> <span class="s1">'\Acme\Blog\Controllers\Home::list'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>也可以使用 <code class="docutils literal notranslate"><span class="pre">namespace</span></code> 选项指定命名空间：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// Routes to \Admin\Users::index()</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'admin/users'</span><span class="p">,</span> <span class="s1">'Users::index'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'namespace'</span> <span class="o">=&gt;</span> <span class="s1">'Admin'</span><span class="p">]);</span>
+</pre></div>
+</div>
+<p>详情请参阅 <a class="reference internal" href="#assigning-namespace"><span class="std std-ref">分配命名空间</span></a>。</p>
+</section>
+<section id="id7">
+<h4><a class="toc-backref" href="#id73" role="doc-backlink">数组可调用语法</a><a class="headerlink" href="#id7" title="Link to this heading"></a></h4>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.2.0.</span></p>
+</div>
+<p>自 v4.2.0 起，可以使用数组可调用语法指定控制器：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'/'</span><span class="p">,</span> <span class="p">[</span><span class="nx">\App\Controllers\Home</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">'index'</span><span class="p">]);</span>
+</pre></div>
+</div>
+<p>或使用 <code class="docutils literal notranslate"><span class="pre">use</span></code> 关键字：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="k">use</span> <span class="nx">App\Controllers\Home</span><span class="p">;</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'/'</span><span class="p">,</span> <span class="p">[</span><span class="nx">Home</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">'index'</span><span class="p">]);</span>
+</pre></div>
+</div>
+<p>如果忘记添加 <code class="docutils literal notranslate"><span class="pre">use</span> <span class="pre">App\Controllers\Home;</span></code>，控制器类名将被解释为 <code class="docutils literal notranslate"><span class="pre">\Home</span></code>，而不是 <code class="docutils literal notranslate"><span class="pre">App\Controllers\Home</span></code>。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>使用数组可调用语法时，类名始终被解释为完全限定的类名。因此 <a class="reference internal" href="#routing-default-namespace"><span class="std std-ref">默认命名空间</span></a> 和 <a class="reference internal" href="#assigning-namespace"><span class="std std-ref">命名空间选项</span></a> 不会生效。</p>
+</div>
+<section id="id8">
+<h5>数组可调用语法与占位符<a class="headerlink" href="#id8" title="Link to this heading"></a></h5>
+<p>如果存在占位符，将自动按指定顺序设置参数：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="k">use</span> <span class="nx">App\Controllers\Product</span><span class="p">;</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'product/(:num)/(:num)'</span><span class="p">,</span> <span class="p">[</span><span class="nx">Product</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">'index'</span><span class="p">]);</span>
+
+<span class="c1">// The above code is the same as the following:</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'product/(:num)/(:num)'</span><span class="p">,</span> <span class="s1">'Product::index/$1/$2'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>但是，如果在路由中使用正则表达式，自动配置的参数可能不正确。在这种情况下，可以手动指定参数：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="k">use</span> <span class="nx">App\Controllers\Product</span><span class="p">;</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'product/(:num)/(:num)'</span><span class="p">,</span> <span class="p">[[</span><span class="nx">Product</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">'index'</span><span class="p">],</span> <span class="s1">'$2/$1'</span><span class="p">]);</span>
+
+<span class="c1">// The above code is the same as the following:</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'product/(:num)/(:num)'</span><span class="p">,</span> <span class="s1">'Product::index/$2/$1'</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id9">
+<h4><a class="toc-backref" href="#id74" role="doc-backlink">使用闭包</a><a class="headerlink" href="#id9" title="Link to this heading"></a></h4>
+<p>可以使用匿名函数（即闭包）作为路由映射的目标。当用户访问该 URI 时将执行此函数。这对于快速执行小任务或仅显示简单视图非常方便：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">use</span> <span class="nx">App\Libraries\RSSFeeder</span><span class="p">;</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'feed'</span><span class="p">,</span> <span class="k">static</span> <span class="k">function</span> <span class="p">()</span> <span class="p">{</span>
+    <span class="nv">$rss</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">RSSFeeder</span><span class="p">();</span>
+
+    <span class="k">return</span> <span class="nv">$rss</span><span class="o">-&gt;</span><span class="na">feed</span><span class="p">(</span><span class="s1">'general'</span><span class="p">);</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id10">
+<h3><a class="toc-backref" href="#id75" role="doc-backlink">指定路由路径</a><a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<section id="id11">
+<h4><a class="toc-backref" href="#id76" role="doc-backlink">占位符</a><a class="headerlink" href="#id11" title="Link to this heading"></a></h4>
+<p>典型路由如下所示：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'product/(:num)'</span><span class="p">,</span> <span class="s1">'Catalog::productLookup'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>在路由中，第一个参数是待匹配的 URI，第二个参数是目标路由。在上面的示例中，如果在 URL 路径的第一段找到 &quot;product&quot;，并在第二段找到数字，则使用 <code class="docutils literal notranslate"><span class="pre">Catalog</span></code> 类和 <code class="docutils literal notranslate"><span class="pre">productLookup</span></code> 方法。</p>
+<p>占位符只是表示正则表达式模式的字符串。在路由过程中，这些占位符被正则表达式的值替换。它们主要用于提高可读性。</p>
+<p>以下是可用的占位符：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>占位符</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>(:any)</p></td>
+<td><p>匹配从该位置到 URI 结尾的所有字符。可能包含多个 URI 段。</p></td>
+</tr>
+<tr class="row-odd"><td><p>(:segment)</p></td>
+<td><p>匹配除正斜杠（<code class="docutils literal notranslate"><span class="pre">/</span></code>）以外的任何字符，将结果限制为单个段。</p></td>
+</tr>
+<tr class="row-even"><td><p>(:num)</p></td>
+<td><p>匹配任意正整数。</p></td>
+</tr>
+<tr class="row-odd"><td><p>(:alpha)</p></td>
+<td><p>匹配任意字母字符串</p></td>
+</tr>
+<tr class="row-even"><td><p>(:alphanum)</p></td>
+<td><p>匹配任意字母数字字符串或整数，或两者的任意组合。</p></td>
+</tr>
+<tr class="row-odd"><td><p>(:hash)</p></td>
+<td><p>与 <code class="docutils literal notranslate"><span class="pre">(:segment)</span></code> 相同，但可用于轻松查看哪些路由使用哈希 ID。</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p><code class="docutils literal notranslate"><span class="pre">{locale}</span></code> 不能用作占位符或路由的其他部分，因为它保留用于 <a class="reference internal" href="../outgoing/localization.html"><span class="doc">本地化</span></a>。</p>
+</div>
+<section id="any">
+<span id="routing-placeholder-any"></span><h5>(:any) 的行为<a class="headerlink" href="#any" title="Link to this heading"></a></h5>
+<p>注意，单个 <code class="docutils literal notranslate"><span class="pre">(:any)</span></code> 将在 URL 中匹配多个段（如果存在）。</p>
+<p>例如路由：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'product/(:any)'</span><span class="p">,</span> <span class="s1">'Catalog::productLookup/$1'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>将匹配 <strong>product/123</strong>、<strong>product/123/456</strong>、<strong>product/123/456/789</strong> 等。</p>
+<p>默认情况下，在上面的示例中，如果 <code class="docutils literal notranslate"><span class="pre">$1</span></code> 占位符包含斜杠（<code class="docutils literal notranslate"><span class="pre">/</span></code>），在传递给 <code class="docutils literal notranslate"><span class="pre">Catalog::productLookup()</span></code> 时仍会被拆分为多个参数。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>自 v4.5.0 起，可以通过配置选项更改此行为。
+详情请参阅 <a class="reference internal" href="#multiple-uri-segments-as-one-parameter"><span class="std std-ref">将多个 URI 分段作为一个参数</span></a>。</p>
+</div>
+<p>控制器中的实现应考虑最大参数数量：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Controllers</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">Catalog</span> <span class="k">extends</span> <span class="nx">BaseController</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">productLookup</span><span class="p">(</span><span class="nv">$seg1</span> <span class="o">=</span> <span class="k">false</span><span class="p">,</span> <span class="nv">$seg2</span> <span class="o">=</span> <span class="k">false</span><span class="p">,</span> <span class="nv">$seg3</span> <span class="o">=</span> <span class="k">false</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="k">echo</span> <span class="nv">$seg1</span><span class="p">;</span> <span class="c1">// Will be 123 in all examples</span>
+        <span class="k">echo</span> <span class="nv">$seg2</span><span class="p">;</span> <span class="c1">// false in first, 456 in second and third example</span>
+        <span class="k">echo</span> <span class="nv">$seg3</span><span class="p">;</span> <span class="c1">// false in first and second, 789 in third</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>或者可以使用 <a class="reference external" href="https://www.php.net/manual/zh/functions.arguments.php#functions.variable-arg-list">可变数量的参数值列表</a>：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Controllers</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">Catalog</span> <span class="k">extends</span> <span class="nx">BaseController</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">productLookup</span><span class="p">(</span><span class="o">...</span><span class="nv">$params</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="k">echo</span> <span class="nv">$params</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">??</span> <span class="k">null</span><span class="p">;</span> <span class="c1">// Will be 123 in all examples</span>
+        <span class="k">echo</span> <span class="nv">$params</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">??</span> <span class="k">null</span><span class="p">;</span> <span class="c1">// null in first, 456 in second and third example</span>
+        <span class="k">echo</span> <span class="nv">$params</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">??</span> <span class="k">null</span><span class="p">;</span> <span class="c1">// null in first and second, 789 in third</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">重要</p>
+<p>不要在 <code class="docutils literal notranslate"><span class="pre">(:any)</span></code> 之后放置任何占位符，因为传递给控制器方法的参数数量可能会改变。</p>
+</div>
+<p>如果匹配多个段不是预期的行为，在定义路由时应使用 <code class="docutils literal notranslate"><span class="pre">(:segment)</span></code>。使用上面的示例 URL：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'product/(:segment)'</span><span class="p">,</span> <span class="s1">'Catalog::productLookup/$1'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>将仅匹配 <strong>product/123</strong>，其他情况返回 404 错误。</p>
+</section>
+</section>
+<section id="id13">
+<h4><a class="toc-backref" href="#id77" role="doc-backlink">自定义占位符</a><a class="headerlink" href="#id13" title="Link to this heading"></a></h4>
+<p>可以创建自己的占位符，用于路由文件以完全自定义体验和可读性。</p>
+<p>使用 <code class="docutils literal notranslate"><span class="pre">addPlaceholder()</span></code> 方法添加新占位符。第一个参数是用作占位符的字符串，第二个参数是应替换它的正则表达式模式。需在添加路由前调用：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">addPlaceholder</span><span class="p">(</span><span class="s1">'uuid'</span><span class="p">,</span> <span class="s1">'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'</span><span class="p">);</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'users/(:uuid)'</span><span class="p">,</span> <span class="s1">'Users::show/$1'</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="id14">
+<h4><a class="toc-backref" href="#id78" role="doc-backlink">正则表达式</a><a class="headerlink" href="#id14" title="Link to this heading"></a></h4>
+<p>如果愿意，可以使用正则表达式定义路由规则。允许任何有效的正则表达式，也支持反向引用。</p>
+<div class="admonition important">
+<p class="admonition-title">重要</p>
+<p>注意：如果使用反向引用，必须使用美元符号语法而不是双反斜杠语法。典型的正则表达式路由如下所示：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'products/([a-z]+)/(\d+)'</span><span class="p">,</span> <span class="s1">'Products::show/$1/id_$2'</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<p>在上面的示例中，类似于 <strong>products/shirts/123</strong> 的 URI 将改为调用 <code class="docutils literal notranslate"><span class="pre">Products</span></code> 控制器类的 <code class="docutils literal notranslate"><span class="pre">show()</span></code> 方法，并将原始第一段和第二段作为参数传递给它。</p>
+<p>使用正则表达式，还可以捕获包含正斜杠（<code class="docutils literal notranslate"><span class="pre">/</span></code>）的段，这通常代表多个段之间的分隔符。</p>
+<p>例如，如果用户访问 Web 应用程序的密码保护区域，并且希望在登录后将其重定向回同一页面，可能会发现此示例很有用：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'login/(.+)'</span><span class="p">,</span> <span class="s1">'Auth::login/$1'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>默认情况下，在上面的示例中，如果 <code class="docutils literal notranslate"><span class="pre">$1</span></code> 占位符包含斜杠（<code class="docutils literal notranslate"><span class="pre">/</span></code>），在传递给 <code class="docutils literal notranslate"><span class="pre">Auth::login()</span></code> 时仍会被拆分为多个参数。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>自 v4.5.0 起，可以通过配置选项更改此行为。
+详情请参阅 <a class="reference internal" href="#multiple-uri-segments-as-one-parameter"><span class="std std-ref">将多个 URI 分段作为一个参数</span></a>。</p>
+</div>
+<p>对于不了解正则表达式但想了解更多内容的人，<a class="reference external" href="https://www.regular-expressions.info/">regular-expressions.info</a> 可能是一个不错的起点。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>还可以将占位符与正则表达式混合使用。</p>
+</div>
+</section>
+</section>
+<section id="view-routes">
+<span id="id15"></span><h3><a class="toc-backref" href="#id79" role="doc-backlink">视图路由</a><a class="headerlink" href="#view-routes" title="Link to this heading"></a></h3>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.3.0.</span></p>
+</div>
+<p>如果只想渲染一个没有关联逻辑的视图，可以使用 <code class="docutils literal notranslate"><span class="pre">view()</span></code> 方法。此方法始终视为 GET 请求。该方法接受要加载的视图名称作为第二个参数。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// Displays the view in /app/Views/pages/about.php</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">view</span><span class="p">(</span><span class="s1">'about'</span><span class="p">,</span> <span class="s1">'pages/about'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>如果在路由中使用占位符，可以在视图中的特殊变量 <code class="docutils literal notranslate"><span class="pre">$segments</span></code> 内访问它们。它们以数组形式可用，按它们在路由中出现的顺序索引。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// Displays the view in /app/Views/map.php</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">view</span><span class="p">(</span><span class="s1">'map/(:segment)/(:segment)'</span><span class="p">,</span> <span class="s1">'map'</span><span class="p">);</span>
+
+<span class="c1">// Within the view, you can access the segments with</span>
+<span class="c1">// $segments[0] and $segments[1] respectively.</span>
+</pre></div>
+</div>
+</section>
+<section id="redirecting-routes">
+<span id="id16"></span><h3><a class="toc-backref" href="#id80" role="doc-backlink">重定向路由</a><a class="headerlink" href="#redirecting-routes" title="Link to this heading"></a></h3>
+<p>任何存在足够长时间的网站必然会有页面发生迁移。可以使用 <code class="docutils literal notranslate"><span class="pre">addRedirect()</span></code> 方法指定应重定向到其他路由的路由。第一个参数是旧路由的 URI 模式。第二个参数是要重定向到的新 URI 或命名路由的名称。第三个参数是应随重定向一起发送的 HTTP 状态码。默认值为 <code class="docutils literal notranslate"><span class="pre">302</span></code>，这是临时重定向，在大多数情况下推荐使用：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'users/profile'</span><span class="p">,</span> <span class="s1">'Users::profile'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'as'</span> <span class="o">=&gt;</span> <span class="s1">'profile'</span><span class="p">]);</span>
+
+<span class="c1">// Redirect to a named route</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">addRedirect</span><span class="p">(</span><span class="s1">'users/about'</span><span class="p">,</span> <span class="s1">'profile'</span><span class="p">);</span>
+<span class="c1">// Redirect to a URI</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">addRedirect</span><span class="p">(</span><span class="s1">'users/about'</span><span class="p">,</span> <span class="s1">'users/profile'</span><span class="p">);</span>
+
+<span class="c1">// Redirect with placeholder</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'post/(:num)/comment/(:num)'</span><span class="p">,</span> <span class="s1">'PostsComments::index'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'as'</span> <span class="o">=&gt;</span> <span class="s1">'post.comment'</span><span class="p">]);</span>
+
+<span class="c1">// Redirect to a URI</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">addRedirect</span><span class="p">(</span><span class="s1">'article/(:num)/(:num)'</span><span class="p">,</span> <span class="s1">'post/$1/comment/$2'</span><span class="p">);</span>
+<span class="c1">// Redirect to a named route</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">addRedirect</span><span class="p">(</span><span class="s1">'article/(:num)/(:num)'</span><span class="p">,</span> <span class="s1">'post.comment'</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>自 v4.2.0 起，<code class="docutils literal notranslate"><span class="pre">addRedirect()</span></code> 可以使用占位符。</p>
+</div>
+<p>如果在页面加载期间匹配到重定向路由，用户将立即重定向到新页面，然后才会加载控制器。</p>
+</section>
+<section id="id17">
+<h3><a class="toc-backref" href="#id81" role="doc-backlink">环境限制</a><a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
+<p>可以创建仅在特定环境中可见的路由集。用于创建仅在开发人员本地机器上可用，而测试或生产服务器上无法访问的工具。可以使用 <code class="docutils literal notranslate"><span class="pre">environment()</span></code> 方法。第一个参数是环境名称。此闭包内定义的任何路由只能从给定环境访问：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">environment</span><span class="p">(</span><span class="s1">'development'</span><span class="p">,</span> <span class="k">static</span> <span class="k">function</span> <span class="p">(</span><span class="nv">$routes</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'builder'</span><span class="p">,</span> <span class="s1">'Tools\Builder::index'</span><span class="p">);</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+</section>
+<section id="id18">
+<h3><a class="toc-backref" href="#id82" role="doc-backlink">任意 HTTP 方法的路由</a><a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
+<div class="admonition important">
+<p class="admonition-title">重要</p>
+<p>此方法仅出于向后兼容而存在。不要在新项目中使用。即使已经在使用，也建议使用更合适的 HTTP 方法路由。</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>虽然 <code class="docutils literal notranslate"><span class="pre">add()</span></code> 方法看起来很方便，但建议始终使用上述基于 HTTP 方法的路由，因为它更安全。如果使用 <a class="reference internal" href="../libraries/security.html"><span class="doc">CSRF 保护</span></a>，它不会保护 <strong>GET</strong> 请求。如果 <code class="docutils literal notranslate"><span class="pre">add()</span></code> 方法中指定的 URI 可以通过 GET 方法访问，CSRF 保护将无法工作。</p>
+</div>
+<p>使用 <code class="docutils literal notranslate"><span class="pre">add()</span></code> 方法定义支持任意 HTTP 方法的路由：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">add</span><span class="p">(</span><span class="s1">'products'</span><span class="p">,</span> <span class="s1">'Product::feature'</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>使用基于 HTTP 方法的路由还会提供轻微的性能提升，因为只存储与当前请求方法匹配的路由，从而在尝试查找匹配时需要扫描的路由更少。</p>
+</div>
+</section>
+<section id="id19">
+<h3><a class="toc-backref" href="#id83" role="doc-backlink">批量映射路由</a><a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
+<div class="admonition important">
+<p class="admonition-title">重要</p>
+<p>此方法仅出于向后兼容而存在。不要在新项目中使用。即使已经在使用，也建议使用更合适的 HTTP 方法路由。</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p><code class="docutils literal notranslate"><span class="pre">map()</span></code> 方法也不推荐使用，因为它在内部调用 <code class="docutils literal notranslate"><span class="pre">add()</span></code>。</p>
+</div>
+<p>虽然 <code class="docutils literal notranslate"><span class="pre">add()</span></code> 方法简单易用，但使用 <code class="docutils literal notranslate"><span class="pre">map()</span></code> 方法同时处理多个路由通常更方便。可以定义路由数组，然后将其作为第一个参数传递给 <code class="docutils literal notranslate"><span class="pre">map()</span></code> 方法，而不是为每个需要添加的路由调用 <code class="docutils literal notranslate"><span class="pre">add()</span></code> 方法：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$multipleRoutes</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s1">'product/(:num)'</span>      <span class="o">=&gt;</span> <span class="s1">'Catalog::productLookupById'</span><span class="p">,</span>
+    <span class="s1">'product/(:alphanum)'</span> <span class="o">=&gt;</span> <span class="s1">'Catalog::productLookupByName'</span><span class="p">,</span>
+<span class="p">];</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">map</span><span class="p">(</span><span class="nv">$multipleRoutes</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="command-line-only-routes">
+<span id="id20"></span><h3><a class="toc-backref" href="#id84" role="doc-backlink">仅命令行路由</a><a class="headerlink" href="#command-line-only-routes" title="Link to this heading"></a></h3>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>建议使用 Spark 命令处理 CLI 脚本，而不是通过 CLI 调用控制器。
+有关详细信息，请参阅 <a class="reference internal" href="../cli/cli_commands.html"><span class="doc">创建 Spark 命令</span></a> 页面。</p>
+</div>
+<p>通过 HTTP 方法创建的路由在 CLI 中不可访问，但由 <code class="docutils literal notranslate"><span class="pre">add()</span></code> 方法创建的路由仍可从命令行使用。</p>
+<p>可以使用 <code class="docutils literal notranslate"><span class="pre">cli()</span></code> 方法创建仅在命令行中工作，且无法从 Web 浏览器访问的路由：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">cli</span><span class="p">(</span><span class="s1">'migrate'</span><span class="p">,</span> <span class="s1">'App\Database::migrate'</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>如果启用 <a class="reference internal" href="#auto-routing-legacy"><span class="std std-ref">自动路由（传统版）</span></a> 并将命令文件放在 <strong>app/Controllers</strong> 中，任何人都可以通过自动路由（传统）通过 HTTP 访问该命令。</p>
+</div>
+</section>
+</section>
+<section id="id21">
+<h2><a class="toc-backref" href="#id85" role="doc-backlink">全局选项</a><a class="headerlink" href="#id21" title="Link to this heading"></a></h2>
+<p>创建路由的所有方法（<code class="docutils literal notranslate"><span class="pre">get()</span></code>、<code class="docutils literal notranslate"><span class="pre">post()</span></code>、<a class="reference internal" href="restful.html"><span class="doc">resource()</span></a> 等）都可以接受一个选项数组，这些选项可以修改生成的路由或进一步限制它们。<code class="docutils literal notranslate"><span class="pre">$options</span></code> 数组始终是最后一个参数：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">add</span><span class="p">(</span><span class="s1">'from'</span><span class="p">,</span> <span class="s1">'to'</span><span class="p">,</span> <span class="nv">$options</span><span class="p">);</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'from'</span><span class="p">,</span> <span class="s1">'to'</span><span class="p">,</span> <span class="nv">$options</span><span class="p">);</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">post</span><span class="p">(</span><span class="s1">'from'</span><span class="p">,</span> <span class="s1">'to'</span><span class="p">,</span> <span class="nv">$options</span><span class="p">);</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">put</span><span class="p">(</span><span class="s1">'from'</span><span class="p">,</span> <span class="s1">'to'</span><span class="p">,</span> <span class="nv">$options</span><span class="p">);</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">head</span><span class="p">(</span><span class="s1">'from'</span><span class="p">,</span> <span class="s1">'to'</span><span class="p">,</span> <span class="nv">$options</span><span class="p">);</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">options</span><span class="p">(</span><span class="s1">'from'</span><span class="p">,</span> <span class="s1">'to'</span><span class="p">,</span> <span class="nv">$options</span><span class="p">);</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">delete</span><span class="p">(</span><span class="s1">'from'</span><span class="p">,</span> <span class="s1">'to'</span><span class="p">,</span> <span class="nv">$options</span><span class="p">);</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">patch</span><span class="p">(</span><span class="s1">'from'</span><span class="p">,</span> <span class="s1">'to'</span><span class="p">,</span> <span class="nv">$options</span><span class="p">);</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">match</span><span class="p">([</span><span class="s1">'GET'</span><span class="p">,</span> <span class="s1">'PUT'</span><span class="p">],</span> <span class="s1">'from'</span><span class="p">,</span> <span class="s1">'to'</span><span class="p">,</span> <span class="nv">$options</span><span class="p">);</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">resource</span><span class="p">(</span><span class="s1">'photos'</span><span class="p">,</span> <span class="nv">$options</span><span class="p">);</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">map</span><span class="p">(</span><span class="nv">$array</span><span class="p">,</span> <span class="nv">$options</span><span class="p">);</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">group</span><span class="p">(</span><span class="s1">'name'</span><span class="p">,</span> <span class="nv">$options</span><span class="p">,</span> <span class="k">static</span> <span class="k">function</span> <span class="p">()</span> <span class="p">{});</span>
+</pre></div>
+</div>
+<section id="applying-filters">
+<span id="id22"></span><h3><a class="toc-backref" href="#id86" role="doc-backlink">应用过滤器</a><a class="headerlink" href="#applying-filters" title="Link to this heading"></a></h3>
+<p>可以通过提供在控制器之前或之后运行的过滤器，来修改特定路由的行为。这在身份验证或 API 日志记录期间特别方便。</p>
+<p>过滤器的值可以是字符串或字符串数组：</p>
+<ul class="simple">
+<li><p>匹配 <strong>app/Config/Filters.php</strong> 中定义的别名</p></li>
+<li><p>过滤器类名</p></li>
+</ul>
+<p>有关定义别名的更多信息，请参阅 <a class="reference internal" href="filters.html#filters-aliases"><span class="std std-ref">控制器过滤器</span></a>。</p>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>如果在 <strong>app/Config/Routes.php</strong> 中设置路由的过滤器（而不是在 <strong>app/Config/Filters.php</strong> 中），建议禁用自动路由（传统）。启用 <a class="reference internal" href="#auto-routing-legacy"><span class="std std-ref">自动路由（传统版）</span></a> 时，控制器可能通过与配置的路由不同的 URL 访问，在这种情况下，指定给路由的过滤器将不会应用。请参阅 <a class="reference internal" href="#use-defined-routes-only"><span class="std std-ref">仅使用已定义的路由</span></a> 以禁用自动路由。</p>
+</div>
+<section id="id23">
+<h4><a class="toc-backref" href="#id87" role="doc-backlink">别名过滤器</a><a class="headerlink" href="#id23" title="Link to this heading"></a></h4>
+<p>为过滤器值指定 <a class="reference internal" href="filters.html#filters-aliases"><span class="std std-ref">在 app/Config/Filters.php 中定义</span></a> 的别名：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'admin'</span><span class="p">,</span> <span class="s1">' AdminController::index'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'filter'</span> <span class="o">=&gt;</span> <span class="s1">'admin-auth'</span><span class="p">]);</span>
+</pre></div>
+</div>
+<p>还可以提供要传递给别名过滤器的 <code class="docutils literal notranslate"><span class="pre">before()</span></code> 和 <code class="docutils literal notranslate"><span class="pre">after()</span></code> 方法的参数：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">post</span><span class="p">(</span><span class="s1">'users/delete/(:segment)'</span><span class="p">,</span> <span class="s1">'AdminController::index'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'filter'</span> <span class="o">=&gt;</span> <span class="s1">'admin-auth:dual,noreturn'</span><span class="p">]);</span>
+</pre></div>
+</div>
+</section>
+<section id="id24">
+<h4><a class="toc-backref" href="#id88" role="doc-backlink">类名过滤器</a><a class="headerlink" href="#id24" title="Link to this heading"></a></h4>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.1.5.</span></p>
+</div>
+<p>可以为过滤器值指定过滤器类名：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'admin'</span><span class="p">,</span> <span class="s1">' AdminController::index'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'filter'</span> <span class="o">=&gt;</span> <span class="nx">\App\Filters\SomeFilter</span><span class="o">::</span><span class="na">class</span><span class="p">]);</span>
+</pre></div>
+</div>
+</section>
+<section id="multiple-filters">
+<span id="id25"></span><h4><a class="toc-backref" href="#id89" role="doc-backlink">多重过滤器</a><a class="headerlink" href="#multiple-filters" title="Link to this heading"></a></h4>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.1.5.</span></p>
+</div>
+<div class="admonition important">
+<p class="admonition-title">重要</p>
+<p>自 v4.5.0 起，<em>多重过滤器</em> 始终处于启用状态。在 v4.5.0 之前，<em>多重过滤器</em> 默认禁用。如果要在 v4.5.0 之前使用，请参阅 <a class="reference internal" href="../installation/upgrade_415.html#upgrade-415-multiple-filters-for-a-route"><span class="std std-ref">从 4.1.4 升级到 4.1.5</span></a> 了解详情。</p>
+</div>
+<p>可以为过滤器值指定数组：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'admin'</span><span class="p">,</span> <span class="s1">' AdminController::index'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'filter'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'admin-auth'</span><span class="p">,</span> <span class="nx">\App\Filters\SomeFilter</span><span class="o">::</span><span class="na">class</span><span class="p">]]);</span>
+</pre></div>
+</div>
+<section id="id26">
+<h5>过滤器参数<a class="headerlink" href="#id26" title="Link to this heading"></a></h5>
+<p>可以向过滤器传递额外的参数：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">add</span><span class="p">(</span><span class="s1">'users/delete/(:segment)'</span><span class="p">,</span> <span class="s1">'AdminController::index'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'filter'</span> <span class="o">=&gt;</span> <span class="s1">'admin-auth:dual,noreturn'</span><span class="p">]);</span>
+</pre></div>
+</div>
+<p>在此示例中，数组 <code class="docutils literal notranslate"><span class="pre">['dual',</span> <span class="pre">'noreturn']</span></code> 将作为 <code class="docutils literal notranslate"><span class="pre">$arguments</span></code> 传递给过滤器的 <code class="docutils literal notranslate"><span class="pre">before()</span></code> 和 <code class="docutils literal notranslate"><span class="pre">after()</span></code> 方法。</p>
+</section>
+</section>
+</section>
+<section id="assigning-namespace">
+<span id="id27"></span><h3><a class="toc-backref" href="#id90" role="doc-backlink">分配命名空间</a><a class="headerlink" href="#assigning-namespace" title="Link to this heading"></a></h3>
+<p>虽然系统会自动添加 <a class="reference internal" href="#routing-default-namespace"><span class="std std-ref">默认命名空间</span></a> 到生成的控制器，但可通过 <code class="docutils literal notranslate"><span class="pre">namespace</span></code> 选项指定不同命名空间：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// Routes to \Admin\Users::index()</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'admin/users'</span><span class="p">,</span> <span class="s1">'Users::index'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'namespace'</span> <span class="o">=&gt;</span> <span class="s1">'Admin'</span><span class="p">]);</span>
+</pre></div>
+</div>
+<p>新命名空间仅作用于单路由创建方法（如 get、post 等）。对于创建多路由的方法（如 <code class="docutils literal notranslate"><span class="pre">group()</span></code>），新命名空间将附加到所有生成的路由。</p>
+</section>
+<section id="id28">
+<h3><a class="toc-backref" href="#id91" role="doc-backlink">限制主机名</a><a class="headerlink" href="#id28" title="Link to this heading"></a></h3>
+<p>通过“hostname”选项限制路由组仅在特定域名或子域生效：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'from'</span><span class="p">,</span> <span class="s1">'to'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'hostname'</span> <span class="o">=&gt;</span> <span class="s1">'accounts.example.com'</span><span class="p">]);</span>
+</pre></div>
+</div>
+<p>此示例仅允许 <strong>accounts.example.com</strong> 域名访问，主域 <strong>example.com</strong> 不可用。</p>
+<section id="id29">
+<h4><a class="toc-backref" href="#id92" role="doc-backlink">多主机名限制</a><a class="headerlink" href="#id29" title="Link to this heading"></a></h4>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.6.0.</span></p>
+</div>
+<p>也可以限制多个主机名，例如：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'from'</span><span class="p">,</span> <span class="s1">'to'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'hostname'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'s1.example.com'</span><span class="p">,</span> <span class="s1">'s2.example.com'</span><span class="p">]]);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id30">
+<h3><a class="toc-backref" href="#id93" role="doc-backlink">限制子域</a><a class="headerlink" href="#id30" title="Link to this heading"></a></h3>
+<p>当存在 <code class="docutils literal notranslate"><span class="pre">subdomain</span></code> 选项时，系统将限制路由仅在该子域上可用。只有当子域是查看应用程序所使用的子域时，路由才会匹配：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// Limit to media.example.com</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'from'</span><span class="p">,</span> <span class="s1">'to'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'subdomain'</span> <span class="o">=&gt;</span> <span class="s1">'media'</span><span class="p">]);</span>
+</pre></div>
+</div>
+<p>设置值为星号（<code class="docutils literal notranslate"><span class="pre">*</span></code>）可匹配任意子域，但无子域的 URL 不匹配：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// Limit to any sub-domain</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'from'</span><span class="p">,</span> <span class="s1">'to'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'subdomain'</span> <span class="o">=&gt;</span> <span class="s1">'*'</span><span class="p">]);</span>
+</pre></div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">重要</p>
+<p>此功能并非完美，在生产环境中使用之前应对特定域进行测试。大多数域应该可以正常工作，但一些边缘情况，特别是包含句点的域名（不用于分隔后缀或 www）可能导致误报。</p>
+</div>
+</section>
+<section id="id31">
+<h3><a class="toc-backref" href="#id94" role="doc-backlink">偏移匹配的参数</a><a class="headerlink" href="#id31" title="Link to this heading"></a></h3>
+<p>可以使用 <code class="docutils literal notranslate"><span class="pre">offset</span></code> 选项通过任何数值偏移路由中的匹配参数，该值是偏移的段数。</p>
+<p>这在开发 API 时可能很有益，因为第一段 URI 是版本号。当第一参数是语言字符串时也可以使用：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'users/(:num)'</span><span class="p">,</span> <span class="s1">'users/show/$1'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'offset'</span> <span class="o">=&gt;</span> <span class="mi">1</span><span class="p">]);</span>
+
+<span class="c1">// Creates:</span>
+<span class="nv">$routes</span><span class="p">[</span><span class="s1">'users/(:num)'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'users/show/$2'</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="reverse-routing">
+<span id="id32"></span><h2><a class="toc-backref" href="#id95" role="doc-backlink">反向路由</a><a class="headerlink" href="#reverse-routing" title="Link to this heading"></a></h2>
+<p>反向路由允许通过控制器、方法及参数定义链接，并让路由器查找当前的路由。这使得修改路由定义无需更新应用代码。常用于在视图中创建链接。</p>
+<p>例如，如果有一个想要链接到的照片库的路由，可以使用 <a class="reference internal" href="../helpers/url_helper.html#url_to" title="url_to"><code class="xref php php-func docutils literal notranslate"><span class="pre">url_to()</span></code></a> 辅助函数获取应使用的路由。第一个参数是完全限定的控制器和方法，用双冒号（<code class="docutils literal notranslate"><span class="pre">::</span></code>）分隔，就像编写初始路由本身一样。剩下的参数会传递给路由：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// The route is defined as:</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'users/(:num)/gallery/(:num)'</span><span class="p">,</span> <span class="s1">'Galleries::showUserGallery/$1/$2'</span><span class="p">);</span>
+
+<span class="cp">?&gt;</span>
+
+<span class="cm">&lt;!-- Generate the URI to link to user ID 15, gallery 12: --&gt;</span>
+<span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">url_to</span><span class="p">(</span><span class="s1">'Galleries::showUserGallery'</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="s">"</span><span class="p">&gt;</span>View Gallery<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+<span class="cm">&lt;!-- Result: 'http://example.com/users/15/gallery/12' --&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="using-named-routes">
+<span id="id33"></span><h2><a class="toc-backref" href="#id96" role="doc-backlink">命名路由</a><a class="headerlink" href="#using-named-routes" title="Link to this heading"></a></h2>
+<p>可以为路由命名以使应用程序更不易出错。这为路由分配了一个名称，可以稍后调用，即使路由定义更改，应用程序中使用 <a class="reference internal" href="../helpers/url_helper.html#url_to" title="url_to"><code class="xref php php-func docutils literal notranslate"><span class="pre">url_to()</span></code></a> 构建的所有链接仍将工作，而无需进行任何更改。通过传入带有路由名称的 <code class="docutils literal notranslate"><span class="pre">as</span></code> 选项来命名路由：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// The route is defined as:</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'users/(:num)/gallery/(:num)'</span><span class="p">,</span> <span class="s1">'Galleries::showUserGallery/$1/$2'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'as'</span> <span class="o">=&gt;</span> <span class="s1">'user_gallery'</span><span class="p">]);</span>
+
+<span class="cp">?&gt;</span>
+
+<span class="cm">&lt;!-- Generate the URI to link to user ID 15, gallery 12: --&gt;</span>
+<span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">url_to</span><span class="p">(</span><span class="s1">'user_gallery'</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="s">"</span><span class="p">&gt;</span>View Gallery<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+<span class="cm">&lt;!-- Result: 'http://example.com/users/15/gallery/12' --&gt;</span>
+</pre></div>
+</div>
+<p>这样做还具有使视图更易读的附加好处。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>默认情况下，所有定义的路由的名称都与其路径匹配，占位符替换为相应的正则表达式。例如，如果定义路由如 <code class="docutils literal notranslate"><span class="pre">$routes-&gt;get('edit/(:num)',</span> <span class="pre">'PostController::edit/$1');</span></code>，可以使用 <code class="docutils literal notranslate"><span class="pre">route_to('edit/([0-9]+)',</span> <span class="pre">12)</span></code> 生成相应的 URL。</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>根据 <a class="reference internal" href="#routing-priority"><span class="std std-ref">路由优先级</span></a>，如果首先定义了一个未命名的路由（例如 <code class="docutils literal notranslate"><span class="pre">$routes-&gt;get('edit',</span> <span class="pre">'PostController::edit');</span></code>），然后定义了另一个与第一个路由路径相同名称的路由（例如 <code class="docutils literal notranslate"><span class="pre">$routes-&gt;get('edit/(:num)',</span> <span class="pre">'PostController::edit/$1',</span> <span class="pre">['as'</span> <span class="pre">=&gt;</span> <span class="pre">'edit']);</span></code>），第二个路由将不会被注册，因为它的名称会与第一个路由自动分配的名称冲突。</p>
+</div>
+</section>
+<section id="id34">
+<h2><a class="toc-backref" href="#id97" role="doc-backlink">分组路由</a><a class="headerlink" href="#id34" title="Link to this heading"></a></h2>
+<p>可以使用 <code class="docutils literal notranslate"><span class="pre">group()</span></code> 方法将路由分组到一个共用名称下。该组名称会成为一个 URI 段，显示在该组内定义的路由之前。这使你能够减少创建大量共享相同起始字符串的路由所需的输入，例如在构建管理后台时：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">group</span><span class="p">(</span><span class="s1">'admin'</span><span class="p">,</span> <span class="k">static</span> <span class="k">function</span> <span class="p">(</span><span class="nv">$routes</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'users'</span><span class="p">,</span> <span class="s1">'Admin\Users::index'</span><span class="p">);</span>
+    <span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'blog'</span><span class="p">,</span> <span class="s1">'Admin\Blog::index'</span><span class="p">);</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+<p>这将为 <strong>users</strong> 和 <strong>blog</strong> URI 添加 <strong>admin</strong> 前缀，处理如 <strong>admin/users</strong> 和 <strong>admin/blog</strong> 的 URL。</p>
+<section id="id35">
+<h3><a class="toc-backref" href="#id98" role="doc-backlink">设置命名空间</a><a class="headerlink" href="#id35" title="Link to this heading"></a></h3>
+<p>如果需要为组分配选项，如 <a class="reference internal" href="#assigning-namespace"><span class="std std-ref">分配命名空间</span></a>，请在回调之前执行：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">group</span><span class="p">(</span><span class="s1">'api'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'namespace'</span> <span class="o">=&gt;</span> <span class="s1">'App\API\v1'</span><span class="p">],</span> <span class="k">static</span> <span class="k">function</span> <span class="p">(</span><span class="nv">$routes</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">resource</span><span class="p">(</span><span class="s1">'users'</span><span class="p">);</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+<p>这将处理到 <code class="docutils literal notranslate"><span class="pre">App\API\v1\Users</span></code> 控制器的资源路由，URI 为 <strong>api/users</strong>。</p>
+</section>
+<section id="id36">
+<h3><a class="toc-backref" href="#id99" role="doc-backlink">设置过滤器</a><a class="headerlink" href="#id36" title="Link to this heading"></a></h3>
+<p>你也可以为一组路由使用特定的 <a class="reference internal" href="filters.html"><span class="doc">过滤器</span></a>。过滤器总是在控制器之前或之后运行。这个功能在身份验证或 API 日志记录时特别方便：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">group</span><span class="p">(</span><span class="s1">'api'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'filter'</span> <span class="o">=&gt;</span> <span class="s1">'api-auth'</span><span class="p">],</span> <span class="k">static</span> <span class="k">function</span> <span class="p">(</span><span class="nv">$routes</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">resource</span><span class="p">(</span><span class="s1">'users'</span><span class="p">);</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+<p>过滤器的值必须与 <strong>app/Config/Filters.php</strong> 中定义的别名之一匹配。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>在 v4.5.4 之前，由于一个 Bug，传递给 <code class="docutils literal notranslate"><span class="pre">group()</span></code> 的过滤器不会合并到传递给内部路由的过滤器中。</p>
+</div>
+</section>
+<section id="id37">
+<h3><a class="toc-backref" href="#id100" role="doc-backlink">设置其他选项</a><a class="headerlink" href="#id37" title="Link to this heading"></a></h3>
+<p>在某些情况下，你可能希望把一些路由分组，以便统一应用过滤器，或其他路由配置选项（如命名空间、子域名等）。
+如果你并不需要为这个分组添加 URI 前缀，可以在定义分组时将前缀设为空字符串。这样，分组中的路由在访问路径上看起来就像这个分组不存在一样，但仍然会应用该分组中设置的路由配置选项：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">group</span><span class="p">(</span><span class="s1">''</span><span class="p">,</span> <span class="p">[</span><span class="s1">'namespace'</span> <span class="o">=&gt;</span> <span class="s1">'Myth\Auth\Controllers'</span><span class="p">],</span> <span class="k">static</span> <span class="k">function</span> <span class="p">(</span><span class="nv">$routes</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'login'</span><span class="p">,</span> <span class="s1">'AuthController::login'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'as'</span> <span class="o">=&gt;</span> <span class="s1">'login'</span><span class="p">]);</span>
+    <span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">post</span><span class="p">(</span><span class="s1">'login'</span><span class="p">,</span> <span class="s1">'AuthController::attemptLogin'</span><span class="p">);</span>
+    <span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'logout'</span><span class="p">,</span> <span class="s1">'AuthController::logout'</span><span class="p">);</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+</section>
+<section id="routing-nesting-groups">
+<span id="id38"></span><h3><a class="toc-backref" href="#id101" role="doc-backlink">嵌套分组</a><a class="headerlink" href="#routing-nesting-groups" title="Link to this heading"></a></h3>
+<p>支持多层级分组以实现更精细的组织结构：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">group</span><span class="p">(</span><span class="s1">'admin'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'filter'</span> <span class="o">=&gt;</span> <span class="s1">'myfilter1:config'</span><span class="p">],</span> <span class="k">static</span> <span class="k">function</span> <span class="p">(</span><span class="nv">$routes</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'/'</span><span class="p">,</span> <span class="s1">'Admin\Admin::index'</span><span class="p">);</span>
+
+    <span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">group</span><span class="p">(</span><span class="s1">'users'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'filter'</span> <span class="o">=&gt;</span> <span class="s1">'myfilter2:region'</span><span class="p">],</span> <span class="k">static</span> <span class="k">function</span> <span class="p">(</span><span class="nv">$routes</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'list'</span><span class="p">,</span> <span class="s1">'Admin\Users::list'</span><span class="p">);</span>
+    <span class="p">});</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+<p>这段配置将会处理 <strong>admin/users/list</strong> 这个 URL。</p>
+<p>传递给外层 <code class="docutils literal notranslate"><span class="pre">group()</span></code> 的 <code class="docutils literal notranslate"><span class="pre">filter</span></code> 选项，会与内层 <code class="docutils literal notranslate"><span class="pre">group()</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">filter</span></code> 选项合并生效。
+因此，上面的代码中，对于 <code class="docutils literal notranslate"><span class="pre">admin</span></code> 这个路由，只会执行 <code class="docutils literal notranslate"><span class="pre">myfilter1:config</span></code>。对于 <code class="docutils literal notranslate"><span class="pre">admin/users/list</span></code> 这个路由，则会同时执行 <code class="docutils literal notranslate"><span class="pre">myfilter1:config</span></code> 和 <code class="docutils literal notranslate"><span class="pre">myfilter2:region</span></code>。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>在 v4.6.0 之前，同一个过滤器不能以不同的参数被多次执行。</p>
+</div>
+<p>对于其他存在重叠的配置项，如果在内层 <code class="docutils literal notranslate"><span class="pre">group()</span></code> 中传入了新的值，那么这些值会覆盖外层 <code class="docutils literal notranslate"><span class="pre">group()</span></code> 中对应的设置。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>在 v4.5.0 之前，由于一个 Bug，外层 <code class="docutils literal notranslate"><span class="pre">group()`</span></code> 中传入的选项不会与内层 <code class="docutils literal notranslate"><span class="pre">group()`</span></code> 的选项进行合并。</p>
+</div>
+</section>
+</section>
+<section id="routing-priority">
+<span id="id39"></span><h2><a class="toc-backref" href="#id102" role="doc-backlink">路由优先级</a><a class="headerlink" href="#routing-priority" title="Link to this heading"></a></h2>
+<p>路由按照定义的顺序注册到路由表中。这意味着访问 URI 时，将执行第一个匹配的路由。</p>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>如果路由路径被多次定义且处理程序不同，仅首个定义的路由生效。</p>
+</div>
+<p>可以通过运行 <a class="reference internal" href="#routing-spark-routes"><span class="std std-ref">spark routes</span></a> 命令来检查路由表中注册的路由。</p>
+<section id="id40">
+<h3><a class="toc-backref" href="#id103" role="doc-backlink">调整路由优先级</a><a class="headerlink" href="#id40" title="Link to this heading"></a></h3>
+<p>在使用模块时，如果应用程序中的路由包含通配符，可能会出现问题。
+然后模块路由将无法正确处理。
+你可以通过使用 <code class="docutils literal notranslate"><span class="pre">priority</span></code> 选项降低路由处理的优先级来解决此问题。
+该参数接受正整数和零。在 <code class="docutils literal notranslate"><span class="pre">priority</span></code> 中指定的数字越大，处理队列中的路由优先级越低：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// First you need to enable processing of the routes queue by priority.</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">setPrioritize</span><span class="p">();</span>
+
+<span class="c1">// Config\Routes</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'(.*)'</span><span class="p">,</span> <span class="s1">'Posts::index'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'priority'</span> <span class="o">=&gt;</span> <span class="mi">1</span><span class="p">]);</span>
+
+<span class="c1">// Modules\Acme\Config\Routes</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'admin'</span><span class="p">,</span> <span class="s1">'Admin::index'</span><span class="p">);</span>
+
+<span class="c1">// The "admin" route will now be processed before the wildcard route.</span>
+</pre></div>
+</div>
+<p>要禁用此功能，必须使用参数 <code class="docutils literal notranslate"><span class="pre">false</span></code> 调用该方法：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">setPrioritize</span><span class="p">(</span><span class="k">false</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>默认情况下，所有路由的优先级均为 0。
+负整数将强制转换为绝对值。</p>
+</div>
+</section>
+</section>
+<section id="routes-configuration-options">
+<span id="id41"></span><h2><a class="toc-backref" href="#id104" role="doc-backlink">路由配置选项</a><a class="headerlink" href="#routes-configuration-options" title="Link to this heading"></a></h2>
+<p>RoutesCollection 类提供了几个影响所有路由的选项，可以进行修改以满足你的应用程序的需求。
+这些选项在 <strong>app/Config/Routing.php</strong> 中可用。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>配置文件 <strong>app/Config/Routing.php</strong> 自 v4.4.0 起添加。
+在以前的版本中，在 <strong>app/Config/Routes.php</strong> 中使用 setter 方法来更改设置。</p>
+</div>
+<section id="routing-default-namespace">
+<span id="id42"></span><h3><a class="toc-backref" href="#id105" role="doc-backlink">默认命名空间</a><a class="headerlink" href="#routing-default-namespace" title="Link to this heading"></a></h3>
+<p>将控制器与路由匹配时，系统会将默认命名空间值添加到控制器名称前面。
+默认情况下，此值为 <code class="docutils literal notranslate"><span class="pre">App\Controllers</span></code>。</p>
+<p>如果将值设置为空字符串（<code class="docutils literal notranslate"><span class="pre">''</span></code>），则让每个路由指定完整命名空间的控制器：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// In app/Config/Routing.php</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\Config\Routing</span> <span class="k">as</span> <span class="nx">BaseRouting</span><span class="p">;</span>
+
+<span class="c1">// ...</span>
+<span class="k">class</span> <span class="nc">Routing</span> <span class="k">extends</span> <span class="nx">BaseRouting</span>
+<span class="p">{</span>
+    <span class="c1">// ...</span>
+    <span class="k">public</span> <span class="nx">string</span> <span class="nv">$defaultNamespace</span> <span class="o">=</span> <span class="s1">''</span><span class="p">;</span>
+    <span class="c1">// ...</span>
+<span class="p">}</span>
+
+<span class="c1">// In app/Config/Routes.php</span>
+<span class="c1">// Controller is \Users</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'users'</span><span class="p">,</span> <span class="s1">'Users::index'</span><span class="p">);</span>
+
+<span class="c1">// Controller is \Admin\Users</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'users'</span><span class="p">,</span> <span class="s1">'Admin\Users::index'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>如果你的控制器未显式使用命名空间，则无需更改此项。
+如果你为控制器使用了命名空间，则可以更改此值以减少输入：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// This can be overridden in app/Config/Routes.php</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">setDefaultNamespace</span><span class="p">(</span><span class="s1">'App'</span><span class="p">);</span>
+
+<span class="c1">// Controller is \App\Users</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'users'</span><span class="p">,</span> <span class="s1">'Users::index'</span><span class="p">);</span>
+
+<span class="c1">// Controller is \App\Admin\Users</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'users'</span><span class="p">,</span> <span class="s1">'Admin\Users::index'</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="routing-default-method">
+<span id="id43"></span><h3><a class="toc-backref" href="#id106" role="doc-backlink">默认方法</a><a class="headerlink" href="#routing-default-method" title="Link to this heading"></a></h3>
+<p>当路由处理程序只有控制器名称而没有列出方法名称时，使用此设置。
+默认值为 <code class="docutils literal notranslate"><span class="pre">index</span></code>。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="c1">// In app/Config/Routing.php</span>
+<span class="k">public</span> <span class="nx">string</span> <span class="nv">$defaultMethod</span> <span class="o">=</span> <span class="s1">'index'</span><span class="p">;</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p><code class="docutils literal notranslate"><span class="pre">$defaultMethod</span></code> 也与自动路由通用。
+请参阅 <a class="reference internal" href="auto_routing_improved.html#routing-auto-routing-improved-default-method"><span class="std std-ref">自动路由（改进版）</span></a>
+或 <a class="reference internal" href="#routing-auto-routing-legacy-default-method"><span class="std std-ref">自动路由（传统版）</span></a>。</p>
+</div>
+<p>如果你定义以下路由:</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'/'</span><span class="p">,</span> <span class="s1">'Home'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>当路由匹配时，将执行 <code class="docutils literal notranslate"><span class="pre">App\Controllers\Home</span></code> 控制器的 <code class="docutils literal notranslate"><span class="pre">index()</span></code> 方法。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>不能使用以 <code class="docutils literal notranslate"><span class="pre">_</span></code> 开头的方法名称作为默认方法。
+但是，从 v4.5.0 开始，允许使用 <code class="docutils literal notranslate"><span class="pre">__invoke</span></code> 方法。</p>
+</div>
+</section>
+<section id="id44">
+<h3><a class="toc-backref" href="#id107" role="doc-backlink">转换 URI 中的短横线</a><a class="headerlink" href="#id44" title="Link to this heading"></a></h3>
+<p>该选项允许在使用自动路由时，自动将 URI 中的短横线（<code class="docutils literal notranslate"><span class="pre">-</span></code>）替换为控制器和方法名中的下划线，从而减少额外的路由定义。
+这是因为短横线不是合法的类名或方法名字符，直接使用会导致致命错误：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// In app/Config/Routing.php</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\Config\Routing</span> <span class="k">as</span> <span class="nx">BaseRouting</span><span class="p">;</span>
+
+<span class="c1">// ...</span>
+<span class="k">class</span> <span class="nc">Routing</span> <span class="k">extends</span> <span class="nx">BaseRouting</span>
+<span class="p">{</span>
+    <span class="c1">// ...</span>
+    <span class="k">public</span> <span class="nx">bool</span> <span class="nv">$translateURIDashes</span> <span class="o">=</span> <span class="k">true</span><span class="p">;</span>
+    <span class="c1">// ...</span>
+<span class="p">}</span>
+
+<span class="c1">// This can be overridden in app/Config/Routes.php</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">setTranslateURIDashes</span><span class="p">(</span><span class="k">true</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>使用自动路由（改进版）时，在 v4.4.0 之前，如果
+<code class="docutils literal notranslate"><span class="pre">$translateURIDashes</span></code> 为 true，带短横线（如 <strong>foo-bar</strong>）和带下划线（如 <strong>foo_bar</strong>）
+的两个 URI 会指向同一个控制器方法，这是不正确的行为。
+自 v4.4.0 起，带下划线的 URI（<strong>foo_bar</strong>）将无法访问。</p>
+</div>
+</section>
+<section id="use-defined-routes-only">
+<span id="id45"></span><h3><a class="toc-backref" href="#id108" role="doc-backlink">仅使用已定义的路由</a><a class="headerlink" href="#use-defined-routes-only" title="Link to this heading"></a></h3>
+<p>自 v4.2.0 起，自动路由默认被禁用。</p>
+<p>当没有找到匹配的定义路由时，如果启用了自动路由，系统会尝试根据控制器和方法名进行匹配。</p>
+<p>可以通过将 <code class="docutils literal notranslate"><span class="pre">$autoRoute</span></code> 设为 false，禁用这种自动匹配，从而仅允许访问已定义的路由：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// In app/Config/Routing.php</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\Config\Routing</span> <span class="k">as</span> <span class="nx">BaseRouting</span><span class="p">;</span>
+
+<span class="c1">// ...</span>
+<span class="k">class</span> <span class="nc">Routing</span> <span class="k">extends</span> <span class="nx">BaseRouting</span>
+<span class="p">{</span>
+    <span class="c1">// ...</span>
+    <span class="k">public</span> <span class="nx">bool</span> <span class="nv">$autoRoute</span> <span class="o">=</span> <span class="k">false</span><span class="p">;</span>
+    <span class="c1">// ...</span>
+<span class="p">}</span>
+
+<span class="c1">// This can be overridden in app/Config/Routes.php</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">setAutoRoute</span><span class="p">(</span><span class="k">false</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>如果使用 <a class="reference internal" href="../libraries/security.html"><span class="doc">CSRF 保护</span></a>，它不会保护 <strong>GET</strong>
+请求。如果某个 URI 可通过 GET 方法访问，CSRF 保护将不会生效。</p>
+</div>
+</section>
+<section id="override">
+<span id="id46"></span><h3><a class="toc-backref" href="#id109" role="doc-backlink">404 重写</a><a class="headerlink" href="#override" title="Link to this heading"></a></h3>
+<p>当找不到与当前 URI 匹配的页面时，系统将显示一个通用的 404 视图。通过在路由配置文件中使用 <code class="docutils literal notranslate"><span class="pre">$override404</span></code> 属性，你可以为 404 路由定义控制器类/方法。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// In app/Config/Routing.php</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\Config\Routing</span> <span class="k">as</span> <span class="nx">BaseRouting</span><span class="p">;</span>
+
+<span class="c1">// ...</span>
+<span class="k">class</span> <span class="nc">Routing</span> <span class="k">extends</span> <span class="nx">BaseRouting</span>
+<span class="p">{</span>
+    <span class="c1">// ...</span>
+    <span class="k">public</span> <span class="o">?</span><span class="nx">string</span> <span class="nv">$override404</span> <span class="o">=</span> <span class="s1">'App\Errors::show404'</span><span class="p">;</span>
+    <span class="c1">// ...</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>你还可以在路由配置文件中使用 <code class="docutils literal notranslate"><span class="pre">set404Override()</span></code> 方法指定在发生 404 错误时执行的操作。该值可以是一个有效的类/方法对，或者是一个闭包：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// In app/Config/Routes.php</span>
+<span class="c1">// Would execute the show404 method of the App\Errors class</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">set404Override</span><span class="p">(</span><span class="s1">'App\Errors::show404'</span><span class="p">);</span>
+
+<span class="c1">// Will display a custom view.</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">set404Override</span><span class="p">(</span><span class="k">static</span> <span class="k">function</span> <span class="p">()</span> <span class="p">{</span>
+    <span class="c1">// If you want to get the URI segments.</span>
+    <span class="nv">$segments</span> <span class="o">=</span> <span class="nx">request</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">getUri</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">getSegments</span><span class="p">();</span>
+
+    <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">'my_errors/not_found.html'</span><span class="p">);</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>从 v4.5.0 开始，404 覆盖功能默认将响应状态码设置为 <code class="docutils literal notranslate"><span class="pre">404</span></code>。
+在以前的版本中，状态码为 <code class="docutils literal notranslate"><span class="pre">200</span></code>。
+如果要在控制器中更改状态码，请参阅
+<a class="reference internal" href="../outgoing/response.html#CodeIgniter\HTTP\Response::setStatusCode" title="CodeIgniter\HTTP\Response::setStatusCode"><code class="xref php php-meth docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Response::setStatusCode()</span></code></a> 了解如何设置状态码。</p>
+</div>
+</section>
+<section id="id47">
+<h3><a class="toc-backref" href="#id110" role="doc-backlink">按优先级处理路由</a><a class="headerlink" href="#id47" title="Link to this heading"></a></h3>
+<p>用于启用或禁用按优先级处理路由队列。降低优先级通过路由选项进行设置。
+该功能默认禁用，并会影响所有路由。
+降低优先级的示例请参见 <a class="reference internal" href="#routing-priority"><span class="std std-ref">路由优先级</span></a>：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// In app/Config/Routing.php</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\Config\Routing</span> <span class="k">as</span> <span class="nx">BaseRouting</span><span class="p">;</span>
+
+<span class="c1">// ...</span>
+<span class="k">class</span> <span class="nc">Routing</span> <span class="k">extends</span> <span class="nx">BaseRouting</span>
+<span class="p">{</span>
+    <span class="c1">// ...</span>
+    <span class="k">public</span> <span class="nx">bool</span> <span class="nv">$prioritize</span> <span class="o">=</span> <span class="k">true</span><span class="p">;</span>
+    <span class="c1">// ...</span>
+<span class="p">}</span>
+
+<span class="c1">// In app/Config/Routes.php</span>
+<span class="c1">// to enable</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">setPrioritize</span><span class="p">();</span>
+
+<span class="c1">// to disable</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">setPrioritize</span><span class="p">(</span><span class="k">false</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="multiple-uri-segments-as-one-parameter">
+<span id="id48"></span><h3><a class="toc-backref" href="#id111" role="doc-backlink">将多个 URI 分段作为一个参数</a><a class="headerlink" href="#multiple-uri-segments-as-one-parameter" title="Link to this heading"></a></h3>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.5.0.</span></p>
+</div>
+<p>启用此选项后，匹配多个段的占位符（例如 <code class="docutils literal notranslate"><span class="pre">(:any)</span></code>）将直接作为一个参数传递，即使它包含多个段。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// In app/Config/Routing.php</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\Config\Routing</span> <span class="k">as</span> <span class="nx">BaseRouting</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">Routing</span> <span class="k">extends</span> <span class="nx">BaseRouting</span>
+<span class="p">{</span>
+    <span class="c1">// ...</span>
+    <span class="k">public</span> <span class="nx">bool</span> <span class="nv">$multipleSegmentsOneParam</span> <span class="o">=</span> <span class="k">true</span><span class="p">;</span>
+    <span class="c1">// ...</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>例如以下路由：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'product/(:any)'</span><span class="p">,</span> <span class="s1">'Catalog::productLookup/$1'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>将匹配 <strong>product/123</strong>、<strong>product/123/456</strong>、<strong>product/123/456/789</strong> 等。
+如果 URI 是 <strong>product/123/456</strong>，则 <code class="docutils literal notranslate"><span class="pre">123/456</span></code> 会作为第一个参数传递给 <code class="docutils literal notranslate"><span class="pre">Catalog::productLookup()</span></code> 方法。</p>
+</section>
+</section>
+<section id="id49">
+<h2><a class="toc-backref" href="#id112" role="doc-backlink">自动路由（改进版）</a><a class="headerlink" href="#id49" title="Link to this heading"></a></h2>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.2.0.</span></p>
+</div>
+<p>自动路由（改进版）是一套新的、更安全的自动路由系统。</p>
+<p>有关详细信息，请参阅 <a class="reference internal" href="auto_routing_improved.html"><span class="doc">自动路由（改进版）</span></a>。</p>
+</section>
+<section id="auto-routing-legacy">
+<span id="id50"></span><h2><a class="toc-backref" href="#id113" role="doc-backlink">自动路由（传统版）</a><a class="headerlink" href="#auto-routing-legacy" title="Link to this heading"></a></h2>
+<div class="admonition important">
+<p class="admonition-title">重要</p>
+<p>该功能仅用于向后兼容。不要在新项目中使用。
+即使已经在使用，也强烈建议改用 <a class="reference internal" href="auto_routing_improved.html#auto-routing-improved"><span class="std std-ref">自动路由（改进版）</span></a>。</p>
+</div>
+<p>自动路由（传统版）是 CodeIgniter 3 的路由系统。
+可根据约定自动将 HTTP 请求路由到控制器方法。</p>
+<p>建议在 <strong>app/Config/Routes.php</strong> 文件中定义所有路由，或使用 <a class="reference internal" href="auto_routing_improved.html#auto-routing-improved"><span class="std std-ref">自动路由（改进版）</span></a>。</p>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>为了防止配置错误和编码失误，强烈不建议使用自动路由（传统版）。它很容易导致控制器过滤器或 CSRF 保护被绕过，从而产生安全漏洞。</p>
+</div>
+<div class="admonition important">
+<p class="admonition-title">重要</p>
+<p>自动路由（传统版）会将 <strong>任意</strong> HTTP 方法的请求都路由到控制器方法。</p>
+</div>
+<section id="id51">
+<h3><a class="toc-backref" href="#id114" role="doc-backlink">启用自动路由（传统版）</a><a class="headerlink" href="#id51" title="Link to this heading"></a></h3>
+<p>自 v4.2.0 起，默认情况下禁用自动路由。</p>
+<p>要启用该功能，需要在 <strong>app/Config/Routing.php</strong> 中将 <code class="docutils literal notranslate"><span class="pre">$autoRoute</span></code> 设为 <code class="docutils literal notranslate"><span class="pre">true</span></code>:</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="k">public</span> <span class="nx">bool</span> <span class="nv">$autoRoute</span> <span class="o">=</span> <span class="k">true</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>并在 <strong>app/Config/Feature.php</strong> 中将 <code class="docutils literal notranslate"><span class="pre">$autoRoutesImproved</span></code> 设为 <code class="docutils literal notranslate"><span class="pre">false</span></code>:</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="k">public</span> <span class="nx">bool</span> <span class="nv">$autoRoutesImproved</span> <span class="o">=</span> <span class="k">false</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="id52">
+<h3><a class="toc-backref" href="#id115" role="doc-backlink">URI 分段（传统版）</a><a class="headerlink" href="#id52" title="Link to this heading"></a></h3>
+<p>在遵循 MVC 模式时，URL 中的分段通常表示为:</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="nx">example</span><span class="o">.</span><span class="nx">com</span><span class="o">/</span><span class="nx">class</span><span class="o">/</span><span class="nx">method</span><span class="o">/</span><span class="nx">ID</span>
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>第一段表示要调用的控制器 <strong>类</strong>。</p></li>
+<li><p>第二段表示要调用的控制器 <strong>方法</strong>。</p></li>
+<li><p>第三段及后续段表示传递给控制器的 ID 或其他变量。</p></li>
+</ol>
+<p>例如以下 URI:</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="nx">example</span><span class="o">.</span><span class="nx">com</span><span class="o">/</span><span class="nx">index</span><span class="o">.</span><span class="nx">php</span><span class="o">/</span><span class="nx">helloworld</span><span class="o">/</span><span class="nx">index</span><span class="o">/</span><span class="mi">1</span>
+</pre></div>
+</div>
+<p>在该示例中，CodeIgniter 会尝试找到名为 <strong>Helloworld.php</strong> 的控制器，并执行 <code class="docutils literal notranslate"><span class="pre">index()</span></code> 方法，同时将 <code class="docutils literal notranslate"><span class="pre">'1'</span></code> 作为第一个参数传入。</p>
+<p>有关更多信息，请参阅 <a class="reference internal" href="controllers.html#controller-auto-routing-legacy"><span class="std std-ref">控制器中的自动路由（传统版）</span></a>。</p>
+</section>
+<section id="routing-auto-routing-legacy-configuration-options">
+<span id="id53"></span><h3><a class="toc-backref" href="#id116" role="doc-backlink">配置选项（传统版）</a><a class="headerlink" href="#routing-auto-routing-legacy-configuration-options" title="Link to this heading"></a></h3>
+<p>这些选项定义在 <strong>app/Config/Routing.php</strong> 中。</p>
+<section id="id54">
+<h4><a class="toc-backref" href="#id117" role="doc-backlink">默认控制器（传统版）</a><a class="headerlink" href="#id54" title="Link to this heading"></a></h4>
+<section id="id55">
+<h5>站点根 URI（传统版）<a class="headerlink" href="#id55" title="Link to this heading"></a></h5>
+<p>当用户访问站点根目录（如 <strong>example.com</strong>）时，如果未显式定义路由，将使用 <code class="docutils literal notranslate"><span class="pre">$defaultController</span></code> 属性指定的控制器。</p>
+<p>默认值为 <code class="docutils literal notranslate"><span class="pre">Home</span></code>，对应控制器文件 <strong>app/Controllers/Home.php</strong>:</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="k">public</span> <span class="nx">string</span> <span class="nv">$defaultController</span> <span class="o">=</span> <span class="s1">'Home'</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="id56">
+<h5>目录 URI（传统版）<a class="headerlink" href="#id56" title="Link to this heading"></a></h5>
+<p>当未找到匹配路由，且 URI 指向控制器目录中的某个子目录时，也会使用默认控制器。
+例如访问 <strong>example.com/admin</strong>，如果存在 <strong>app/Controllers/Admin/Home.php</strong>，则会使用该控制器。</p>
+<p>有关更多信息，请参阅 <a class="reference internal" href="controllers.html#controller-auto-routing-legacy"><span class="std std-ref">控制器中的自动路由（传统版）</span></a>。</p>
+</section>
+</section>
+<section id="routing-auto-routing-legacy-default-method">
+<span id="id57"></span><h4><a class="toc-backref" href="#id118" role="doc-backlink">默认方法（传统版）</a><a class="headerlink" href="#routing-auto-routing-legacy-default-method" title="Link to this heading"></a></h4>
+<p>该设置与默认控制器类似，用于在找到匹配控制器、但 URI 中未指定方法段时，确定要调用的默认方法。默认值为 <code class="docutils literal notranslate"><span class="pre">index</span></code>。</p>
+<p>在下面的示例中，如果用户访问 <strong>example.com/products</strong>，且存在 <code class="docutils literal notranslate"><span class="pre">Products</span></code> 控制器，则会执行 <code class="docutils literal notranslate"><span class="pre">Products::listAll()</span></code> 方法:</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="k">public</span> <span class="nx">string</span> <span class="nv">$defaultMethod</span> <span class="o">=</span> <span class="s1">'listAll'</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="id58">
+<h2><a class="toc-backref" href="#id119" role="doc-backlink">验证路由</a><a class="headerlink" href="#id58" title="Link to this heading"></a></h2>
+<p>CodeIgniter 提供了以下 <a class="reference internal" href="../cli/spark_commands.html"><span class="doc">命令</span></a> 用于显示所有路由。</p>
+<section id="spark">
+<span id="routing-spark-routes"></span><h3><a class="toc-backref" href="#id120" role="doc-backlink">spark 路由</a><a class="headerlink" href="#spark" title="Link to this heading"></a></h3>
+<p>显示所有路由和过滤器：</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">php spark routes</span>
+</pre></div>
+</div>
+<p>输出示例如下：</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>+---------+---------+---------------+-------------------------------+----------------+---------------+
+| Method  | Route   | Name          | Handler                       | Before Filters | After Filters |
++---------+---------+---------------+-------------------------------+----------------+---------------+
+| GET     | /       | »             | \App\Controllers\Home::index  |                | toolbar       |
+| GET     | feed    | »             | (Closure)                     |                | toolbar       |
++---------+---------+---------------+-------------------------------+----------------+---------------+
+</pre></div>
+</div>
+<p><em>Method</em> 列表示路由监听的 HTTP 方法。</p>
+<p><em>Route</em> 列表示要匹配的路由路径。定义路由的路径会以正则表达式形式显示。</p>
+<p>自 v4.3.0 起，<em>Name</em> 列显示路由名称。<code class="docutils literal notranslate"><span class="pre">»</span></code> 表示路由名称与路径相同。</p>
+<div class="admonition important">
+<p class="admonition-title">重要</p>
+<p>该系统并非完美。对于包含正则表达式（如 <code class="docutils literal notranslate"><span class="pre">([^/]+)</span></code> 或 <code class="docutils literal notranslate"><span class="pre">{locale}</span></code>）的路由，如果在 <strong>app/Config/Filters.php</strong> 中为过滤器设置了复杂的 URI 模式，显示的 <em>Filters</em> 可能不正确，或显示为 <code class="docutils literal notranslate"><span class="pre">&lt;unknown&gt;</span></code>。</p>
+<p>可以使用 <a class="reference internal" href="filters.html#spark-filter-check"><span class="std std-ref">spark filter:check</span></a> 命令检查 100% 准确的过滤器信息。</p>
+</div>
+<section id="id59">
+<h4><a class="toc-backref" href="#id121" role="doc-backlink">自动路由（改进版）</a><a class="headerlink" href="#id59" title="Link to this heading"></a></h4>
+<p>使用自动路由（改进版）时，输出示例如下：</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>+-----------+-------------------------+---------------+-----------------------------------+----------------+---------------+
+| Method    | Route                   | Name          | Handler                           | Before Filters | After Filters |
++-----------+-------------------------+---------------+-----------------------------------+----------------+---------------+
+| GET(auto) | product/list/../..[/..] |               | \App\Controllers\Product::getList |                | toolbar       |
++-----------+-------------------------+---------------+-----------------------------------+----------------+---------------+
+</pre></div>
+</div>
+<p><em>Method</em> 列会显示为 <code class="docutils literal notranslate"><span class="pre">GET(auto)</span></code>。</p>
+<p><em>Route</em> 列中的 <code class="docutils literal notranslate"><span class="pre">/..</span></code> 表示一个分段。<code class="docutils literal notranslate"><span class="pre">[/..]</span></code> 表示可选分段。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>启用自动路由时，如果存在 <code class="docutils literal notranslate"><span class="pre">home`</span></code> 路由，也可以通过 <code class="docutils literal notranslate"><span class="pre">Home</span></code>、<code class="docutils literal notranslate"><span class="pre">hOme</span></code>、<code class="docutils literal notranslate"><span class="pre">hoMe</span></code>、<code class="docutils literal notranslate"><span class="pre">HOME`</span></code> 等方式访问，但命令输出中只会显示 <code class="docutils literal notranslate"><span class="pre">home</span></code>。</p>
+</div>
+<p>如果看到以 <code class="docutils literal notranslate"><span class="pre">x</span></code> 开头的路由，表示该路由无效，不会被路由，但控制器中存在可路由的 public 方法。</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>+-----------+----------------+------+-------------------------------------+----------------+---------------+
+| Method    | Route          | Name | Handler                             | Before Filters | After Filters |
++-----------+----------------+------+-------------------------------------+----------------+---------------+
+| GET(auto) | x home/foo     |      | \App\Controllers\Home::getFoo       | &lt;unknown&gt;      | &lt;unknown&gt;     |
++-----------+----------------+------+-------------------------------------+----------------+---------------+
+</pre></div>
+</div>
+<p>该示例表示存在 <code class="docutils literal notranslate"><span class="pre">\App\Controllers\Home::getFoo()</span></code> 方法，但由于它是默认控制器（默认为 <code class="docutils literal notranslate"><span class="pre">Home</span></code>），默认控制器名称不能出现在 URI 中，因此不会被路由。应删除 <code class="docutils literal notranslate"><span class="pre">getFoo()</span></code> 方法。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>在 v4.3.4 之前，由于一个 Bug，无效路由会被显示为普通路由。</p>
+</div>
+</section>
+<section id="id60">
+<h4><a class="toc-backref" href="#id122" role="doc-backlink">自动路由（传统版）</a><a class="headerlink" href="#id60" title="Link to this heading"></a></h4>
+<p>使用自动路由（传统版）时，输出示例如下：</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>+--------+--------------------+---------------+-----------------------------------+----------------+---------------+
+| Method | Route              | Name          | Handler                           | Before Filters | After Filters |
++--------+--------------------+---------------+-----------------------------------+----------------+---------------+
+| auto   | product/list[/...] |               | \App\Controllers\Product::getList |                | toolbar       |
++--------+--------------------+---------------+-----------------------------------+----------------+---------------+
+</pre></div>
+</div>
+<p><em>Method</em> 列会显示为 <code class="docutils literal notranslate"><span class="pre">auto</span></code>。</p>
+<p><em>Route</em> 列中的 <code class="docutils literal notranslate"><span class="pre">[/...]</span></code> 表示任意数量的分段。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>启用自动路由时，如果存在 <code class="docutils literal notranslate"><span class="pre">home</span></code> 路由，也可以通过 <code class="docutils literal notranslate"><span class="pre">Home</span></code>、<code class="docutils literal notranslate"><span class="pre">hOme</span></code>、<code class="docutils literal notranslate"><span class="pre">hoMe</span></code>、<code class="docutils literal notranslate"><span class="pre">HOME`</span></code> 等方式访问，但命令输出中只会显示 <code class="docutils literal notranslate"><span class="pre">home</span></code>。</p>
+</div>
+</section>
+<section id="routing-spark-routes-sort-by-handler">
+<span id="id61"></span><h4><a class="toc-backref" href="#id123" role="doc-backlink">按处理程序排序</a><a class="headerlink" href="#routing-spark-routes-sort-by-handler" title="Link to this heading"></a></h4>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.3.0.</span></p>
+</div>
+<p>可以按 <em>Handler</em> 对路由进行排序：</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">php spark routes -h</span>
+</pre></div>
+</div>
+</section>
+<section id="routing-spark-routes-specify-host">
+<span id="id62"></span><h4><a class="toc-backref" href="#id124" role="doc-backlink">指定主机</a><a class="headerlink" href="#routing-spark-routes-specify-host" title="Link to this heading"></a></h4>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.4.0.</span></p>
+</div>
+<p>可以使用 <code class="docutils literal notranslate"><span class="pre">--host</span></code> 选项，在请求 URL 中指定主机名：</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">php spark routes --host accounts.example.com</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="id63">
+<h2><a class="toc-backref" href="#id125" role="doc-backlink">获取路由信息</a><a class="headerlink" href="#id63" title="Link to this heading"></a></h2>
+<p>在 CodeIgniter 4 中，理解并管理路由信息对于高效处理 HTTP 请求至关重要。
+这包括获取当前控制器和方法，以及应用于特定路由的过滤器信息。
+下面将介绍如何访问这些路由信息，以辅助日志记录、调试或实现条件逻辑等任务。</p>
+<section id="id64">
+<h3><a class="toc-backref" href="#id126" role="doc-backlink">获取当前控制器 / 方法名称</a><a class="headerlink" href="#id64" title="Link to this heading"></a></h3>
+<p>在某些情况下，可能需要确定当前 HTTP 请求触发了哪个控制器和方法。
+这对于日志记录、调试，或基于当前控制器方法实现条件逻辑非常有用。</p>
+<p>CodeIgniter 4 提供了 <code class="docutils literal notranslate"><span class="pre">Router</span></code> 类，可以方便地获取当前路由的控制器和方法名称，示例如下：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// Get the router instance.</span>
+<span class="sd">/** @var \CodeIgniter\Router\Router $router */</span>
+<span class="nv">$router</span> <span class="o">=</span> <span class="nx">service</span><span class="p">(</span><span class="s1">'router'</span><span class="p">);</span>
+
+<span class="c1">// Retrieve the fully qualified class name of the controller handling the current request.</span>
+<span class="nv">$controller</span> <span class="o">=</span> <span class="nv">$router</span><span class="o">-&gt;</span><span class="na">controllerName</span><span class="p">();</span>
+
+<span class="c1">// Retrieve the method name being executed in the controller for the current request.</span>
+<span class="nv">$method</span> <span class="o">=</span> <span class="nv">$router</span><span class="o">-&gt;</span><span class="na">methodName</span><span class="p">();</span>
+
+<span class="k">echo</span> <span class="s1">'Current Controller: '</span> <span class="o">.</span> <span class="nv">$controller</span> <span class="o">.</span> <span class="s1">'&lt;br&gt;'</span><span class="p">;</span>
+<span class="k">echo</span> <span class="s1">'Current Method: '</span> <span class="o">.</span> <span class="nv">$method</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>当需要动态与控制器交互，或记录处理请求的方法时，该功能尤其有用。</p>
+</section>
+<section id="id65">
+<h3><a class="toc-backref" href="#id127" role="doc-backlink">获取当前路由的活动过滤器</a><a class="headerlink" href="#id65" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="filters.html"><span class="doc">过滤器</span></a> 是一项强大的功能，可在处理 HTTP 请求之前或之后执行身份验证、日志记录和安全检查等操作。要获取当前路由的活动过滤器，可以使用 <code class="docutils literal notranslate"><span class="pre">Router</span></code> 类中的 <code class="xref php php-meth docutils literal notranslate"><span class="pre">CodeIgniter\Router\Router::getFilters()</span></code> 方法。</p>
+<p>该方法会返回当前路由正在使用的过滤器列表：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// Get the router instance.</span>
+<span class="sd">/** @var \CodeIgniter\Router\Router $router */</span>
+<span class="nv">$router</span>  <span class="o">=</span> <span class="nx">service</span><span class="p">(</span><span class="s1">'router'</span><span class="p">);</span>
+<span class="nv">$filters</span> <span class="o">=</span> <span class="nv">$router</span><span class="o">-&gt;</span><span class="na">getFilters</span><span class="p">();</span>
+
+<span class="k">echo</span> <span class="s1">'Active Filters for the Route: '</span> <span class="o">.</span> <span class="nb">implode</span><span class="p">(</span><span class="s1">', '</span><span class="p">,</span> <span class="nv">$filters</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p><code class="docutils literal notranslate"><span class="pre">getFilters()`</span></code> 方法仅返回为该特定路由定义的过滤器，不包含全局过滤器，也不包含 <strong>app/Config/Filters.php</strong> 中定义的过滤器。</p>
+</div>
+</section>
+<section id="id66">
+<h3><a class="toc-backref" href="#id128" role="doc-backlink">获取当前路由匹配的选项</a><a class="headerlink" href="#id66" title="Link to this heading"></a></h3>
+<p>在定义路由时，可以设置一些可选参数：<code class="docutils literal notranslate"><span class="pre">filter</span></code>、<code class="docutils literal notranslate"><span class="pre">`namespace</span></code>、<code class="docutils literal notranslate"><span class="pre">hostname</span></code>、<code class="docutils literal notranslate"><span class="pre">subdomain</span></code>、<code class="docutils literal notranslate"><span class="pre">offset</span></code>、<code class="docutils literal notranslate"><span class="pre">priority</span></code>、<code class="docutils literal notranslate"><span class="pre">as</span></code>。这些内容在前文中已有说明。此外，如果使用了 <code class="docutils literal notranslate"><span class="pre">addRedirect()</span></code>，还可能包含 <code class="docutils literal notranslate"><span class="pre">redirect</span></code> 键。
+要访问这些参数的值，可以调用 <code class="docutils literal notranslate"><span class="pre">Router::getMatchedRouteOptions()</span></code>。以下是返回数组的示例：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// Get the router instance.</span>
+<span class="sd">/** @var \CodeIgniter\Router\Router $router */</span>
+<span class="nv">$router</span>  <span class="o">=</span> <span class="nx">service</span><span class="p">(</span><span class="s1">'router'</span><span class="p">);</span>
+<span class="nv">$options</span> <span class="o">=</span> <span class="nv">$router</span><span class="o">-&gt;</span><span class="na">getMatchedRouteOptions</span><span class="p">();</span>
+
+<span class="k">echo</span> <span class="s1">'Route name: '</span> <span class="o">.</span> <span class="nv">$options</span><span class="p">[</span><span class="s1">'as'</span><span class="p">];</span>
+
+<span class="nb">print_r</span><span class="p">(</span><span class="nv">$options</span><span class="p">);</span>
+
+<span class="c1">// Route name: api:auth</span>
+<span class="c1">//</span>
+<span class="c1">// Array</span>
+<span class="c1">// (</span>
+<span class="c1">//     [filter] =&gt; api-auth</span>
+<span class="c1">//     [namespace] =&gt; App\API\v1</span>
+<span class="c1">//     [hostname] =&gt; example.com</span>
+<span class="c1">//     [subdomain] =&gt; api</span>
+<span class="c1">//     [offset] =&gt; 1</span>
+<span class="c1">//     [priority] =&gt; 1</span>
+<span class="c1">//     [as] =&gt; api:auth</span>
+<span class="c1">// )</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="index.html" class="btn btn-neutral float-left" title="控制器和路由" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="controllers.html" class="btn btn-neutral float-right" title="控制器" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2019-2026 CodeIgniter 基金会。
+      <span class="lastupdated">最后更新于 2026-12-11.
+      </span></p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+  
+<jinja2.runtime.BlockReference object at 0x7ff7bba40bf0>
+
+<div style="margin-top: 16px;">
+  <p>由 <a href="https://codeigniter.org.cn">CodeIgniter 中国开发者社区</a>翻译并制作</p>
+  <p style="margin-bottom: 0;">
+    <a href="https://github.com/CodeIgniter-Chinese/codeigniter4-user-guide" target="_blank">Github 简体中文翻译</a>
+    ·
+    <a href="https://codeigniter-chinese.github.io/codeigniter4-user-guide/codeigniter_user_guide.zip">离线版压缩包下载</a>
+    ·
+    <a href="https://codeigniter-chinese.github.io/codeigniter4-user-guide/CodeIgniter.pdf">PDF 版下载</a>
+  </p>
+</div>
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

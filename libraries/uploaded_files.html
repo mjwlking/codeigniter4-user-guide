@@ -1,706 +1,848 @@
 
 
 <!DOCTYPE html>
-<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <title>使用文件上传类 &mdash; CodeIgniter 4.0.0-dev 中文手册|用户手册|用户指南|中文文档</title>
-  
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>处理上传文件 &mdash; CodeIgniter 4.7.2 中文手册|用户手册|用户指南|中文文档</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=34bb78ad" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/citheme.css?v=9c825943" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/citheme_dark.css?v=2b70fae9" />
 
   
-  
-    <link rel="shortcut icon" href="../_static/ci-icon.ico"/>
-  
-
-  
-  <link href='https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic|Roboto+Slab:400,700|Inconsolata:400,700&subset=latin,cyrillic' rel='stylesheet' type='text/css'>
-
-  
-  
-    
-
-  
-
-  
-  
-    <link rel="stylesheet" href="../_static/css/citheme.css" type="text/css" />
-  
-
-  
-    <link rel="top" title="CodeIgniter 4.0.0-dev 中文手册|用户手册|用户指南|中文文档" href="../index.html"/>
-        <link rel="up" title="类库参考" href="index.html"/>
-        <link rel="next" title="使用 URI 类" href="uri.html"/>
-        <link rel="prev" title="Typography" href="typography.html"/> 
-
-  
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.6.2/modernizr.min.js"></script>
-
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8538e4be"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/translations.js?v=beaddf03"></script>
+      <script src="../_static/js/citheme.js?v=e0bcfc84"></script>
+      <script src="../_static/js/carbon.js?v=b287325f"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="处理 URI" href="uri.html" />
+    <link rel="prev" title="Typography 类" href="typography.html" /> 
 </head>
 
-<body class="wy-body-for-nav" role="document">
-
-  <div id="nav">
-  <div id="nav_inner">
-    
-    
-    
-      <div id="pulldown-menu" class="ciNav">
-        <ul>
-<li class="toctree-l1"><a class="reference internal" href="../intro/index.html">Welcome to CodeIgniter4</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../intro/index.html">Welcome to CodeIgniter4</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../intro/requirements.html">Server Requirements</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../intro/credits.html">Credits</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../intro/psr.html">PSR 规范</a></li>
-</ul>
-</li>
-</ul>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../installation/downloads.html">Downloading CodeIgniter</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../installation/index.html">Installation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../installation/upgrading.html">Upgrading From a Previous Version</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../installation/troubleshooting.html">Troubleshooting</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../installation/local_server.html">Local Development Server</a></li>
-</ul>
-</li>
-</ul>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../tutorial/index.html">Tutorial</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/static_pages.html">加载静态页</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/news_section.html">News section</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/create_news_items.html">Create news items</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/conclusion.html">Conclusion</a></li>
-</ul>
-</li>
-</ul>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../concepts/index.html">CodeIgniter4 概览</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../concepts/structure.html">Application Structure</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../concepts/mvc.html">模型，视图和控制器</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../concepts/autoloader.html">Autoloading Files</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../concepts/services.html">Services</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../concepts/http.html">Working With HTTP Requests</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../concepts/security.html">安全指南</a></li>
-</ul>
-</li>
-</ul>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../general/index.html">常规主题</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../general/configuration.html">利用配置文件开始工作</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/urls.html">CodeIgniter URLs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/controllers.html">控制器</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/views.html">Views</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/view_cells.html">View Cells</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/view_renderer.html">View Renderer</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/view_parser.html">View Parser</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/helpers.html">Helper Functions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/core_classes.html">Creating Core System Classes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/events.html">Events - Extending the Framework Core</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/common_functions.html">公共函数和全局常量</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/routing.html">URI 路由</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/filters.html">Controller Filters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/logging.html">Logging Information</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/errors.html">错误处理</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/debugging.html">Debugging Your Application</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/caching.html">网页缓存</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/cli.html">通过CLI方式运行</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/cli_commands.html">Custom CLI Commands</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/modules.html">Code Modules</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/managing_apps.html">Managing your Applications</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/environments.html">Handling Multiple Environments</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/alternative_php.html">在视图文件中使用PHP替代语法</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/testing.html">测试</a></li>
-</ul>
-</li>
-</ul>
-<ul class="current">
-<li class="toctree-l1 current"><a class="reference internal" href="index.html">类库参考</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="api_responses.html">API 响应特性</a></li>
-<li class="toctree-l2"><a class="reference internal" href="benchmark.html">基准测试类</a></li>
-<li class="toctree-l2"><a class="reference internal" href="caching.html">缓存驱动器</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cli.html">CLI Library</a></li>
-<li class="toctree-l2"><a class="reference internal" href="content_negotiation.html">Content Negotiation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="curlrequest.html">CURLRequest Class</a></li>
-<li class="toctree-l2"><a class="reference internal" href="images.html">Image Manipulation Class</a></li>
-<li class="toctree-l2"><a class="reference internal" href="encryption.html">Encryption Service</a></li>
-<li class="toctree-l2"><a class="reference internal" href="files.html">使用文件类</a></li>
-<li class="toctree-l2"><a class="reference internal" href="incomingrequest.html">IncomingRequest 类</a></li>
-<li class="toctree-l2"><a class="reference internal" href="localization.html">Localization</a></li>
-<li class="toctree-l2"><a class="reference internal" href="message.html">HTTP Messages</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pagination.html">Pagination</a></li>
-<li class="toctree-l2"><a class="reference internal" href="request.html">请求类</a></li>
-<li class="toctree-l2"><a class="reference internal" href="response.html">HTTP 响应</a></li>
-<li class="toctree-l2"><a class="reference internal" href="security.html">Security Class</a></li>
-<li class="toctree-l2"><a class="reference internal" href="sessions.html">Session Library</a></li>
-<li class="toctree-l2"><a class="reference internal" href="throttler.html">Throttler</a></li>
-<li class="toctree-l2"><a class="reference internal" href="typography.html">Typography</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">使用文件上传类</a></li>
-<li class="toctree-l2"><a class="reference internal" href="uri.html">使用 URI 类</a></li>
-<li class="toctree-l2"><a class="reference internal" href="validation.html">Validation</a></li>
-</ul>
-</li>
-</ul>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../database/index.html">数据库参考</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../database/examples.html">数据库快速入门：示例代码</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/configuration.html">数据库配置</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/connecting.html">连接数据库</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/queries.html">查询</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/results.html">生成查询结果</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/helpers.html">查询辅助函数</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/query_builder.html">Query Builder 类</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/transactions.html">事务</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/metadata.html">获取元数据</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/call_function.html">自定义函数调用</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/model.html">使用 CodeIgniter 的模型</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/entities.html">使用 Entity 类</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/forge.html">使用 Database Forge 维护数据库</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/migration.html">数据库迁徙</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/seeds.html">数据库填充</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/events.html">数据库事件</a></li>
-</ul>
-</li>
-</ul>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../helpers/index.html">辅助函数</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../helpers/cookie_helper.html">Cookie Helper</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../helpers/filesystem_helper.html">Filesystem Helper</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../helpers/form_helper.html">Form Helper</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../helpers/html_helper.html">HTML Helper</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../helpers/inflector_helper.html">Inflector Helper</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../helpers/number_helper.html">Number Helper</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../helpers/security_helper.html">Security Helper</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../helpers/text_helper.html">Text Helper</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../helpers/url_helper.html">URL Helper</a></li>
-</ul>
-</li>
-</ul>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../contributing/index.html">贡献给CodeIgniter①</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../contributing/guidelines.html">贡献原则</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../contributing/workflow.html">Contribution Workflow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../contributing/signing.html">Contribution Signing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../contributing/roadmap.html">CodeIgniter4 Roadmap</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../contributing/internals.html">CodeIgniter本质概述</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../contributing/documentation.html">Writing CodeIgniter Documentation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../contributing/styleguide.html">PHP Style Guide</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../DCO.html">Developer's Certificate of Origin 1.1</a></li>
-</ul>
-</li>
-</ul>
-
-      </div>
-    
-      
-  </div>
-</div>
-<div id="nav2">
-  <a href="#" id="openToc">
-    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAZABkAAD/7AARRHVja3kAAQAEAAAARgAA/+4ADkFkb2JlAGTAAAAAAf/bAIQABAMDAwMDBAMDBAYEAwQGBwUEBAUHCAYGBwYGCAoICQkJCQgKCgwMDAwMCgwMDQ0MDBERERERFBQUFBQUFBQUFAEEBQUIBwgPCgoPFA4ODhQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQU/8AAEQgAKwCaAwERAAIRAQMRAf/EAHsAAQAABwEBAAAAAAAAAAAAAAABAwQFBgcIAgkBAQAAAAAAAAAAAAAAAAAAAAAQAAEDAwICBwYEAgsAAAAAAAIBAwQAEQUSBiEHkROTVNQWGDFBUVIUCHEiMtOUFWGBobHRQlMkZIRVEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwDSC+ygkOOaUoKigUCgUCgUCgUCgUCgUCgUCgkuGguIP9FBMFb0Hqg7We+3jlmIqqYFf4ub+/QYlnOR/LqIBKGFUbf8qWv971BytQXXE7Y3Lnm3HsFhp2TaZJAdchRXpIgSpdEJWxJEW3xoKV7F5OMy7JkQn2o7D6w33XGjEAkoiqrJEqIiOIiKuhePCgqp22dyYyS3CyWHnQ5joG61HkRnmnTbaFSMhExRVQRRVJU9iUHjE7ez+fJ0MFipmUNhBV8YUd2SoIV9KkjQla9ltegttBdPLW4/qocL+UTfrMiHW4+P9M71shuyrqaHTcxsl7jegpsji8nh5ZwMvDfgTm0RTjSmjYdFCS6KoOIipdFunCgmNYTMv457MMY6U7iI6oMieDDhRm1VbIhuoOkbqtuK0Hpzb+eZcYZexUxt6UyUqK2cd0SdjtgrhOgijcgERUlJOCIl6CpgbP3blRI8XgMjNARAyKNDfeRBdFDBVUAXgQrqH4pxoJTu2NysY97LP4ac1io5q1InHFeGO24LnVKJuKOkSQ/yKir+rh7aCLG1dzypZQI2FnvTgccYOM3FeN0XWERXAUEFVQgQkUktdLpegm+Td3/Xli/L+S/mYNJIOF9G/wBeLKrZHFb0akG6W1WtQWSg3Dyg5e7V3fipE3O4/wCrktyzYA+ufas2LbZIlmnAT2kvuoN1wft95augilglX/tzP3qCu9O3LL/wV/i5v79BvmTADq14UGu91467Z6U9y0HzH/ncj/U/sT/CgynZG7I2NezpZGUjIycJkYkZSG+uQ81pbBNKLxJfjwoMqZ3/ALYHl35AJ7/cuwHcu5k7r1Q5pHetBjquqVVJWGxj9Zrtcl/Ggy3dHMvauR3HFZj5nHNxSyW5JISYDMoIwx8tFIGHZhPNaykGapr6rUAiicEoMG21lMRj8buPAz8xhJrr7uOeiPTCyAwXUaGR1mgozbTusOsFLEiJ7fbQa/h7gcjy2H3V6xppwDNtUSxCJIqp7valBuWVzJ22xuCROXNNZiJkMtms0DbjUkAZjzoDrTMd9dDRI44ZC2YsrYdKWP2WDT2S3N9dNdlRYrGMYc06IURXSYb0igrpWS485xVNS6nF4rwslkoMwnbpgZLB7bmt5uMweAhDEl4B5uSLzzqTnnyVpW2jaJHRMSIjdDiiotvy3DOE5rYTEbkl5yFn28k7JyG4c7AU2HtLH1uKfaiMPI40CdYbpNtmLdwTSn5rewLNld+7TLdeal4WarWBkbVKBjgdElMJJwAAY5fl4kB3b1fp4XvagsGS3FjJfLzDNtS8aeXx7LzT7TyzByQE5PccRGRC0ZRUDRV6y62vbjagzLmJzS2vuPK43JY6aP1TW6Jz+RIWyFtyC06y3EkiiinAo7YCqfq1AqqnGgsOH3lhZO8d1pmcpB8j5XIm9OYlBJSQ/FSS4427DKO0RC8AlcEMhFdViRR1WDWR5t3WXVuL1d106kG9vdeye2g60+1FDyW0shIcXVpyroXt8I8dfd+NB1vioAdWnD3UF1+gD4UFc6CEKpagxXN43rwJLUHz7yX2c8zokt9uHlsPIhA4aRnnHJTLptIS6CNsY7iASpxUUMkReGpfbQW0vtN5pitvrsN28rwtBD0nc0+/Yft5XhaB6TuaXfsP28rwtA9J3NPv2H7eV4Wgek7mn37D9vK8LQPSdzT79h+3leFoHpO5pd+w/byvC0D0nc0u/Yft5XhaB6TuaXfsP28rwtA9J3NLv2H7eV4Wgek7ml37D9vK8LQPSdzS79h+3leFoHpO5p9+w/byvC0E9r7Reazy2HIYVPxkS/CUHVn26cosxyv2g7h89LYmZSXOenvLEQ1YaQ222RATcQCP8rSGqqA8S02W2pQ6FhMoAIlqCtsnwoCpdKClejI4i3Sgtb+GBxVuNBSFt1pV/RQefLjPyUDy4z8lA8uM/JQPLjPyUDy4z8lA8uM/JQPLjPyUDy4z8lA8uM/JQPLjPyUDy4z8lA8utJ/koJ7WCbBU/LQXOPAFq1koK8B0pag90CggtBBf6qB0UDooHRQOigdFA6KB0UDooHRQOigdFA6KB0UDooI0EaBQf//Z" title="Toggle Table of Contents" alt="Toggle Table of Contents" />
-  </a>
-</div>
-
+<body class="wy-body-for-nav"> 
   <div class="wy-grid-for-nav">
-
-    
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
-      <div class="wy-side-nav-search">
-        
-          <a href="../index.html" class="fa fa-home"> CodeIgniter4</a>
-        
-        
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/ci-logo-text.svg" class="logo" alt="Logo"/>
+          </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" />
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
-      </div>
-
-      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
-        
-          
-          
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
               <ul>
-<li class="toctree-l1"><a class="reference internal" href="../intro/index.html">Welcome to CodeIgniter4</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../intro/index.html">Welcome to CodeIgniter4</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../intro/requirements.html">Server Requirements</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../intro/credits.html">Credits</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../intro/psr.html">PSR 规范</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro/index.html">欢迎使用 CodeIgniter4</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../intro/index.html">欢迎使用 CodeIgniter4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/requirements.html">服务器要求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/credits.html">贡献致谢</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/psr.html">PSR 兼容性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../license.html">许可协议</a></li>
 </ul>
 </li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../installation/downloads.html">Downloading CodeIgniter</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../installation/index.html">Installation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../installation/upgrading.html">Upgrading From a Previous Version</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../installation/troubleshooting.html">Troubleshooting</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../installation/local_server.html">Local Development Server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">安装</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation/installing_composer.html">Composer 安装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/installing_manual.html">手动安装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/running.html">运行你的应用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/worker_mode.html">Worker 模式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/troubleshooting.html">故障排除</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/deployment.html">部署</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../changelogs/index.html">变更记录</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/upgrading.html">从旧版本升级</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/repositories.html">CodeIgniter 仓库</a></li>
 </ul>
 </li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../tutorial/index.html">Tutorial</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/static_pages.html">加载静态页</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/news_section.html">News section</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/create_news_items.html">Create news items</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/conclusion.html">Conclusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/index.html">指南</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/first-app/index.html">构建第一个应用程序</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/api/index.html">REST API 入门</a></li>
 </ul>
 </li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../concepts/index.html">CodeIgniter4 概览</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../concepts/structure.html">Application Structure</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../concepts/mvc.html">模型，视图和控制器</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../concepts/autoloader.html">Autoloading Files</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../concepts/services.html">Services</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../concepts/http.html">Working With HTTP Requests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/structure.html">应用程序结构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/mvc.html">模型、视图和控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/autoloader.html">自动加载文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/services.html">服务</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/factories.html">工厂</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/http.html">处理 HTTP 请求</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../concepts/security.html">安全指南</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/goals.html">设计与架构目标</a></li>
 </ul>
 </li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../general/index.html">常规主题</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../general/configuration.html">利用配置文件开始工作</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/urls.html">CodeIgniter URLs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/controllers.html">控制器</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/views.html">Views</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/view_cells.html">View Cells</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/view_renderer.html">View Renderer</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/view_parser.html">View Parser</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/helpers.html">Helper Functions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/core_classes.html">Creating Core System Classes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/events.html">Events - Extending the Framework Core</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/common_functions.html">公共函数和全局常量</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/routing.html">URI 路由</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/filters.html">Controller Filters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/logging.html">Logging Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/configuration.html">配置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/urls.html">CodeIgniter URL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/helpers.html">辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/common_functions.html">全局函数和常量</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/logging.html">日志信息记录</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../general/errors.html">错误处理</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/debugging.html">Debugging Your Application</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../general/caching.html">网页缓存</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/cli.html">通过CLI方式运行</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/cli_commands.html">Custom CLI Commands</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/modules.html">Code Modules</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/managing_apps.html">Managing your Applications</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/environments.html">Handling Multiple Environments</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/alternative_php.html">在视图文件中使用PHP替代语法</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../general/testing.html">测试</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/ajax.html">AJAX 请求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/modules.html">代码模块</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/managing_apps.html">管理应用程序</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/environments.html">处理多环境</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../incoming/index.html">控制器和路由</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/routing.html">URI 路由</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/controllers.html">控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/filters.html">控制器过滤器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/controller_attributes.html">控制器注解</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/auto_routing_improved.html">自动路由（改进版）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/message.html">HTTP 消息</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/request.html">Request 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/incomingrequest.html">IncomingRequest 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/content_negotiation.html">内容协商</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/methodspoofing.html">HTTP 方法伪装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../incoming/restful.html">RESTful 资源处理</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../outgoing/index.html">构建响应</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/views.html">视图</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_renderer.html">视图渲染器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_layouts.html">视图布局</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_cells.html">视图单元</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_parser.html">视图解析器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/view_decorators.html">视图装饰器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/table.html">HTML Table 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/response.html">HTTP 响应</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/api_responses.html">API 响应</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/api_transformers.html">API 资源</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/csp.html">内容安全策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/localization.html">本地化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outgoing/alternative_php.html">在视图文件中使用 PHP 替代语法</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../database/index.html">数据库操作</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../database/examples.html">快速入门：使用示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/configuration.html">数据库配置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/connecting.html">连接数据库</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/queries.html">Running Queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/results.html">Generating Query Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/helpers.html">查询辅助方法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/query_builder.html">Query Builder Class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/transactions.html">Transactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/metadata.html">Getting Metadata</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/call_function.html">自定义函数调用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/events.html">数据库事件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../database/utilities.html">Database Utilities</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../models/index.html">数据建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../models/model.html">使用 CodeIgniter 的模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../models/entities.html">使用实体类</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../dbmgmt/index.html">管理数据库</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dbmgmt/forge.html">数据库 Forge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dbmgmt/migration.html">数据库迁移</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dbmgmt/seeds.html">数据库填充</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dbmgmt/db_commands.html">数据库命令</a></li>
 </ul>
 </li>
 </ul>
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">类库参考</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="api_responses.html">API 响应特性</a></li>
-<li class="toctree-l2"><a class="reference internal" href="benchmark.html">基准测试类</a></li>
-<li class="toctree-l2"><a class="reference internal" href="caching.html">缓存驱动器</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cli.html">CLI Library</a></li>
-<li class="toctree-l2"><a class="reference internal" href="content_negotiation.html">Content Negotiation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="curlrequest.html">CURLRequest Class</a></li>
-<li class="toctree-l2"><a class="reference internal" href="images.html">Image Manipulation Class</a></li>
-<li class="toctree-l2"><a class="reference internal" href="encryption.html">Encryption Service</a></li>
-<li class="toctree-l2"><a class="reference internal" href="files.html">使用文件类</a></li>
-<li class="toctree-l2"><a class="reference internal" href="incomingrequest.html">IncomingRequest 类</a></li>
-<li class="toctree-l2"><a class="reference internal" href="localization.html">Localization</a></li>
-<li class="toctree-l2"><a class="reference internal" href="message.html">HTTP Messages</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pagination.html">Pagination</a></li>
-<li class="toctree-l2"><a class="reference internal" href="request.html">请求类</a></li>
-<li class="toctree-l2"><a class="reference internal" href="response.html">HTTP 响应</a></li>
-<li class="toctree-l2"><a class="reference internal" href="security.html">Security Class</a></li>
-<li class="toctree-l2"><a class="reference internal" href="sessions.html">Session Library</a></li>
-<li class="toctree-l2"><a class="reference internal" href="throttler.html">Throttler</a></li>
-<li class="toctree-l2"><a class="reference internal" href="typography.html">Typography</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">使用文件上传类</a></li>
-<li class="toctree-l2"><a class="reference internal" href="uri.html">使用 URI 类</a></li>
-<li class="toctree-l2"><a class="reference internal" href="validation.html">Validation</a></li>
-</ul>
-</li>
-</ul>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../database/index.html">数据库参考</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../database/examples.html">数据库快速入门：示例代码</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/configuration.html">数据库配置</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/connecting.html">连接数据库</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/queries.html">查询</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/results.html">生成查询结果</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/helpers.html">查询辅助函数</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/query_builder.html">Query Builder 类</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/transactions.html">事务</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/metadata.html">获取元数据</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/call_function.html">自定义函数调用</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/model.html">使用 CodeIgniter 的模型</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/entities.html">使用 Entity 类</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/forge.html">使用 Database Forge 维护数据库</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/migration.html">数据库迁徙</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/seeds.html">数据库填充</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../database/events.html">数据库事件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="caching.html">缓存驱动</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cookies.html">Cookie 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cors.html">跨域资源共享 (CORS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="curlrequest.html">CURLRequest 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="email.html">Email 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="encryption.html">加密服务</a></li>
+<li class="toctree-l2"><a class="reference internal" href="files.html">处理文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="file_collections.html">文件集合</a></li>
+<li class="toctree-l2"><a class="reference internal" href="honeypot.html">Honeypot 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="images.html">图像处理类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pagination.html">分页</a></li>
+<li class="toctree-l2"><a class="reference internal" href="publisher.html">Publisher 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="security.html">Security 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sessions.html">Session 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="throttler.html">Throttler 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="time.html">时间与日期</a></li>
+<li class="toctree-l2"><a class="reference internal" href="typography.html">Typography 类</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">处理上传文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="uri.html">处理 URI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_agent.html">User Agent 类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html">Validation 类</a></li>
 </ul>
 </li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../helpers/index.html">辅助函数</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../helpers/cookie_helper.html">Cookie Helper</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../helpers/filesystem_helper.html">Filesystem Helper</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../helpers/form_helper.html">Form Helper</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../helpers/html_helper.html">HTML Helper</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../helpers/inflector_helper.html">Inflector Helper</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../helpers/number_helper.html">Number Helper</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../helpers/security_helper.html">Security Helper</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../helpers/text_helper.html">Text Helper</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../helpers/url_helper.html">URL Helper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/array_helper.html">数组辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/cookie_helper.html">Cookie 辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/date_helper.html">日期辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/filesystem_helper.html">文件系统辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/form_helper.html">表单辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/html_helper.html">HTML 辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/inflector_helper.html">Inflector 辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/number_helper.html">数字辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/security_helper.html">安全辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/test_helper.html">测试辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/text_helper.html">文本辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/url_helper.html">URL 辅助函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../helpers/xml_helper.html">XML 辅助函数</a></li>
 </ul>
 </li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../contributing/index.html">贡献给CodeIgniter①</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../contributing/guidelines.html">贡献原则</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../contributing/workflow.html">Contribution Workflow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../contributing/signing.html">Contribution Signing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../contributing/roadmap.html">CodeIgniter4 Roadmap</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../contributing/internals.html">CodeIgniter本质概述</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../contributing/documentation.html">Writing CodeIgniter Documentation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../contributing/styleguide.html">PHP Style Guide</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../DCO.html">Developer's Certificate of Origin 1.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../testing/index.html">测试</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../testing/overview.html">入门指南</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/database.html">数据库</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/fabricator.html">生成数据</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/controllers.html">测试控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/feature.html">HTTP 测试</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/response.html">测试响应</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/cli.html">测试 CLI 命令</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/mocking.html">模拟</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/benchmark.html">基准测试</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/debugging.html">调试应用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/session_testing.html">Session 测试</a></li>
 </ul>
 </li>
 </ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../cli/index.html">命令行使用</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_overview.html">CLI 概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_controllers.html">通过 CLI 运行控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/spark_commands.html">Spark 命令</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_commands.html">创建 Spark 命令</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_generators.html">CLI 生成器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_library.html">CLI 库</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_signals.html">CLI Signals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/cli_request.html">CLIRequest 类</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extending/index.html">扩展 CodeIgniter</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../extending/core_classes.html">创建核心系统类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/common.html">替换通用函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/events.html">事件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/basecontroller.html">扩展控制器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/authentication.html">身份验证</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/composer_packages.html">创建 Composer 包</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/contributing.html">为 CodeIgniter 做贡献</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="official_packages.html">官方包</a></li>
+</ul>
 
-          
-        
+        </div>
       </div>
-      &nbsp;
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
-
-      
-      <nav class="wy-nav-top" role="navigation" aria-label="top navigation">
-        <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-        <a href="../index.html">CodeIgniter4</a>
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">CodeIgniter</a>
       </nav>
 
-
-      
       <div class="wy-nav-content">
         <div class="rst-content">
-          <div role="navigation" aria-label="breadcrumbs navigation">
+          <div role="navigation" aria-label="页面导航">
   <ul class="wy-breadcrumbs">
-    <li><a href="../index.html">Docs</a> &raquo;</li>
-      
-        <li><a href="index.html">类库参考</a> &raquo;</li>
-      
-    <li>使用文件上传类</li>
-    <li class="wy-breadcrumbs-aside">
-      
-    </li>
-    <div style="float:right;margin-left:5px;" id="closeMe">
-      <img title="Classic Layout" alt="classic layout" src="data:image/gif;base64,R0lGODlhFAAUAJEAAAAAADMzM////wAAACH5BAUUAAIALAAAAAAUABQAAAImlI+py+0PU5gRBRDM3DxbWoXis42X13USOLauUIqnlsaH/eY6UwAAOw==" />
-    </div>
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">类库参考</a></li>
+      <li class="breadcrumb-item active">处理上传文件</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
   </ul>
   <hr/>
 </div>
-          <div role="main" class="document">
-            
-  <div class="section" id="id1">
-<h1>使用文件上传类<a class="headerlink" href="#id1" title="永久链接至标题">¶</a></h1>
-<p>在 CodeIgniter 中通过表单使用文件上传功能将会比直接使用 PHP 的 <code class="docutils literal"><span class="pre">$_FILES</span></code> 数组更加简单和安全。其将继承  <a class="reference internal" href="files.html"><span class="doc">文件类</span></a> 并获取该类的所有功能。</p>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>处理上传文件<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>相比直接使用 PHP 的 <code class="docutils literal notranslate"><span class="pre">$_FILES</span></code> 数组，CodeIgniter 处理表单上传文件更加简单、安全。该类扩展了 <a class="reference internal" href="files.html"><span class="doc">File 类</span></a>，因此具备 File 类的全部功能。</p>
 <div class="admonition note">
-<p class="first admonition-title">注解</p>
-<p class="last">这和 CodeIgniter 的上一版本的文件上传类不同。这次提供了一个原生接口及一些小功能来上传文件。上传类将在最终版的时提供。</p>
+<p class="admonition-title">备注</p>
+<p>这与 CodeIgniter 3 中的文件上传类不同。此类提供对上传文件的原始接口，附带少量便捷功能。</p>
 </div>
-<div class="contents local topic" id="page-contents">
-<p class="topic-title first">Page Contents</p>
+<nav class="contents local" id="id2">
 <ul class="simple">
-<li><a class="reference internal" href="#id2" id="id15">访问文件</a><ul>
-<li><a class="reference internal" href="#id3" id="id16">所有文件</a></li>
-<li><a class="reference internal" href="#id4" id="id17">单个文件</a><ul>
-<li><a class="reference internal" href="#id5" id="id18">最简使用</a></li>
-<li><a class="reference internal" href="#id6" id="id19">数组表示法</a></li>
-<li><a class="reference internal" href="#id7" id="id20">多文件</a></li>
+<li><p><a class="reference internal" href="#file-upload-form-tutorial" id="id27">文件上传教程</a></p>
+<ul>
+<li><p><a class="reference internal" href="#id4" id="id28">创建上传表单</a></p></li>
+<li><p><a class="reference internal" href="#id5" id="id29">成功页面</a></p></li>
+<li><p><a class="reference internal" href="#id6" id="id30">控制器</a></p></li>
+<li><p><a class="reference internal" href="#id7" id="id31">路由</a></p></li>
+<li><p><a class="reference internal" href="#id8" id="id32">上传目录</a></p></li>
+<li><p><a class="reference internal" href="#id9" id="id33">试一试！</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#uploaded-files-accessing-files" id="id34">访问文件</a></p>
+<ul>
+<li><p><a class="reference internal" href="#id11" id="id35">所有文件</a></p></li>
+<li><p><a class="reference internal" href="#id12" id="id36">单个文件</a></p></li>
+<li><p><a class="reference internal" href="#id15" id="id37">多个文件</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#id16" id="id38">文件操作</a></p>
+<ul>
+<li><p><a class="reference internal" href="#verify-a-file" id="id39">验证文件</a></p></li>
+<li><p><a class="reference internal" href="#id18" id="id40">文件名</a></p></li>
+<li><p><a class="reference internal" href="#id19" id="id41">其他文件信息</a></p></li>
+<li><p><a class="reference internal" href="#id20" id="id42">移动文件</a></p></li>
+<li><p><a class="reference internal" href="#id26" id="id43">存储文件</a></p></li>
 </ul>
 </li>
 </ul>
-</li>
-<li><a class="reference internal" href="#id8" id="id21">使用文件</a><ul>
-<li><a class="reference internal" href="#id9" id="id22">验证文件</a></li>
-<li><a class="reference internal" href="#id10" id="id23">文件名称</a></li>
-<li><a class="reference internal" href="#id11" id="id24">其他文件信息</a></li>
-<li><a class="reference internal" href="#id12" id="id25">移动文件</a></li>
+</nav>
+<section id="file-upload-form-tutorial">
+<span id="id3"></span><h2><a class="toc-backref" href="#id27" role="doc-backlink">文件上传教程</a><a class="headerlink" href="#file-upload-form-tutorial" title="Link to this heading"></a></h2>
+<p>上传文件的一般流程如下：</p>
+<ul class="simple">
+<li><p>显示上传表单，用户选择文件并上传。</p></li>
+<li><p>表单提交后，文件上传到指定的目标位置。</p></li>
+<li><p>上传过程中，文件会根据设定的偏好进行验证，确保允许上传。</p></li>
+<li><p>上传成功后，向用户显示成功消息。</p></li>
 </ul>
-</li>
-</ul>
-</div>
-<div class="section" id="id2">
-<h2><a class="toc-backref" href="#id15">访问文件</a><a class="headerlink" href="#id2" title="永久链接至标题">¶</a></h2>
-<div class="section" id="id3">
-<h3><a class="toc-backref" href="#id16">所有文件</a><a class="headerlink" href="#id3" title="永久链接至标题">¶</a></h3>
-<p>当你上传文件时，PHP 可以在本地使用全局数组 <code class="docutils literal"><span class="pre">$_FILES</span></code> 来访问这些文件。当你同时上传多个文件时，这个数组存在一些不可忽视的缺点和很多开发者没有意识到的安全方面的潜在缺陷。CodeIgniter 通过一个公共接口来规范你对文件的使用，从而改善这些问题。</p>
-<p>通过当前的 <code class="docutils literal"><span class="pre">IncomingRequest</span></code> 实例来访问文件。使用 <code class="docutils literal"><span class="pre">getFiles()</span></code> 方法来获取本次请求中上传的所有文件。方法将会返回由 <code class="docutils literal"><span class="pre">CodeIgniter\HTTP\Files\UploadedFile</span></code> 实例表示的文件数组:</p>
-<div class="highlight-ci"><div class="highlight"><pre><span></span><span class="nv">$files</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span><span class="o">-&gt;</span><span class="na">getFiles</span><span class="p">();</span>
+<p>以下是一个简短的教程来演示此过程，后面附有参考信息。</p>
+<section id="id4">
+<h3><a class="toc-backref" href="#id28" role="doc-backlink">创建上传表单</a><a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>使用文本编辑器创建名为 <strong>upload_form.php</strong> 的表单，将以下代码放入其中并保存到 <strong>app/Views</strong> 目录：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;!</span><span class="nx">DOCTYPE</span> <span class="nx">html</span><span class="o">&gt;</span>
+<span class="o">&lt;</span><span class="nx">html</span> <span class="nx">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="o">&gt;</span>
+<span class="o">&lt;</span><span class="nx">head</span><span class="o">&gt;</span>
+    <span class="o">&lt;</span><span class="nx">title</span><span class="o">&gt;</span><span class="nx">Upload</span> <span class="nx">Form</span><span class="o">&lt;/</span><span class="nx">title</span><span class="o">&gt;</span>
+<span class="o">&lt;/</span><span class="nx">head</span><span class="o">&gt;</span>
+<span class="o">&lt;</span><span class="nx">body</span><span class="o">&gt;</span>
+
+<span class="o">&lt;?</span><span class="nx">php</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$errors</span> <span class="k">as</span> <span class="nv">$error</span><span class="p">)</span><span class="o">:</span> <span class="cp">?&gt;</span>
+    <span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">esc</span><span class="p">(</span><span class="nv">$error</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+<span class="cp">&lt;?php</span> <span class="k">endforeach</span> <span class="cp">?&gt;</span>
+
+<span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">form_open_multipart</span><span class="p">(</span><span class="s1">'upload/upload'</span><span class="p">)</span> <span class="cp">?&gt;</span>
+    <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"file"</span> <span class="na">name</span><span class="o">=</span><span class="s">"userfile"</span> <span class="na">size</span><span class="o">=</span><span class="s">"20"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"submit"</span> <span class="na">value</span><span class="o">=</span><span class="s">"upload"</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
 </pre></div>
 </div>
-<p>当然，有很多种方式来为文件 input 标签命名，除了最简外任何其他任何命名方式都可能产生奇怪的结果。数组将会以你期望的方式返回。使用最简方式，一个单文件提交表单可能会是这样:</p>
-<div class="highlight-ci"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="nx">input</span> <span class="nx">type</span><span class="o">=</span><span class="s2">&quot;file&quot;</span> <span class="nx">name</span><span class="o">=</span><span class="s2">&quot;avatar&quot;</span> <span class="o">/&gt;</span>
+<p>此处使用了表单辅助函数来创建表单起始标签。文件上传需要 multipart 表单，辅助函数会生成正确的语法。</p>
+<p>同时可以看到 <code class="docutils literal notranslate"><span class="pre">$errors</span></code> 变量，用于在用户操作出错时显示错误消息。</p>
+</section>
+<section id="id5">
+<h3><a class="toc-backref" href="#id29" role="doc-backlink">成功页面</a><a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>使用文本编辑器创建名为 <strong>upload_success.php</strong> 的表单，将以下代码放入其中并保存到 <strong>app/Views</strong> 目录:</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;!</span><span class="nx">DOCTYPE</span> <span class="nx">html</span><span class="o">&gt;</span>
+<span class="o">&lt;</span><span class="nx">html</span> <span class="nx">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="o">&gt;</span>
+<span class="o">&lt;</span><span class="nx">head</span><span class="o">&gt;</span>
+    <span class="o">&lt;</span><span class="nx">title</span><span class="o">&gt;</span><span class="nx">Upload</span> <span class="nx">Form</span><span class="o">&lt;/</span><span class="nx">title</span><span class="o">&gt;</span>
+<span class="o">&lt;/</span><span class="nx">head</span><span class="o">&gt;</span>
+<span class="o">&lt;</span><span class="nx">body</span><span class="o">&gt;</span>
+
+<span class="o">&lt;</span><span class="nx">h3</span><span class="o">&gt;</span><span class="nx">Your</span> <span class="nb">file</span> <span class="nx">was</span> <span class="nx">successfully</span> <span class="nx">uploaded</span><span class="o">!&lt;/</span><span class="nx">h3</span><span class="o">&gt;</span>
+
+<span class="o">&lt;</span><span class="nx">ul</span><span class="o">&gt;</span>
+    <span class="o">&lt;</span><span class="nx">li</span><span class="o">&gt;</span><span class="nx">name</span><span class="o">:</span> <span class="o">&lt;?=</span> <span class="nx">esc</span><span class="p">(</span><span class="nv">$uploaded_fileinfo</span><span class="o">-&gt;</span><span class="na">getBasename</span><span class="p">())</span> <span class="cp">?&gt;</span><span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;</span>size: <span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">esc</span><span class="p">(</span><span class="nv">$uploaded_fileinfo</span><span class="o">-&gt;</span><span class="na">getSizeByUnit</span><span class="p">(</span><span class="s1">'kb'</span><span class="p">))</span> <span class="cp">?&gt;</span> KB<span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;</span>extension: <span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">esc</span><span class="p">(</span><span class="nv">$uploaded_fileinfo</span><span class="o">-&gt;</span><span class="na">guessExtension</span><span class="p">())</span> <span class="cp">?&gt;</span><span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">anchor</span><span class="p">(</span><span class="s1">'upload'</span><span class="p">,</span> <span class="s1">'Upload Another File!'</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
 </pre></div>
 </div>
-<p>其将会返回一个简单的数组像是:</p>
-<div class="highlight-ci"><div class="highlight"><pre><span></span><span class="p">[</span>
-        <span class="s1">&#39;avatar&#39;</span> <span class="o">=&gt;</span> <span class="c1">// UploadedFile instance</span>
-<span class="p">]</span>
-</pre></div>
-</div>
-<p>如果你在标签名称中使用数组表示法，input 标签将看上去像是这样:</p>
-<div class="highlight-ci"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="nx">input</span> <span class="nx">type</span><span class="o">=</span><span class="s2">&quot;file&quot;</span> <span class="nx">name</span><span class="o">=</span><span class="s2">&quot;my-form[details][avatar]&quot;</span> <span class="o">/&gt;</span>
-</pre></div>
-</div>
-<p><code class="docutils literal"><span class="pre">getFiles()</span></code> 方法返回的数组看上去将像是这样:</p>
-<div class="highlight-ci"><div class="highlight"><pre><span></span><span class="p">[</span>
-        <span class="s1">&#39;my-form&#39;</span> <span class="o">=&gt;</span> <span class="p">[</span>
-                <span class="s1">&#39;details&#39;</span> <span class="o">=&gt;</span> <span class="p">[</span>
-                        <span class="s1">&#39;avatar&#39;</span> <span class="o">=&gt;</span> <span class="c1">// UploadedFile instance</span>
-                <span class="p">]</span>
-        <span class="p">]</span>
-<span class="p">]</span>
-</pre></div>
-</div>
-<p>在某些情况下，你可以指定一组文件元素来上传:</p>
-<div class="highlight-ci"><div class="highlight"><pre><span></span><span class="nx">Upload</span> <span class="nx">an</span> <span class="nx">avatar</span><span class="o">:</span> <span class="o">&lt;</span><span class="nx">input</span> <span class="nx">type</span><span class="o">=</span><span class="s2">&quot;file&quot;</span> <span class="nx">name</span><span class="o">=</span><span class="s2">&quot;my-form[details][avatars][]&quot;</span> <span class="o">/&gt;</span>
-<span class="nx">Upload</span> <span class="nx">an</span> <span class="nx">avatar</span><span class="o">:</span> <span class="o">&lt;</span><span class="nx">input</span> <span class="nx">type</span><span class="o">=</span><span class="s2">&quot;file&quot;</span> <span class="nx">name</span><span class="o">=</span><span class="s2">&quot;my-form[details][avatars][]&quot;</span> <span class="o">/&gt;</span>
-</pre></div>
-</div>
-<p>在这种情况下，返回的文件数组将会像是这样:</p>
-<div class="highlight-ci"><div class="highlight"><pre><span></span><span class="p">[</span>
-        <span class="s1">&#39;my-form&#39;</span> <span class="o">=&gt;</span> <span class="p">[</span>
-                <span class="s1">&#39;details&#39;</span> <span class="o">=&gt;</span> <span class="p">[</span>
-                        <span class="s1">&#39;avatar&#39;</span> <span class="o">=&gt;</span> <span class="p">[</span>
-                                <span class="mi">0</span> <span class="o">=&gt;</span> <span class="cm">/* UploadedFile instance */</span><span class="p">,</span>
-                                <span class="mi">1</span> <span class="o">=&gt;</span> <span class="cm">/* UploadedFile instance */</span>
-                <span class="p">]</span>
-        <span class="p">]</span>
-<span class="p">]</span>
-</pre></div>
-</div>
-</div>
-<div class="section" id="id4">
-<h3><a class="toc-backref" href="#id17">单个文件</a><a class="headerlink" href="#id4" title="永久链接至标题">¶</a></h3>
-<p>如果你只需要访问单个文件，你可以使用 <code class="docutils literal"><span class="pre">getFile()</span></code> 方法来直接获取文件实例。其将会返回一个 <code class="docutils literal"><span class="pre">CodeIgniter\HTTP\Files\UploadedFile</span></code> 实例:</p>
-<div class="section" id="id5">
-<h4><a class="toc-backref" href="#id18">最简使用</a><a class="headerlink" href="#id5" title="永久链接至标题">¶</a></h4>
-<p>使用最简方式，一个单文件提交表单可能会是这样:</p>
-<div class="highlight-ci"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="nx">input</span> <span class="nx">type</span><span class="o">=</span><span class="s2">&quot;file&quot;</span> <span class="nx">name</span><span class="o">=</span><span class="s2">&quot;userfile&quot;</span> <span class="o">/&gt;</span>
-</pre></div>
-</div>
-<p>其将会返回一个简单的文件实例像是:</p>
-<div class="highlight-ci"><div class="highlight"><pre><span></span><span class="nv">$file</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span><span class="o">-&gt;</span><span class="na">getFile</span><span class="p">(</span><span class="s1">&#39;userfile&#39;</span><span class="p">);</span>
-</pre></div>
-</div>
-</div>
-<div class="section" id="id6">
-<h4><a class="toc-backref" href="#id19">数组表示法</a><a class="headerlink" href="#id6" title="永久链接至标题">¶</a></h4>
-<p>如果你在标签名称中使用数组表示法，input 标签将看上去像是这样:</p>
-<div class="highlight-ci"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="nx">input</span> <span class="nx">type</span><span class="o">=</span><span class="s2">&quot;file&quot;</span> <span class="nx">name</span><span class="o">=</span><span class="s2">&quot;my-form[details][avatar]&quot;</span> <span class="o">/&gt;</span>
-</pre></div>
-</div>
-<p>这样来获取文件实例:</p>
-<div class="highlight-ci"><div class="highlight"><pre><span></span><span class="nv">$file</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span><span class="o">-&gt;</span><span class="na">getFile</span><span class="p">(</span><span class="s1">&#39;my-form.details.avatar&#39;</span><span class="p">);</span>
-</pre></div>
-</div>
-</div>
-<div class="section" id="id7">
-<h4><a class="toc-backref" href="#id20">多文件</a><a class="headerlink" href="#id7" title="永久链接至标题">¶</a></h4>
-<blockquote>
-<div>&lt;input type=&quot;file&quot; name=&quot;images[]&quot; multiple /&gt;</div></blockquote>
-<dl class="docutils">
-<dt>在控制器中::</dt>
-<dd><p class="first">if($imagefile = $this-&gt;request-&gt;getFiles())
-{</p>
-<blockquote>
-<div><p>foreach($imagefile['images'] as $img)
-{</p>
-<blockquote>
-<div><p>if ($img-&gt;isValid() &amp;&amp; ! $img-&gt;hasMoved())
-{</p>
-<blockquote>
-<div>$newName = $img-&gt;getRandomName();
-$img-&gt;move(WRITEPATH.'uploads', $newName);</div></blockquote>
-<p>}</p>
-</div></blockquote>
-<p>}</p>
-</div></blockquote>
-<p>}</p>
-<p class="last">循环中的 <strong>images</strong> 是表单中的字段名称</p>
-</dd>
-</dl>
-<p>如果多个文件使用相同名称提交，你可以使用 <code class="docutils literal"><span class="pre">getFile()</span></code> 去逐个获取每个文件::
-在控制器中:</p>
-<div class="highlight-ci"><div class="highlight"><pre><span></span><span class="nv">$file1</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span><span class="o">-&gt;</span><span class="na">getFile</span><span class="p">(</span><span class="s1">&#39;images.0&#39;</span><span class="p">);</span>
-<span class="nv">$file2</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span><span class="o">-&gt;</span><span class="na">getFile</span><span class="p">(</span><span class="s1">&#39;images.1&#39;</span><span class="p">);</span>
-</pre></div>
-</div>
-<p>另外一个例子:</p>
-<div class="highlight-ci"><div class="highlight"><pre><span></span><span class="nx">Upload</span> <span class="nx">an</span> <span class="nx">avatar</span><span class="o">:</span> <span class="o">&lt;</span><span class="nx">input</span> <span class="nx">type</span><span class="o">=</span><span class="s2">&quot;file&quot;</span> <span class="nx">name</span><span class="o">=</span><span class="s2">&quot;my-form[details][avatars][]&quot;</span> <span class="o">/&gt;</span>
-<span class="nx">Upload</span> <span class="nx">an</span> <span class="nx">avatar</span><span class="o">:</span> <span class="o">&lt;</span><span class="nx">input</span> <span class="nx">type</span><span class="o">=</span><span class="s2">&quot;file&quot;</span> <span class="nx">name</span><span class="o">=</span><span class="s2">&quot;my-form[details][avatars][]&quot;</span> <span class="o">/&gt;</span>
-</pre></div>
-</div>
-<p>在控制器中:</p>
-<div class="highlight-ci"><div class="highlight"><pre><span></span><span class="nv">$file1</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span><span class="o">-&gt;</span><span class="na">getFile</span><span class="p">(</span><span class="s1">&#39;my-form.details.avatars.0&#39;</span><span class="p">);</span>
-<span class="nv">$file2</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span><span class="o">-&gt;</span><span class="na">getFile</span><span class="p">(</span><span class="s1">&#39;my-form.details.avatars.1&#39;</span><span class="p">);</span>
-</pre></div>
-</div>
-<div class="admonition note">
-<p class="first admonition-title">注解</p>
-<p class="last">使用  <code class="docutils literal"><span class="pre">getFiles()</span></code> 更合适。</p>
-</div>
-</div>
-</div>
-</div>
-<div class="section" id="id8">
-<h2><a class="toc-backref" href="#id21">使用文件</a><a class="headerlink" href="#id8" title="永久链接至标题">¶</a></h2>
-<p>一旦你获取到了 UploadedFile 实例,你可以以安全的方式检索到文件的信息，还能将文件移动到新的位置。</p>
-<div class="section" id="id9">
-<h3><a class="toc-backref" href="#id22">验证文件</a><a class="headerlink" href="#id9" title="永久链接至标题">¶</a></h3>
-<p>你可以调用 <code class="docutils literal"><span class="pre">isValid()</span></code> 方法来检查文件是否是通过 HTTP 无误上传的:</p>
-<div class="highlight-ci"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="p">(</span><span class="o">!</span> <span class="nv">$file</span><span class="o">-&gt;</span><span class="na">isValid</span><span class="p">())</span>
+</section>
+<section id="id6">
+<h3><a class="toc-backref" href="#id30" role="doc-backlink">控制器</a><a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>使用文本编辑器创建名为 <strong>Upload.php</strong> 的控制器，将以下代码放入其中并保存到 <strong>app/Controllers</strong> 目录：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Controllers</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Files\File</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">Upload</span> <span class="k">extends</span> <span class="nx">BaseController</span>
 <span class="p">{</span>
-        <span class="k">throw</span> <span class="k">new</span> <span class="nx">RuntimeException</span><span class="p">(</span><span class="nv">$file</span><span class="o">-&gt;</span><span class="na">getErrorString</span><span class="p">()</span><span class="o">.</span><span class="s1">&#39;(&#39;</span><span class="o">.</span><span class="nv">$file</span><span class="o">-&gt;</span><span class="na">getError</span><span class="p">()</span><span class="o">.</span><span class="s1">&#39;)&#39;</span><span class="p">);</span>
+    <span class="k">protected</span> <span class="nv">$helpers</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'form'</span><span class="p">];</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">index</span><span class="p">()</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">'upload_form'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'errors'</span> <span class="o">=&gt;</span> <span class="p">[]]);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">upload</span><span class="p">()</span>
+    <span class="p">{</span>
+        <span class="nv">$validationRule</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="s1">'userfile'</span> <span class="o">=&gt;</span> <span class="p">[</span>
+                <span class="s1">'label'</span> <span class="o">=&gt;</span> <span class="s1">'Image File'</span><span class="p">,</span>
+                <span class="s1">'rules'</span> <span class="o">=&gt;</span> <span class="p">[</span>
+                    <span class="s1">'uploaded[userfile]'</span><span class="p">,</span>
+                    <span class="s1">'is_image[userfile]'</span><span class="p">,</span>
+                    <span class="s1">'mime_in[userfile,image/jpg,image/jpeg,image/gif,image/png,image/webp]'</span><span class="p">,</span>
+                    <span class="s1">'max_size[userfile,100]'</span><span class="p">,</span>
+                    <span class="s1">'max_dims[userfile,1024,768]'</span><span class="p">,</span>
+                <span class="p">],</span>
+            <span class="p">],</span>
+        <span class="p">];</span>
+        <span class="k">if</span> <span class="p">(</span><span class="o">!</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">validateData</span><span class="p">([],</span> <span class="nv">$validationRule</span><span class="p">))</span> <span class="p">{</span>
+            <span class="nv">$data</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'errors'</span> <span class="o">=&gt;</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">validator</span><span class="o">-&gt;</span><span class="na">getErrors</span><span class="p">()];</span>
+
+            <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">'upload_form'</span><span class="p">,</span> <span class="nv">$data</span><span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="nv">$img</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span><span class="o">-&gt;</span><span class="na">getFile</span><span class="p">(</span><span class="s1">'userfile'</span><span class="p">);</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="o">!</span> <span class="nv">$img</span><span class="o">-&gt;</span><span class="na">hasMoved</span><span class="p">())</span> <span class="p">{</span>
+            <span class="nv">$filepath</span> <span class="o">=</span> <span class="nx">WRITEPATH</span> <span class="o">.</span> <span class="s1">'uploads/'</span> <span class="o">.</span> <span class="nv">$img</span><span class="o">-&gt;</span><span class="na">store</span><span class="p">();</span>
+
+            <span class="nv">$data</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'uploaded_fileinfo'</span> <span class="o">=&gt;</span> <span class="k">new</span> <span class="nx">File</span><span class="p">(</span><span class="nv">$filepath</span><span class="p">)];</span>
+
+            <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">'upload_success'</span><span class="p">,</span> <span class="nv">$data</span><span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="nv">$data</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'errors'</span> <span class="o">=&gt;</span> <span class="s1">'The file has already been moved.'</span><span class="p">];</span>
+
+        <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">'upload_form'</span><span class="p">,</span> <span class="nv">$data</span><span class="p">);</span>
+    <span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>如这个例子所见，如果一个文件产生一个上传错误，你可以通过 <code class="docutils literal"><span class="pre">getError()</span></code> 和 <code class="docutils literal"><span class="pre">getErrorString()</span></code> 方法获取错误码（一个整数）和错误消息。通过此方法可以发现以下错误:</p>
+<p>只有 <a class="reference internal" href="validation.html#rules-for-file-uploads"><span class="std std-ref">文件上传规则</span></a> 可用于验证上传的文件。</p>
+<p>因此也无法使用 <code class="docutils literal notranslate"><span class="pre">required</span></code> 规则，如果文件是必需的，应改用 <code class="docutils literal notranslate"><span class="pre">uploaded</span></code> 规则。</p>
+<p>注意，传递给 <code class="docutils literal notranslate"><span class="pre">$this-&gt;validateData()</span></code> 的第一个参数是空数组（<code class="docutils literal notranslate"><span class="pre">[]</span></code>）。这是因为文件验证规则会直接从 Request 对象获取上传文件的数据。</p>
+<p>如果表单中除文件上传外还有其他字段，将字段数据作为第一个参数传递即可。</p>
+</section>
+<section id="id7">
+<h3><a class="toc-backref" href="#id31" role="doc-backlink">路由</a><a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>使用文本编辑器打开 <strong>app/Config/Routes.php</strong>，添加以下两条路由：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// ...</span>
+
+<span class="cm">/*</span>
+<span class="cm"> * --------------------------------------------------------------------</span>
+<span class="cm"> * Route Definitions</span>
+<span class="cm"> * --------------------------------------------------------------------</span>
+<span class="cm"> */</span>
+
+<span class="c1">// We get a performance increase by specifying the default</span>
+<span class="c1">// route since we don't have to scan directories.</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'/'</span><span class="p">,</span> <span class="s1">'Home::index'</span><span class="p">);</span>
+
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'upload'</span><span class="p">,</span> <span class="s1">'Upload::index'</span><span class="p">);</span>          <span class="c1">// Add this line.</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">post</span><span class="p">(</span><span class="s1">'upload/upload'</span><span class="p">,</span> <span class="s1">'Upload::upload'</span><span class="p">);</span> <span class="c1">// Add this line.</span>
+
+<span class="c1">// ...</span>
+</pre></div>
+</div>
+</section>
+<section id="id8">
+<h3><a class="toc-backref" href="#id32" role="doc-backlink">上传目录</a><a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>上传的文件存储在 <strong>writable/uploads/</strong> 目录中。</p>
+</section>
+<section id="id9">
+<h3><a class="toc-backref" href="#id33" role="doc-backlink">试一试！</a><a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>要尝试此表单，访问类似以下 URL 的地址:</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="nx">example</span><span class="o">.</span><span class="nx">com</span><span class="o">/</span><span class="nx">index</span><span class="o">.</span><span class="nx">php</span><span class="o">/</span><span class="nx">upload</span><span class="o">/</span>
+</pre></div>
+</div>
+<p>应该会看到一个上传表单。尝试上传一个图片文件（<strong>jpg</strong>、<strong>gif</strong>、<strong>png</strong> 或 <strong>webp</strong> 均可）。如果控制器中的路径正确，应该就能成功上传。</p>
+</section>
+</section>
+<section id="uploaded-files-accessing-files">
+<span id="id10"></span><h2><a class="toc-backref" href="#id34" role="doc-backlink">访问文件</a><a class="headerlink" href="#uploaded-files-accessing-files" title="Link to this heading"></a></h2>
+<section id="id11">
+<h3><a class="toc-backref" href="#id35" role="doc-backlink">所有文件</a><a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>上传的文件可以通过 PHP 的 <code class="docutils literal notranslate"><span class="pre">$_FILES</span></code> 超全局变量直接访问。这个数组在处理多个文件同时上传时存在重大缺陷，并且存在许多开发者不了解的潜在安全漏洞。CodeIgniter 通过统一接口来标准化文件的使用，解决了这两个问题。</p>
+<p>通过当前的 <code class="docutils literal notranslate"><span class="pre">IncomingRequest</span></code> 实例访问文件。要检索此请求中上传的所有文件，使用 <code class="docutils literal notranslate"><span class="pre">getFiles()</span></code>。将返回一个由 <code class="docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Files\UploadedFile</span></code> 实例表示的文件数组：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$files</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span><span class="o">-&gt;</span><span class="na">getFiles</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>当然，文件 input 标签的命名方式有多种，除最简单的情况外，其他都可能产生奇怪的结果。数组的返回方式和你期望的一样。对于最简单的用法，可能只提交一个文件:</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="nx">input</span> <span class="nx">type</span><span class="o">=</span><span class="s2">"file"</span> <span class="nx">name</span><span class="o">=</span><span class="s2">"avatar"</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>将返回一个简单的数组:</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>
+    <span class="s1">'avatar'</span> <span class="o">=&gt;</span> <span class="c1">// UploadedFile 实例,</span>
+<span class="p">];</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>UploadedFile 实例对应 <code class="docutils literal notranslate"><span class="pre">$_FILES</span></code>。即使用户仅点击提交按钮而未上传任何文件，该实例仍然存在。可通过 UploadedFile 的 <code class="docutils literal notranslate"><span class="pre">isValid()</span></code> 方法检查文件是否真正上传。详见 <a class="reference internal" href="#verify-a-file"><span class="std std-ref">验证文件</span></a>。</p>
+</div>
+<p>如果使用了数组表示法命名，输入字段类似:</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="nx">input</span> <span class="nx">type</span><span class="o">=</span><span class="s2">"file"</span> <span class="nx">name</span><span class="o">=</span><span class="s2">"my-form[details][avatar]"</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">getFiles()</span></code> 返回的数组类似:</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>
+     <span class="s1">'my-form'</span> <span class="o">=&gt;</span> <span class="p">[</span>
+        <span class="s1">'details'</span> <span class="o">=&gt;</span> <span class="p">[</span>
+            <span class="s1">'avatar'</span> <span class="o">=&gt;</span> <span class="c1">// UploadedFile 实例</span>
+        <span class="p">],</span>
+    <span class="p">],</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<p>在某些情况下，可以指定一个文件数组进行上传:</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="nx">Upload</span> <span class="nx">an</span> <span class="nx">avatar</span><span class="o">:</span> <span class="o">&lt;</span><span class="nx">input</span> <span class="nx">type</span><span class="o">=</span><span class="s2">"file"</span> <span class="nx">name</span><span class="o">=</span><span class="s2">"my-form[details][avatars][]"</span><span class="o">&gt;</span>
+<span class="nx">Upload</span> <span class="nx">an</span> <span class="nx">avatar</span><span class="o">:</span> <span class="o">&lt;</span><span class="nx">input</span> <span class="nx">type</span><span class="o">=</span><span class="s2">"file"</span> <span class="nx">name</span><span class="o">=</span><span class="s2">"my-form[details][avatars][]"</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>此时返回的文件数组类似:</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>
+    <span class="s1">'my-form'</span> <span class="o">=&gt;</span> <span class="p">[</span>
+        <span class="s1">'details'</span> <span class="o">=&gt;</span> <span class="p">[</span>
+            <span class="s1">'avatar'</span> <span class="o">=&gt;</span> <span class="p">[</span>
+                <span class="mi">0</span> <span class="o">=&gt;</span> <span class="c1">// UploadedFile 实例,</span>
+                <span class="mi">1</span> <span class="o">=&gt;</span> <span class="c1">// UploadedFile 实例,</span>
+            <span class="p">],</span>
+        <span class="p">],</span>
+    <span class="p">],</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+</section>
+<section id="id12">
+<h3><a class="toc-backref" href="#id36" role="doc-backlink">单个文件</a><a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<p>如果只需访问单个文件，可以使用 <code class="docutils literal notranslate"><span class="pre">getFile()</span></code> 直接获取文件实例。将返回一个 <code class="docutils literal notranslate"><span class="pre">CodeIgniter\HTTP\Files\UploadedFile</span></code> 实例：</p>
+<section id="id13">
+<h4>最简单的用法<a class="headerlink" href="#id13" title="Link to this heading"></a></h4>
+<p>最简单的用法，可能只提交一个文件:</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="nx">input</span> <span class="nx">type</span><span class="o">=</span><span class="s2">"file"</span> <span class="nx">name</span><span class="o">=</span><span class="s2">"userfile"</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>将返回一个简单的文件实例：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$file</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span><span class="o">-&gt;</span><span class="na">getFile</span><span class="p">(</span><span class="s1">'userfile'</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="id14">
+<h4>数组表示法<a class="headerlink" href="#id14" title="Link to this heading"></a></h4>
+<p>如果使用了数组表示法来命名，input 标签类似:</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="nx">input</span> <span class="nx">type</span><span class="o">=</span><span class="s2">"file"</span> <span class="nx">name</span><span class="o">=</span><span class="s2">"my-form[details][avatar]"</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>获取文件实例：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$file</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span><span class="o">-&gt;</span><span class="na">getFile</span><span class="p">(</span><span class="s1">'my-form.details.avatar'</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id15">
+<h3><a class="toc-backref" href="#id37" role="doc-backlink">多个文件</a><a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="nx">input</span> <span class="nx">type</span><span class="o">=</span><span class="s2">"file"</span> <span class="nx">name</span><span class="o">=</span><span class="s2">"images[]"</span> <span class="nx">multiple</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>在控制器中：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="nv">$imagefile</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span><span class="o">-&gt;</span><span class="na">getFiles</span><span class="p">())</span> <span class="p">{</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$imagefile</span><span class="p">[</span><span class="s1">'images'</span><span class="p">]</span> <span class="k">as</span> <span class="nv">$img</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$img</span><span class="o">-&gt;</span><span class="na">isValid</span><span class="p">()</span> <span class="o">&amp;&amp;</span> <span class="o">!</span> <span class="nv">$img</span><span class="o">-&gt;</span><span class="na">hasMoved</span><span class="p">())</span> <span class="p">{</span>
+            <span class="nv">$newName</span> <span class="o">=</span> <span class="nv">$img</span><span class="o">-&gt;</span><span class="na">getRandomName</span><span class="p">();</span>
+            <span class="nv">$img</span><span class="o">-&gt;</span><span class="na">move</span><span class="p">(</span><span class="nx">WRITEPATH</span> <span class="o">.</span> <span class="s1">'uploads'</span><span class="p">,</span> <span class="nv">$newName</span><span class="p">);</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>其中 <code class="docutils literal notranslate"><span class="pre">images</span></code> 是表单字段名称。</p>
+<p>如果有多个文件使用相同的名称，可以使用 <code class="docutils literal notranslate"><span class="pre">getFile()</span></code> 逐个检索每个文件。</p>
+<p>在控制器中：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$file1</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span><span class="o">-&gt;</span><span class="na">getFile</span><span class="p">(</span><span class="s1">'images.0'</span><span class="p">);</span>
+<span class="nv">$file2</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span><span class="o">-&gt;</span><span class="na">getFile</span><span class="p">(</span><span class="s1">'images.1'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>也可以使用 <code class="docutils literal notranslate"><span class="pre">getFileMultiple()</span></code>，获取同名的上传文件数组：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$files</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span><span class="o">-&gt;</span><span class="na">getFileMultiple</span><span class="p">(</span><span class="s1">'images'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>另一个示例:</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="nx">Upload</span> <span class="nx">an</span> <span class="nx">avatar</span><span class="o">:</span> <span class="o">&lt;</span><span class="nx">input</span> <span class="nx">type</span><span class="o">=</span><span class="s2">"file"</span> <span class="nx">name</span><span class="o">=</span><span class="s2">"my-form[details][avatars][]"</span><span class="o">&gt;</span>
+<span class="nx">Upload</span> <span class="nx">an</span> <span class="nx">avatar</span><span class="o">:</span> <span class="o">&lt;</span><span class="nx">input</span> <span class="nx">type</span><span class="o">=</span><span class="s2">"file"</span> <span class="nx">name</span><span class="o">=</span><span class="s2">"my-form[details][avatars][]"</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>在控制器中：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$file1</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span><span class="o">-&gt;</span><span class="na">getFile</span><span class="p">(</span><span class="s1">'my-form.details.avatars.0'</span><span class="p">);</span>
+<span class="nv">$file2</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span><span class="o">-&gt;</span><span class="na">getFile</span><span class="p">(</span><span class="s1">'my-form.details.avatars.1'</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>使用 <code class="docutils literal notranslate"><span class="pre">getFiles()</span></code> 更为合适。</p>
+</div>
+</section>
+</section>
+<section id="id16">
+<h2><a class="toc-backref" href="#id38" role="doc-backlink">文件操作</a><a class="headerlink" href="#id16" title="Link to this heading"></a></h2>
+<p>获取 UploadedFile 实例后，即可安全地获取文件信息，并将文件移动到新位置。</p>
+<section id="verify-a-file">
+<span id="id17"></span><h3><a class="toc-backref" href="#id39" role="doc-backlink">验证文件</a><a class="headerlink" href="#verify-a-file" title="Link to this heading"></a></h3>
+<p>调用 <code class="docutils literal notranslate"><span class="pre">isValid()</span></code> 方法检查文件是否通过 HTTP 上传且无错误：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="o">!</span> <span class="nv">$file</span><span class="o">-&gt;</span><span class="na">isValid</span><span class="p">())</span> <span class="p">{</span>
+    <span class="k">throw</span> <span class="k">new</span> <span class="nx">\RuntimeException</span><span class="p">(</span><span class="nv">$file</span><span class="o">-&gt;</span><span class="na">getErrorString</span><span class="p">()</span> <span class="o">.</span> <span class="s1">'('</span> <span class="o">.</span> <span class="nv">$file</span><span class="o">-&gt;</span><span class="na">getError</span><span class="p">()</span> <span class="o">.</span> <span class="s1">')'</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>如上例所示，如果文件上传出错，可通过 <code class="docutils literal notranslate"><span class="pre">getError()</span></code> 和 <code class="docutils literal notranslate"><span class="pre">getErrorString()</span></code> 方法获取错误代码（整数）和错误消息。通过此方法可以发现以下错误：</p>
 <ul class="simple">
-<li>文件大小超过了 upload_max_filesize 配置的值。</li>
-<li>文件大小超过了表单定义的上传限制。</li>
-<li>文件仅部分被上传。</li>
-<li>没有文件被上传。</li>
-<li>无法将文件写入磁盘。</li>
-<li>无法上传文件：缺少临时目录。</li>
-<li>PHP扩展阻止了文件上传。</li>
+<li><p>文件超出 <code class="docutils literal notranslate"><span class="pre">upload_max_filesize</span></code> ini 指令限制。</p></li>
+<li><p>文件超出表单定义的上传限制。</p></li>
+<li><p>文件仅部分上传。</p></li>
+<li><p>未上传任何文件。</p></li>
+<li><p>文件无法写入磁盘。</p></li>
+<li><p>文件无法上传：缺少临时目录。</p></li>
+<li><p>文件上传被 PHP 扩展停止。</p></li>
 </ul>
-</div>
-<div class="section" id="id10">
-<h3><a class="toc-backref" href="#id23">文件名称</a><a class="headerlink" href="#id10" title="永久链接至标题">¶</a></h3>
-<p><strong>getName()</strong></p>
-<p>你可以通过 <code class="docutils literal"><span class="pre">getName()</span></code> 提取到客户端提供的文件的原始名称。其通常是由客户端发送的文件名，不应受信。如果文件已经被移动，将返回移动文件的最终名称:</p>
-<div class="highlight-ci"><div class="highlight"><pre><span></span><span class="nv">$name</span> <span class="o">=</span> <span class="nv">$file</span><span class="o">-&gt;</span><span class="na">getName</span><span class="p">();</span>
+</section>
+<section id="id18">
+<h3><a class="toc-backref" href="#id40" role="doc-backlink">文件名</a><a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
+<section id="getname">
+<h4>getName()<a class="headerlink" href="#getname" title="Link to this heading"></a></h4>
+<p>使用 <code class="docutils literal notranslate"><span class="pre">getName()</span></code> 方法获取客户端提供的原始文件名。通常是客户端发送的文件名，不应完全信任。如果文件已被移动，将返回移动后的最终文件名：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$name</span> <span class="o">=</span> <span class="nv">$file</span><span class="o">-&gt;</span><span class="na">getName</span><span class="p">();</span>
 </pre></div>
 </div>
-<p><strong>getClientName()</strong></p>
-<p>总是返回由客户端发送的上传文件的原始名称，即使文件已经被移动了:</p>
-<div class="highlight-ci"><div class="highlight"><pre><span></span><span class="nv">$originalName</span> <span class="o">=</span> <span class="nv">$file</span><span class="o">-&gt;</span><span class="na">getClientName</span><span class="p">();</span>
+</section>
+<section id="getclientname">
+<h4>getClientName()<a class="headerlink" href="#getclientname" title="Link to this heading"></a></h4>
+<p>始终返回客户端上传文件的原始名称，即使文件已被移动：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$originalName</span> <span class="o">=</span> <span class="nv">$file</span><span class="o">-&gt;</span><span class="na">getClientName</span><span class="p">();</span>
 </pre></div>
 </div>
-<p><strong>getTempName()</strong></p>
-<p>要获取在上传期间产生的临时文件的全路径，你可以使用 <code class="docutils literal"><span class="pre">getTempName()</span></code> 方法:</p>
-<div class="highlight-ci"><div class="highlight"><pre><span></span><span class="nv">$tempfile</span> <span class="o">=</span> <span class="nv">$file</span><span class="o">-&gt;</span><span class="na">getTempName</span><span class="p">();</span>
+</section>
+<section id="gettempname">
+<h4>getTempName()<a class="headerlink" href="#gettempname" title="Link to this heading"></a></h4>
+<p>要获取上传时创建的临时文件的完整路径，可以使用 <code class="docutils literal notranslate"><span class="pre">getTempName()</span></code> 方法：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$tempfile</span> <span class="o">=</span> <span class="nv">$file</span><span class="o">-&gt;</span><span class="na">getTempName</span><span class="p">();</span>
 </pre></div>
 </div>
-</div>
-<div class="section" id="id11">
-<h3><a class="toc-backref" href="#id24">其他文件信息</a><a class="headerlink" href="#id11" title="永久链接至标题">¶</a></h3>
-<p><strong>getClientExtension()</strong></p>
-<p>基于上传文件的名称，返回原始文件扩展名。这不是一个值得信赖的来源。对于可信的版本，请使用 <code class="docutils literal"><span class="pre">getExtension()</span></code> 来代替:</p>
-<div class="highlight-ci"><div class="highlight"><pre><span></span><span class="nv">$ext</span> <span class="o">=</span> <span class="nv">$file</span><span class="o">-&gt;</span><span class="na">getClientExtension</span><span class="p">();</span>
+</section>
+</section>
+<section id="id19">
+<h3><a class="toc-backref" href="#id41" role="doc-backlink">其他文件信息</a><a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
+<section id="getclientextension">
+<h4>getClientExtension()<a class="headerlink" href="#getclientextension" title="Link to this heading"></a></h4>
+<p>根据上传的文件名返回原始文件扩展名：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$ext</span> <span class="o">=</span> <span class="nv">$file</span><span class="o">-&gt;</span><span class="na">getClientExtension</span><span class="p">();</span>
 </pre></div>
 </div>
-<p><strong>getClientType()</strong></p>
-<p>返回由客户端提供的文件的媒体类型(mime type)。这不是一个值得信赖的值，对于可信的版本，请使用 <code class="docutils literal"><span class="pre">getType()</span></code> 来代替:</p>
-<div class="highlight-ci"><div class="highlight"><pre><span></span><span class="nv">$type</span> <span class="o">=</span> <span class="nv">$file</span><span class="o">-&gt;</span><span class="na">getClientType</span><span class="p">();</span>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>这不是可信来源。如需可信版本，请改用 <code class="docutils literal notranslate"><span class="pre">guessExtension()</span></code>。</p>
+</div>
+</section>
+<section id="getclientmimetype">
+<h4>getClientMimeType()<a class="headerlink" href="#getclientmimetype" title="Link to this heading"></a></h4>
+<p>返回客户端提供的文件 MIME 类型。这不是可信值。如需可信版本，请改用 <code class="docutils literal notranslate"><span class="pre">getMimeType()</span></code>：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$type</span> <span class="o">=</span> <span class="nv">$file</span><span class="o">-&gt;</span><span class="na">getClientMimeType</span><span class="p">();</span>
 
 <span class="k">echo</span> <span class="nv">$type</span><span class="p">;</span> <span class="c1">// image/png</span>
 </pre></div>
 </div>
+</section>
+<section id="getclientpath">
+<h4>getClientPath()<a class="headerlink" href="#getclientpath" title="Link to this heading"></a></h4>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.4.0.</span></p>
 </div>
-<div class="section" id="id12">
-<h3><a class="toc-backref" href="#id25">移动文件</a><a class="headerlink" href="#id12" title="永久链接至标题">¶</a></h3>
-<p>每个文件都可以使用恰如其名的 <a href="#id13"><span class="problematic" id="id14">``</span></a>move()` 方法来移动到新的位置。使用第一个参数为目标目录来移动文件:</p>
-<div class="highlight-ci"><div class="highlight"><pre><span></span><span class="nv">$file</span><span class="o">-&gt;</span><span class="na">move</span><span class="p">(</span><span class="nx">WRITEPATH</span><span class="o">.</span><span class="s1">&#39;uploads&#39;</span><span class="p">);</span>
+<p>当客户端通过目录上传文件时，返回 <a class="reference external" href="https://developer.mozilla.org/zh-CN/docs/Web/API/File/webkitRelativePath">webkitRelativePath</a>。在 PHP 8.1 以下版本中，返回 <code class="docutils literal notranslate"><span class="pre">null</span></code>。</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$clientPath</span> <span class="o">=</span> <span class="nv">$file</span><span class="o">-&gt;</span><span class="na">getClientPath</span><span class="p">();</span>
+<span class="k">echo</span> <span class="nv">$clientPath</span><span class="p">;</span> <span class="c1">// dir/file.txt, or dir/sub_dir/file.txt</span>
 </pre></div>
 </div>
-<p>默认的，将使用文件原始名称。你可以指定一个新的文件名称作为第二个参数传递给方法。</p>
-<blockquote>
-<div>$newName = $file-&gt;getRandomName();
-$file-&gt;move(WRITEPATH.'uploads', $newName);</div></blockquote>
-<p>一旦文件被移除，将删除临时文件。你可以通过 <code class="docutils literal"><span class="pre">hasMoved()</span></code> 方法来检查文件是否已经被移动了，返回布尔值:</p>
-<div class="highlight-ci"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="p">(</span><span class="nv">$file</span><span class="o">-&gt;</span><span class="na">isValid</span><span class="p">()</span> <span class="o">&amp;&amp;</span> <span class="o">!</span> <span class="nv">$file</span><span class="o">-&gt;</span><span class="na">hasMoved</span><span class="p">())</span>
-<span class="p">{</span>
+</section>
+</section>
+<section id="id20">
+<h3><a class="toc-backref" href="#id42" role="doc-backlink">移动文件</a><a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
+<section id="id21">
+<h4>使用原始文件名<a class="headerlink" href="#id21" title="Link to this heading"></a></h4>
+<p>每个文件都可以通过 <code class="docutils literal notranslate"><span class="pre">move()</span></code> 方法移动到新位置。第一个参数指定目标目录：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$file</span><span class="o">-&gt;</span><span class="na">move</span><span class="p">(</span><span class="nx">WRITEPATH</span> <span class="o">.</span> <span class="s1">'uploads'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>默认情况下使用原始文件名。</p>
+</section>
+<section id="id22">
+<h4>使用新文件名<a class="headerlink" href="#id22" title="Link to this heading"></a></h4>
+<p>可以将新文件名作为第二个参数传入：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$newName</span> <span class="o">=</span> <span class="nv">$file</span><span class="o">-&gt;</span><span class="na">getRandomName</span><span class="p">();</span>
+<span class="nv">$file</span><span class="o">-&gt;</span><span class="na">move</span><span class="p">(</span><span class="nx">WRITEPATH</span> <span class="o">.</span> <span class="s1">'uploads'</span><span class="p">,</span> <span class="nv">$newName</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="id23">
+<h4>覆盖现有文件<a class="headerlink" href="#id23" title="Link to this heading"></a></h4>
+<p>默认情况下，如果目标文件已存在，将使用新文件名。例如，如果目录中已存在 <strong>image_name.jpg</strong>，则文件名会自动变为 <strong>image_name_1.jpg</strong>。</p>
+<p>要将第三个参数设为 <code class="docutils literal notranslate"><span class="pre">true</span></code> 即可覆盖现有文件：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$file</span><span class="o">-&gt;</span><span class="na">move</span><span class="p">(</span><span class="nx">WRITEPATH</span> <span class="o">.</span> <span class="s1">'uploads'</span><span class="p">,</span> <span class="k">null</span><span class="p">,</span> <span class="k">true</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="id24">
+<h4>检查文件是否已被移动<a class="headerlink" href="#id24" title="Link to this heading"></a></h4>
+<p>文件移动后会删除临时文件。通过 <code class="docutils literal notranslate"><span class="pre">hasMoved()</span></code> 方法检查文件是否已被移动，返回布尔值：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="nv">$file</span><span class="o">-&gt;</span><span class="na">isValid</span><span class="p">()</span> <span class="o">&amp;&amp;</span> <span class="o">!</span> <span class="nv">$file</span><span class="o">-&gt;</span><span class="na">hasMoved</span><span class="p">())</span> <span class="p">{</span>
     <span class="nv">$file</span><span class="o">-&gt;</span><span class="na">move</span><span class="p">(</span><span class="nv">$path</span><span class="p">);</span>
 <span class="p">}</span>
 </pre></div>
 </div>
+</section>
+<section id="id25">
+<h4>移动失败时<a class="headerlink" href="#id25" title="Link to this heading"></a></h4>
+<p>在以下情况下，移动上传文件可能会失败并抛出 <code class="docutils literal notranslate"><span class="pre">HTTPException</span></code>：</p>
+<ul class="simple">
+<li><p>文件已被移动</p></li>
+<li><p>文件未成功上传</p></li>
+<li><p>文件移动操作失败（如权限不足）</p></li>
+</ul>
+</section>
+</section>
+<section id="id26">
+<h3><a class="toc-backref" href="#id43" role="doc-backlink">存储文件</a><a class="headerlink" href="#id26" title="Link to this heading"></a></h3>
+<p>每个文件都可通过 <code class="docutils literal notranslate"><span class="pre">store()</span></code> 方法移动到新位置。</p>
+<p>最简单的用法，可能只提交一个文件:</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="nx">input</span> <span class="nx">type</span><span class="o">=</span><span class="s2">"file"</span> <span class="nx">name</span><span class="o">=</span><span class="s2">"userfile"</span><span class="o">&gt;</span>
+</pre></div>
 </div>
+<p>默认情况下，上传文件保存在 <strong>writable/uploads</strong> 目录中。会自动创建 <strong>YYYYMMDD</strong> 文件夹和随机文件名。返回文件路径：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$path</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span><span class="o">-&gt;</span><span class="na">getFile</span><span class="p">(</span><span class="s1">'userfile'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">store</span><span class="p">();</span>
+</pre></div>
 </div>
+<p>可以将目标目录作为第一个参数传入。将新文件名作为第二个参数传入：</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="nv">$path</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span><span class="o">-&gt;</span><span class="na">getFile</span><span class="p">(</span><span class="s1">'userfile'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">store</span><span class="p">(</span><span class="s1">'head_img/'</span><span class="p">,</span> <span class="s1">'user_name.jpg'</span><span class="p">);</span>
+</pre></div>
 </div>
+<p>在以下情况下，移动上传文件可能会失败并抛出 <code class="docutils literal notranslate"><span class="pre">HTTPException</span></code>：</p>
+<ul class="simple">
+<li><p>文件已被移动</p></li>
+<li><p>文件未成功上传</p></li>
+<li><p>文件移动操作失败（如权限不足）</p></li>
+</ul>
+</section>
+</section>
+</section>
 
 
+           </div>
           </div>
-          <footer>
-  
-    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
-      
-        <a href="uri.html" class="btn btn-neutral float-right" title="使用 URI 类">下一个主题 <span class="fa fa-arrow-circle-right"></span></a>
-      
-      
-        <a href="typography.html" class="btn btn-neutral" title="Typography"><span class="fa fa-arrow-circle-left"></span> 上一个主题</a>
-      
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="typography.html" class="btn btn-neutral float-left" title="Typography 类" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="uri.html" class="btn btn-neutral float-right" title="处理 URI" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
-  
 
   <hr/>
 
   <div role="contentinfo">
-    <p>
-        &copy; 版权所有 2014-2017 不列颠哥伦比亚理工学院。
-       最后修改：2018-05-05。
-    </p>
+    <p>&#169; 版权所有 2019-2026 CodeIgniter 基金会。
+      <span class="lastupdated">最后更新于 2026-12-11.
+      </span></p>
   </div>
 
-  基于 <a href="http://sphinx-doc.org/">Sphinx</a> 并使用 <a href="https://readthedocs.org">Read the Docs</a> 提供的<a href="https://github.com/snide/sphinx_rtd_theme">风格</a>构建。
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+  
+<jinja2.runtime.BlockReference object at 0x7ff7bd271040>
+
+<div style="margin-top: 16px;">
+  <p>由 <a href="https://codeigniter.org.cn">CodeIgniter 中国开发者社区</a>翻译并制作</p>
+  <p style="margin-bottom: 0;">
+    <a href="https://github.com/CodeIgniter-Chinese/codeigniter4-user-guide" target="_blank">Github 简体中文翻译</a>
+    ·
+    <a href="https://codeigniter-chinese.github.io/codeigniter4-user-guide/codeigniter_user_guide.zip">离线版压缩包下载</a>
+    ·
+    <a href="https://codeigniter-chinese.github.io/codeigniter4-user-guide/CodeIgniter.pdf">PDF 版下载</a>
+  </p>
+</div>
+
 
 </footer>
         </div>
       </div>
-
     </section>
-
   </div>
-  
-
-
-  
-
-    <script type="text/javascript">
-        var DOCUMENTATION_OPTIONS = {
-            URL_ROOT:'../',
-            VERSION:'4.0.0-dev',
-            COLLAPSE_INDEX:false,
-            FILE_SUFFIX:'.html',
-            HAS_SOURCE:  false
-        };
-    </script>
-      <script type="text/javascript" src="../_static/jquery.js"></script>
-      <script type="text/javascript" src="../_static/underscore.js"></script>
-      <script type="text/javascript" src="../_static/doctools.js"></script>
-      <script type="text/javascript" src="../_static/translations.js"></script>
-
-  
-
-  
-  
-    <script type="text/javascript" src="../_static/js/theme.js"></script>
-  
-
-  
-  
-  <script type="text/javascript">
+  <script>
       jQuery(function () {
-          SphinxRtdTheme.StickyNav.enable();
+          SphinxRtdTheme.Navigation.enable(false);
       });
-  </script>
-   
+  </script> 
 
 </body>
 </html>
